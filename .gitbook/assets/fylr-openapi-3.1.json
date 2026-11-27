@@ -50291,6 +50291,19 @@
             "default": 0,
             "description": "Target height in pixels used when `custom_size` is `cover` or\n`contain`. Swapped with `custom_width_pixel` when\n`transform.rotate-z` is 90 or 270.\n"
           },
+          "aspect_ratio": {
+            "type": "string",
+            "example": "16:9",
+            "description": "Cuts a `custom_size` `cover` whose `custom_width_pixel` and\n`custom_height_pixel` are both `0` to this aspect ratio, centered,\nat the resolution of the original: `\u003cwidth\u003e:\u003cheight\u003e` in whole\nnumbers (`16:9`), or `custom` for `aspect_ratio_width` to\n`aspect_ratio_height`. `free`, `''` and `custom` without both of\nits sides are no ratio. It is not used with a box of both pixel\nsides, with another `custom_size`, with a `transform.crop`, which\nis the crop then, or for an original whose size is not known. A\n`transform.rotate-z` of 90 or 270 swaps its sides: the ratio is\nthe one of the rendition. On a 1920x1440 original `16:9` gives\n1920x1080. Another value is refused with `aspect_ratio \"\u003cvalue\u003e\"\nmust be \"\u003cwidth\u003e:\u003cheight\u003e\", \"custom\", \"free\" or empty`. Left out\nof the response when empty.\n"
+          },
+          "aspect_ratio_width": {
+            "type": "number",
+            "description": "Width of the aspect ratio when `aspect_ratio` is `custom`, above\n`0`. Left out of the response when `0`.\n"
+          },
+          "aspect_ratio_height": {
+            "type": "number",
+            "description": "Height of the aspect ratio when `aspect_ratio` is `custom`; see\n`aspect_ratio_width`.\n"
+          },
           "transform": {
             "$ref": "#/components/schemas/ExportTransform"
           },

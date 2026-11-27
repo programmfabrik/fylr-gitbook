@@ -48129,6 +48129,33 @@ components:
                         Target height in pixels used when `custom_size` is `cover` or
                         `contain`. Swapped with `custom_width_pixel` when
                         `transform.rotate-z` is 90 or 270.
+                aspect_ratio:
+                    type: string
+                    example: "16:9"
+                    description: |
+                        Cuts a `custom_size` `cover` whose `custom_width_pixel` and
+                        `custom_height_pixel` are both `0` to this aspect ratio, centered,
+                        at the resolution of the original: `<width>:<height>` in whole
+                        numbers (`16:9`), or `custom` for `aspect_ratio_width` to
+                        `aspect_ratio_height`. `free`, `''` and `custom` without both of
+                        its sides are no ratio. It is not used with a box of both pixel
+                        sides, with another `custom_size`, with a `transform.crop`, which
+                        is the crop then, or for an original whose size is not known. A
+                        `transform.rotate-z` of 90 or 270 swaps its sides: the ratio is
+                        the one of the rendition. On a 1920x1440 original `16:9` gives
+                        1920x1080. Another value is refused with `aspect_ratio "<value>"
+                        must be "<width>:<height>", "custom", "free" or empty`. Left out
+                        of the response when empty.
+                aspect_ratio_width:
+                    type: number
+                    description: |
+                        Width of the aspect ratio when `aspect_ratio` is `custom`, above
+                        `0`. Left out of the response when `0`.
+                aspect_ratio_height:
+                    type: number
+                    description: |
+                        Height of the aspect ratio when `aspect_ratio` is `custom`; see
+                        `aspect_ratio_width`.
                 transform:
                     $ref: '#/components/schemas/ExportTransform'
                 background:

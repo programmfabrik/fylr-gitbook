@@ -61,7 +61,8 @@ Every preset is a version of each image, produced on demand. The permissions of 
 
 * A preset is **downloaded only**. The **View Versions** right does not offer it, and a pool or collection that grants a preset there is refused on save.
 * The download right on the original does not grant a preset as a version. Users who may download the original still get every preset, made from the original, when they have the **Custom Renditions** choice of the **Download Options** system right (see [Downloading](../../../for-users/download-and-export/downloading.md#custom-versions)).
-* Users who have a preset but not the original download that preset in the download dialog, through a share link and in an export. They can crop it or make it smaller, but not larger than the preset makes it, and not in another format. The preset is made from the original for them as well, not from a version they may download, but they get only the preset and never the original.
+* Users who have a preset but not the original download that preset as it is configured, in the download dialog, through a share link and in an export. The preset is made from the original for them as well, not from a version they may download, but they get only the preset and never the original. Cropping a preset, or downloading it in another size or format, needs the download right on the original.
+* A preset that crops to a fixed aspect ratio and has no pixel size is cropped by the server, around the center of the image. Every download of it has that ratio: in the download dialog, through its URL, in an export and as a saved file variant. Users who may download the original can move the crop of each image in the crop editor.
 * The watermark of a preset with **Watermark** is the one of the pool that grants the preset.
 
 ### Exports

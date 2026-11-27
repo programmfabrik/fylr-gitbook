@@ -3,7 +3,7 @@
 Custom renditions let you create additional versions of images with your own settings. You can control the output size, file format, and other export options. When using **Resize/Crop**, you can also define a crop individually for each image before downloading.
 
 {% hint style="info" %}
-Please note, that the custom renditions and crop tool are currently only available to users that have the permission to download the original file. From fylr **6.36.0** a user who may download a pre-defined custom rendition but not the original can crop that rendition or make it smaller, but not larger than the preset makes it, and not in another format.
+Please note, that the custom renditions and crop tool are currently only available to users that have the permission to download the original file. From fylr **6.36.0** a user who may download a pre-defined custom rendition but not the original gets that rendition as the administrator configured it; a rendition with a fixed aspect ratio is cropped around the center of the image.
 {% endhint %}
 
 ## Using Custom Renditions
@@ -12,7 +12,7 @@ The [Download Manager](../download-and-export/downloading.md) lists all availabl
 
 Pre-defined custom renditions [are created by your administrator](../../for-administrators/readme/file-worker/custom-version-presets.md) and are available to all users. From fylr **6.36.0** each one has its own download right, so you see the ones your permissions grant; with the permission to download the original you see all of them. To include a pre-defined custom rendition in the download, select its checkbox.
 
-If the preset supports cropping, a **Crop** button becomes available after the rendition is selected. Clicking it opens the Crop Editor, where you can adjust the crop for each image. If you use a crop-enabled rendition without adjusting it, the image is cropped automatically using a centered crop.
+If the preset supports cropping, a **Crop** button becomes available after the rendition is selected. Clicking it opens the Crop Editor, where you can adjust the crop for each image. If you use a crop-enabled rendition without adjusting it, the image is cropped automatically using a centered crop. From fylr **6.36.0** the crop can be adjusted for the images whose original you may download; the other images of the download are cropped automatically.
 
 Additionally a **Custom rendition** can be created for the current download only. Select the **Custom rendition** entry to open the Crop Editor and configure your own export settings. These settings are not saved and are available only for the current download. You can optionally start from an existing preset and modify its settings.
 
