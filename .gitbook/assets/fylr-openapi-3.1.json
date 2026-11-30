@@ -51572,6 +51572,20 @@
               }
             }
           },
+          "scene": {
+            "type": "object",
+            "description": "What a 3D file holds, for the version the webfrontend's 3D viewer\nreads (`3dviewer` in the default produce config). The recipe producing\nthat version writes the format the content needs and names the version\nafter it, which the extension of the original cannot always tell: a\n.ply holds gaussians or a mesh, a nexus file a mesh or a point cloud.\nRead from the header of the file. Absent for any other file, and for a\n3D file whose metadata was read by an earlier version. Available from\nversion 6.36.0.\n",
+            "properties": {
+              "interchange": {
+                "type": "string",
+                "enum": [
+                  "splat",
+                  "glb"
+                ],
+                "description": "The format the viewer gets the file in: `splat` (32 bytes per\ngaussian) for gaussians and point clouds, `glb` for a mesh, with\nits colors, textures and glass, and for a glTF. A recipe reads it\nas `%_source.technical_metadata.scene.interchange%`.\n"
+              }
+            }
+          },
           "tiff": {
             "type": "object",
             "description": "How a TIFF stores its picture: at full size and in the reduced copies\nthe file carries of it. Absent for any other file.\nAvailable from version 6.36.0.\n",

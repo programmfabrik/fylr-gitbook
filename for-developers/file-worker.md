@@ -148,12 +148,16 @@ Because it is an ordinary version, nothing about rights or URL signing is specia
 
 ### 3D assets
 
-From **6.35.0** the extensions `splat`, `spz`, `ksplat`, `ply`, `ply.zip`, `ply.gz`, `stl`, `obj`, `3ds`, `glb`, `gltf`, `nxs` and `nxz` belong to the file class **`3d`**. fylr renders the preview images of a 3D file itself — a CPU rasterizer in `fylr convert` draws the scene and picks a viewpoint automatically — for everything it can decode:
+From **6.35.0** the extensions `splat`, `spz`, `ksplat`, `ply`, `ply.zip`, `ply.gz`, `stl`, `obj`, `3ds`, `glb`, `gltf`, `nxs` and `nxz` belong to the file class **`3d`**, from **6.36.0** also `ifc`. fylr renders the preview images of a 3D file itself — a CPU rasterizer in `fylr convert` draws the scene and picks a viewpoint automatically — for everything it can decode:
 
-* **gaussian splatting scenes**: `splat`, `spz` and `ply`, also zipped or gzipped, binary and ascii;
-* **polygon meshes**: `ply` carrying faces, `stl`, `obj`.
+* **gaussian splatting scenes**: `splat`, `spz` and `ply`, also zipped or gzipped, binary and ascii, and from 6.36.0 `ksplat`;
+* **polygon meshes**: `ply` carrying faces, `stl`, `obj`, and from 6.36.0 `3ds`, `glb`, `gltf`, the Nexus multiresolution meshes `nxs` and `nxz`, and IFC building models (`ifc`).
 
-A `.ply` can be either; its content decides. Decoded sources additionally get a compact **`splat` interchange rendition**, which the web frontend's 3D viewer loads — it carries gaussians or triangles, whatever the original was. The remaining extensions are accepted and classified as `3d` but not decoded, so they get no rendered previews.
+A `.ply` can be either, as a Nexus file can be a mesh or a point cloud; its content decides. Up to 6.35 the remaining extensions were accepted and classified as `3d` but not decoded, so they got no rendered previews.
+
+Decoded sources additionally get the version the web frontend's 3D viewer loads. From **6.36.0** it is called **`3dviewer`** and its format follows the content: a `.glb` for a mesh, with its colors, its textures and its glass as see-through triangles of a material with `alphaMode` `BLEND`, and a `.splat` for gaussians and point clouds. Reading the metadata records which in `technical_metadata.scene.interchange` (`glb` or `splat`), and the recipe names its output after it with `%_source.technical_metadata.scene.interchange%`. A `.splat` or `.glb` original is shown as it is and gets no such version. Up to 6.35 the version was called `splat` and was always a `.splat`, a mesh in it in a layout of fylr's own; the update to 6.36.0 renames it in a stored produce configuration and produces it again for every file that had one. With the default produce configuration the old `splat` versions stay until an admin accepts the changed defaults in the [file worker](../for-administrators/readme/file-worker/README.md#producing-the-versions-of-existing-files-again); the viewer takes the `.glb` meanwhile.
+
+An IFC model is read from the geometry an export writes as faces: the face sets of an IFC4 export for the Reference View and the faceted breps and surface models of IFC2X3. Parametric geometry, extruded profiles and the openings cut into them, is not read; a model of nothing else fails with an error naming the export to use. Project files of ArchiCAD or Revit are not read, their IFC export is. A file whose content is another format than its extension says, such as an ArchiCAD project renamed to `.3ds`, fails with the format it holds (from 6.36.0).
 
 The rendering camera can be stored per asset through the `splat-view-select` produce parameter (the 3D viewer's "store view" does this), and `fylr convert --splat-view` accepts COLMAP/3DGS camera matrices for a script that sets it. A 3D file uploaded before 6.35.0 keeps its previous file class until it is re-produced.
 

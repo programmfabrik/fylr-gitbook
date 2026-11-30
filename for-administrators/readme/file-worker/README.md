@@ -23,7 +23,7 @@ Every uploadable file type belongs to one of five **file classes**. The file wor
 | **Audio** | mp3, wav, flac, m4a, aac, ogg |
 | **Video** | mp4, mov, avi, mkv, webm, mpeg |
 | **Office** | pdf, doc(x), xls(x), ppt(x), odt, rtf, txt, indd, fonts (ttf, otf) |
-| **3D** | splat, ksplat, spz, ply, stl, obj, 3ds, glb, gltf, nxs, nxz (from 6.35.0) |
+| **3D** | splat, ksplat, spz, ply, stl, obj, 3ds, glb, gltf, nxs, nxz (from 6.35.0), ifc (from 6.36.0) |
 
 For each class you decide which file extensions may be uploaded at all, and which versions are generated for them. See [Preview Configuration](preview-configuration.md).
 

@@ -14,7 +14,7 @@ A **spherical video or panoramic image** — one the server recognised as 360° 
 
 <figure><img src="../../.gitbook/assets/v6.35-viewer-360.jpg" alt="A panoramic image in the 360° viewer"><figcaption>A panoramic image in the 360° viewer</figcaption></figure>
 
-A **3D asset** — a gaussian splatting scene or a polygon mesh the server could decode — opens in a built-in 3D viewer: drag to orbit the camera on all three axes, wheel to zoom, trackpad to pan, a grid floor to toggle, and a help overlay listing the controls. In the editor the current camera can be stored as the viewpoint for the asset's produced preview images, the way a custom video thumbnail is stored. The viewer pans with the right mouse button, so the context menu stays away there.
+A **3D asset** — a gaussian splatting scene or a polygon mesh the server could decode — opens in a built-in 3D viewer: drag to orbit the camera on all three axes, wheel to zoom, trackpad to pan, a grid floor to toggle, and a help overlay listing the controls. In the editor the current camera can be stored as the viewpoint for the asset's produced preview images, the way a custom video thumbnail is stored. The viewer pans with the right mouse button, so the context menu stays away there. From 6.36.0 an IFC building model opens in the viewer too, and glass, such as the windows of a building, lets you look inside.
 
 <figure><img src="../../.gitbook/assets/v6.35-viewer-3d.png" alt="A 3D scan in the 3D viewer"><figcaption>A 3D scan in the 3D viewer</figcaption></figure>
 
