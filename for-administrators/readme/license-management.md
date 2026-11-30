@@ -18,7 +18,7 @@ For more information on licenses, please refer to [fylr Licenses](../../license-
 
 ### Automatic Updates
 
-From fylr **6.36.0**, the **License Management** section has the option **Update the license automatically**. It is switched on by default and shown once a license with a license key is installed. Every 6 hours fylr asks the programmfabrik license server for a newer version of the installed license and installs it, so a renewed license reaches the instance without an upload. Switching the option on checks right away.
+From fylr **6.36.0**, the **License Management** section has the option **Update the license automatically**. It is switched on by default and shown once a license with a license key is installed. Every 6 hours fylr asks the programmfabrik license server for a newer version of the installed license and installs it, so a renewed license reaches the instance without an upload. With the request, fylr sends its URL and its version. Switching the option on checks right away.
 
 Switch the option off if your fylr has no outgoing internet access. Every installed update is listed as `LICENSE_AUTO_UPDATE` in the [Events](../events.md) manager. For details see [Automatic license updates](../../license-management.md#automatic-license-updates).
 

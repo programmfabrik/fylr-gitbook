@@ -110,9 +110,12 @@ fylr:
 
   # licenseServer (default: "https://pfcrm.programmfabrik.de/pfcrm/license").
   # fylr posts its license to this URL every 6 hours and installs the newer
-  # version the server answers with, if there is one. The update can be turned
-  # off in the base config (license management), e.g. for an instance without
-  # outgoing internet access. An empty value turns it off for this fylr.yml.
+  # version the server answers with, if there is one. With the license it
+  # sends its externalURL and its version (headers X-Fylr-External-Url and
+  # X-Fylr-Version), so the license server can tell the instances of one
+  # license apart. The update can be turned off in the base config (license
+  # management), e.g. for an instance without outgoing internet access. An
+  # empty value turns it off for this fylr.yml.
   licenseServer: "https://pfcrm.programmfabrik.de/pfcrm/license"
 
   # encryptionKey is used to AES-encrypt sensitive information before writing it
