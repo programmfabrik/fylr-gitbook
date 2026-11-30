@@ -766,7 +766,7 @@ Created when a file is delivered as a download (download disposition, as opposed
 * `url` — the request URL (access tokens removed)
 * `produce_params` — the conversion parameters, if a custom version was produced on the fly
 * any keys the caller passes in the `event.info` query parameter of the download URL are merged into the event info
-* for downloads that run through a download/export definition additionally: `export_type`, `export_id`, `export_path`, `export_user_id`, and `custom_version` (the requested custom rendition options)
+* for downloads that run through a download/export definition additionally: `export_type`, `export_id`, `export_path`, `custom_version` (the requested custom rendition options) and `export_user_id`, which from fylr 6.36.0 is set only when the event stores the user
 
 ### FILE_DOWNLOAD_ERROR
 
@@ -788,7 +788,7 @@ Created once per record whenever records are delivered through the export machin
 
 * `export_type` — the export format
 * `export_id` — the export, if it was saved
-* `export_user_id` — who started the export
+* `export_user_id` — who started the export; from fylr 6.36.0 only when the event stores the user
 * `export_producer`, `export_has_schedules` — export details
 * `url` — the request URL
 
