@@ -36,11 +36,13 @@ Additionally to user defined tags, fylr uses 4 **system tags** that cannot be mo
 
 {% hint style="info" %}
 Please note, that tags / tag groups can only be deleted when they're not used in any records or permissions.
+
+From fylr 6.36, a tag that the *Tags* action of a workflow or a task sets or unsets does not block the delete: fylr names these workflows and tasks first and removes the tag from them when you confirm.
 {% endhint %}
 
 By **default**, the tags that are defined here, will be **available** for **all object types** with enabled tag management and in **all pools**. For object types and pools you can use the option "**Use individual tags**" to only use some of the tags.
 
-A tag is **seen** only by the users its **permissions** grant "**View Tag**", for example the system group "All users". Root and users with the system right to manage tags see every tag. For all other users a tag they do not see does not exist: it is not shown in the editor, detail, search, filters, pools, object types or upload settings, searching for it finds nothing, setting it fails like setting a tag that does not exist, and saving a record, pool, object type or collection keeps it. With the update to fylr 6.36 every existing tag got "View Tag" for "All users", so did the tags restored from a backup of an older fylr; a new tag needs it.
+A tag is **seen** only by the users its **permissions** grant "**View Tag**", for example the system group "All users". Root and users with the system right to manage tags see every tag. For all other users a tag they do not see does not exist: it is not shown in the editor, detail, search, filters, pools, object types or upload settings, searching for it finds nothing, setting it fails like setting a tag that does not exist, and saving a record, pool, object type or collection keeps it. A task sets and unsets only the tags its user sees. With the update to fylr 6.36 every existing tag got "View Tag" for "All users", so did the tags restored from a backup of an older fylr; a new tag needs it.
 
 If you want to **hide** all tags from specific **users**, you can define a **mask** and set the tags to "**Hide**". In case you only want to **prevent** specific **users** to **set/unset** a tag, please define a **workflow** (see below).
 
