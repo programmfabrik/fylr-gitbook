@@ -30,7 +30,7 @@ To allow a user to select other users or groups when sharing collections:
 * Assign **at least "Read" permissions** for the users.
 
 {% hint style="info" %}
-If **User A** should be able to share collections with **User B**, you must edit **User B** (or the group they belong to) and add **User A** (or the group User A belongs to) in the permissions tab. This ensures that User A can find and share collections with User B.
+If **User A** should be able to share collections with **User B**, you must edit **User B** (or the group they belong to) and add **User A** (or the group User A belongs to) in the permissions tab. This ensures that User A can find and share collections with User B. From fylr 6.36.0 the server checks this as well: a share, an export recipient or a workflow that names a user or group the saving user cannot find is refused as if it did not exist, also through the API. A share saved before stays, and an email address can always be shared with.
 {% endhint %}
 
 {% hint style="info" %}

@@ -62877,6 +62877,13 @@ components:
                 **Who** — references a principal an ACL grant addresses (or names
                 the owner of an object). Exactly one of `_owner`, `_pool_contact`,
                 `user`, `group` resolves; the rest are absent.
+
+                A save takes a `user` or `group` named by `_id` or `lookup:_id` only
+                when the session user may read it, as `GET /user/{id}` and
+                `GET /group/{id}` decide; another is answered like one that does not
+                exist (`UserNotFound`, `GroupNotFound`, `LookupNotFound`). Exempt are
+                a user or group the saved object stores already, a user given by
+                `login` and `type`, and saves of `system.root`.
             properties:
                 _basetype:
                     type: string

@@ -65646,7 +65646,7 @@
       },
       "WhoApi": {
         "type": "object",
-        "description": "**Who** — references a principal an ACL grant addresses (or names\nthe owner of an object). Exactly one of `_owner`, `_pool_contact`,\n`user`, `group` resolves; the rest are absent.\n",
+        "description": "**Who** — references a principal an ACL grant addresses (or names\nthe owner of an object). Exactly one of `_owner`, `_pool_contact`,\n`user`, `group` resolves; the rest are absent.\n\nA save takes a `user` or `group` named by `_id` or `lookup:_id` only\nwhen the session user may read it, as `GET /user/{id}` and\n`GET /group/{id}` decide; another is answered like one that does not\nexist (`UserNotFound`, `GroupNotFound`, `LookupNotFound`). Exempt are\na user or group the saved object stores already, a user given by\n`login` and `type`, and saves of `system.root`.\n",
         "properties": {
           "_basetype": {
             "type": "string",
