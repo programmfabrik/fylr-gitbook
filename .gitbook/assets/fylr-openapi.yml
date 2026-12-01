@@ -37105,11 +37105,14 @@ paths:
                             properties:
                                 new_password:
                                     type: string
-                                    description: The new password.
+                                    description: |
+                                        The new password, stored as sent. It must not begin or end
+                                        with whitespace or contain a control character, such as a
+                                        line break or a tab (`400` `PasswordInvalidCharacters`).
                                 password:
                                     type: string
                                     description: |
-                                        The current password, re-confirmed. Must be non-empty and
+                                        The current password, re-confirmed and compared as sent. Must be non-empty and
                                         must match the authenticated user's current password.
                             required:
                                 - new_password
@@ -58865,6 +58868,9 @@ components:
                         Plaintext password (write-only). Set on user creation to seed a
                         password; otherwise use `POST /user/change_password`. Never echoed
                         back in responses.
+                        A password that begins or ends with whitespace or contains a control
+                        character, such as a line break or a tab, is rejected with `400`
+                        `PasswordInvalidCharacters`.
                 _acl:
                     type: array
                     items:

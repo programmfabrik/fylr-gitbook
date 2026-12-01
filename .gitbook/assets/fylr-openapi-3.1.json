@@ -38996,11 +38996,11 @@
                 "properties": {
                   "new_password": {
                     "type": "string",
-                    "description": "The new password."
+                    "description": "The new password, stored as sent. It must not begin or end\nwith whitespace or contain a control character, such as a\nline break or a tab (`400` `PasswordInvalidCharacters`).\n"
                   },
                   "password": {
                     "type": "string",
-                    "description": "The current password, re-confirmed. Must be non-empty and\nmust match the authenticated user's current password.\n"
+                    "description": "The current password, re-confirmed and compared as sent. Must be non-empty and\nmust match the authenticated user's current password.\n"
                   }
                 },
                 "required": [
@@ -62081,7 +62081,7 @@
           "_password": {
             "type": "string",
             "maxLength": 100,
-            "description": "Plaintext password (write-only). Set on user creation to seed a\npassword; otherwise use `POST /user/change_password`. Never echoed\nback in responses.\n"
+            "description": "Plaintext password (write-only). Set on user creation to seed a\npassword; otherwise use `POST /user/change_password`. Never echoed\nback in responses.\nA password that begins or ends with whitespace or contains a control\ncharacter, such as a line break or a tab, is rejected with `400`\n`PasswordInvalidCharacters`.\n"
           },
           "_acl": {
             "type": "array",

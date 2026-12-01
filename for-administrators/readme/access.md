@@ -43,6 +43,8 @@ This message is displayed when a user sets a password and it does not meet the p
 
 Use regular expressions to define requirements for passwords. To only allow passwords with a length of 8 to 32 characters use ^.{8,32}$ for example.
 
+From fylr 6.36.0 a new password cannot begin or end with a space and cannot contain a line break, a tab or another control character, whatever the requirements allow. Passwords set before keep working.
+
 ### Blocking the login after too many failed attempts
 
 If a user tries to login too many times with a wrong password, further login attempts can be temporarily blocked. Attempts from the same IP address will be blocked. Attempts from other IP addresses for the same user account will not be blocked. From fylr 6.36.0 a successful login from another IP address does not lift the block, and while a `system.root` user is blocked, the login as another user with its password (`<login>/<password>`) is refused as well. From fylr 6.36.0 a wrong code of the two-factor challenge counts as a failed attempt as well.
