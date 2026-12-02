@@ -105,12 +105,14 @@ These adjustments are applied to the exported image before it is cropped.
 
 ### Saving a rendition as a file variant
 
-From fylr **6.36.0** the rendition editor can save a rendition as a file variant of its record instead of only downloading it. The **⋮** menu next to **Apply** offers:
+From fylr **6.36.0** the rendition editor can save a rendition as a file variant of its record, so you do not have to crop the image a second time in the record's variant editor. This works for a custom rendition and for the crop of a pre-defined one. The **⋮** next to **Apply** offers:
 
 * **Selected image**: *Save as variant* and *Save as preferred variant* save the selected image. The editor stays open, so you can crop and save one image after the other.
-* **All images**: *Apply and save as variants* and *Apply and save as preferred variants* apply the rendition and save every image of it.
+* **All images (n)**: *Apply and save as variants* and *Apply and save as preferred variants* save every image the count includes, apply the rendition and close the editor.
 
-The variant is the file the download gets, with the size, format, quality and watermark of the rendition. It is named after the rendition and added next to the existing variants, in the file field or the row of the nested table holding the file; a file of a linked record goes into its own record. Only the *preferred* options change the preferred file. Images excluded from the rendition, and images the rendition would not change, are not saved.
+The variant is the file the download gets, with the size, format, quality, DPI and watermark of the rendition. It is named after the rendition and added next to the existing variants, in the file field or in the row of the nested table that holds the file. Only the *preferred* options make it the preferred file. Saving changes the record, so you need the permission to edit it; an image that could not be saved is listed with the reason. Not saved and not counted are images excluded from the rendition, images the rendition would not change, files of linked records and files in a nested table inside another nested table.
+
+While the download dialog is open, the **Files** list marks a saved image with a green save icon (*Saved as file variant*). The download gets the files the dialog was opened with: a variant saved from it is not downloaded as well, also not with **Include File Variants**.
 
 ## Video Editor
 

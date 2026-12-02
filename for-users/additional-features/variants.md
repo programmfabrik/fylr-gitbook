@@ -66,6 +66,8 @@ To add, remove or reorder the variants of a file field:
 Saving a record does not re-upload files that were already there; only the
 variants you added or replaced are processed.
 
+From fylr **6.36.0** you can also save a cropped or resized image as a variant straight from the download dialog, see [Saving a rendition as a file variant](custom-renditions-and-crop-tool.md#saving-a-rendition-as-a-file-variant).
+
 ## Matching files by name during upload
 
 When you upload several files at once, fylr can decide **on its own** whether a
