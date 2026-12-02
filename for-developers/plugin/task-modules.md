@@ -116,7 +116,7 @@ fylr writes a JSON document to STDIN (`stdin: { type: body }`):
 
 ## Output
 
-The program writes **one JSON object per line** to STDOUT (`stdout: { type: body }`). fylr reads the lines as they arrive and writes each into the task log at once, so a running task shows its progress. Flush after every line (in Python `print(..., flush=True)`). A line that is not a JSON object goes into the log as text.
+The program writes **one JSON object per line** to STDOUT (`stdout: { type: body }`). fylr reads the lines as they arrive and writes each into the task log at once, so a running task shows its progress. Flush after every line (in Python `print(..., flush=True)`). Anything else on STDOUT ends the run in status `error`: a `print` of plain text, a `NaN` (Python's `json.dumps` writes one for a float NaN unless `allow_nan=False`) or a value that is not an object. The `status_msg` says `the output is no NDJSON` and quotes the text; the lines after it are not read. To log a debug message, write it as a line, e.g. `{"level": "debug", "msg": "…"}`.
 
 | Key | |
 | --- | --- |
