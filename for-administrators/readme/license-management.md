@@ -12,13 +12,15 @@ To ensure your system runs without interruption, you must upload a valid license
 * The license must be a valid **.json** file.&#x20;
 * Locate the license upload section and select the file provided to you.
 
+From fylr **6.36.0**, saving refuses a license that would leave only **root** able to log in. That is a license whose domains do not include the host of the instance's URL (`fylr.externalURL`), one that has expired or is not valid yet, or a bought license whose end date is before the release of the running fylr version. The error message names the problem, and the instance keeps its current license. For an instance that moves to a new domain, either upload a license that lists both domains before the move, or upload the new license as root after `fylr.externalURL` has changed. When `fylr.externalURL` is _localhost_ or ends in _.localhost_, every license is accepted.
+
 For more information on licenses, please refer to [fylr Licenses](../../license-management.md).
 
 <figure><img src="../../.gitbook/assets/image (1) (1).png" alt=""><figcaption><p>Where to find license management</p></figcaption></figure>
 
 ### Automatic Updates
 
-From fylr **6.36.0**, the **License Management** section has the option **Update the license automatically**. It is switched on by default and shown once a license with a license key is installed. Every 6 hours fylr asks the programmfabrik license server for a newer version of the installed license and installs it, so a renewed license reaches the instance without an upload. With the request, fylr sends its URL and its version. Switching the option on checks right away.
+From fylr **6.36.0**, the **License Management** section has the option **Update the license automatically**. It is switched on by default and shown once a license with a license key is installed. Every 6 hours fylr asks the programmfabrik license server for a newer version of the installed license and installs it, so a renewed license reaches the instance without an upload. With the request, fylr sends its URL and its version. A newer version that would leave only root able to log in, such as one that is not valid yet, is not installed; the next check tries again. Switching the option on checks right away.
 
 Switch the option off if your fylr has no outgoing internet access. Every installed update is listed as `LICENSE_AUTO_UPDATE` in the [Events](../events.md) manager. For details see [Automatic license updates](../../license-management.md#automatic-license-updates).
 

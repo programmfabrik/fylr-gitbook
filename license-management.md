@@ -78,6 +78,7 @@ From fylr **6.36.0**, fylr keeps its license current by itself. Every 6 hours it
 
 * fylr sends the complete signed license, not only the license key, so only an installation that holds a license can fetch its newer versions.
 * With the license, fylr sends its own address (`fylr.externalURL`) and its version. One license can run on several instances, and that is how the license server tells them apart.
+* A newer version with which only **root** could log in, such as one that is not valid yet or whose domains do not include the host of `fylr.externalURL`, is not installed; the next check tries again. An upload in the [License Management](for-administrators/readme/license-management.md) refuses such a license the same way.
 * fylr needs outgoing HTTPS access to `pfcrm.programmfabrik.de` for this. Without it, fylr logs a warning once a day; switch the update off in the [License Management](for-administrators/readme/license-management.md#automatic-updates) of the Base Configuration.
 * System administrators can point an installation at another license server, or switch the update off for it, with `fylr.licenseServer` in [fylr.yml](for-system-administrators/configuration/fylr.example.yml.md).
 * Every installed update is logged as a [`LICENSE_AUTO_UPDATE`](for-administrators/events/event-type-reference.md#license_auto_update) event.
