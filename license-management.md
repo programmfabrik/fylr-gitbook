@@ -61,7 +61,7 @@ From fylr **6.35.0**, the license can also determine which **plugins** an instan
 
 The cryptographically signed license contains:
 
-* A list of allowed domains(`fylr.externalURL`), which can be used to access the fylr server / instance
+* A list of allowed domains(`fylr.externalURL`), which can be used to access the fylr server / instance. From fylr **6.36.0**, an entry covers a host only when it matches the whole host name: `*` stands for any characters, so `*.example.com` covers every host below `example.com`, and all other characters stand for themselves
 * Edition of the license
 * License key
 * The information, whether it's a _subscription_ license, or a _buy_ license
