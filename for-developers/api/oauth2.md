@@ -20,27 +20,33 @@ The exact request and response of every endpoint below — `/api/oauth2/auth`, `
 
 ## Using the Access Token
 
-After a successful login, the response contains an `access_token`. Send it with every following request to the fylr API in one of these ways:
-
-**`Authorization` header (recommended):**
+After a successful login, the response contains an `access_token`. Send it with every following request to the fylr API in the `Authorization` header:
 
 ```
 Authorization: Bearer <access_token>
 ```
 
-**URL query parameter:**
-
-```
-?access_token=<access_token>
-```
-
-**`X-Fylr-Authorization` header** — a fallback for Safari, which can strip the `Authorization` header on cross-origin redirects:
+Safari can strip the `Authorization` header on cross-origin redirects. As a fallback, fylr also reads the token from `X-Fylr-Authorization`:
 
 ```
 X-Fylr-Authorization: Bearer <access_token>
 ```
 
-An access token is valid for **24 hours** (86400 seconds) by default; the lifetime is configurable in the base configuration.
+It is **strongly recommended** to only use the header to include the Access Token in a request. Only a client that cannot set a header at all should pass the token as a URL query parameter:
+
+```
+?access_token=<access_token>
+```
+
+{% hint style="danger" %}
+**Never put an access token into a URL that reaches a browser.**
+
+The token grants every right of its user, whatever [scopes](#scopes) were requested. URLs are kept in browser histories, server and proxy logs and `Referer` headers, and anyone who reads the token in one can use the API as that user until the token expires or is revoked.
+{% endhint %}
+
+To show files on a web page, use the file URLs from `/db`, search and `/eas` responses as they are: they carry a signature (which is valid for a certain time) and load without an access token, see [Signed file URLs](endpoints/README.md).
+
+An access token is valid for **24 hours** (86400 seconds) by default. The lifetime is configurable in the [base configuration](../../for-administrators/readme/user-management#oauth-service).
 
 ### When a token is rejected
 
