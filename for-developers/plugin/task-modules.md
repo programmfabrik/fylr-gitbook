@@ -154,6 +154,7 @@ for obj in inp["objects"]:
 * The object is saved as the version after the one the plugin got. If someone saved the object in between, the save fails and the object counts as failed.
 * The answer must be the object it was sent for: same `_objecttype`, `_system_object_id` and `_id`.
 * The save uses the mask of the object as sent, with the rights of the task owner. An object the owner may not change counts as failed.
+* What the mask shows but does not let the user edit (fields, also in nested rows, `_tags`, `_owner`, `_parents`) is left out of the save where the answer has it as sent: the stored value stays. A changed one fails the object.
 * The new version is the task owner's and has the time of the save: `_create_user`, `_created` and `_last_modified` of the answer are not taken. Changing `_acl` needs the `acl` right of the owner, an `_acl` answered as sent needs none.
 * `_comment` of the new version is `task <id> module "<module>": <msg>`.
 * An object the plugin answers `ok` without `object` is saved only if `set_unset_tags` changes its tags.
