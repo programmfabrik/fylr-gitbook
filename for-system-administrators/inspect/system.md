@@ -18,6 +18,8 @@ Re-index and purge are **instance-wide** and, on the backend port, **unauthentic
 
 Rebuilds the search index for every object from the database. Reachable as `GET /inspect/system/?reindex=1`; add `&blockFrontend=1` to put the instance into the `reindex` status until the new index is built and switched in: the web frontend and the API answer `503`, apart from the login, `/api/v1/settings`, `/api/v1/system`, `/api/oauth2` and, from 6.35.1, the file downloads of `/api/v1/eas/download`, and `/inspect/` stays reachable. From 6.35.1 a re-index that fails lifts the block again, and its `REINDEX_ERROR` event names the reason. Use it after a change that alters what is indexed (the release notes call these out) or to recover a corrupted index.
 
+Without `blockFrontend` the re-index runs in the background and users can keep working, including creating, editing and deleting records; no change is lost. While it runs, fylr indexes every change into the new index, but searches still use the old one until the re-index is finished and the new index is switched in. Until then, new and changed records are not found by their new values, and filters and hit counts can be out of date. A record always shows its current state, as its content comes from the database, not from the index. The re-index also adds load, so the instance can respond more slowly. To keep users out for the whole run, start it with `blockFrontend=1`.
+
 ### Purge
 
 `POST /inspect/system/purge` **permanently wipes all data** — objects, datamodel, users, configuration, everything. The button appears only when `fylr.allowpurge` and the base-config purge flag are both set, but the endpoint itself has no auth on the backend port. There is no undo.
