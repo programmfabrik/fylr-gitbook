@@ -75,7 +75,7 @@ fylr owns the loop. It adds three parameters in front of the module's own:
 
 fylr runs the search with the rights of the task owner and calls the exec once per page of up to 100 objects, sorted by `_system_object_id`. The plugin answers per object. fylr then saves, with the rights of the task owner, each object the plugin changed, and sets the tags. **The plugin does not write itself.**
 
-`state.custom` of the task holds `updated` and `failed` of the run. While a run pages, it also holds `search.after`, the last `_system_object_id` done: a run that ends early (error, cancel, timeout) leaves it, and the next run goes on after that object.
+`state.custom` of the task holds `updated` and `failed` of the run. With `incremental` in the search, a run takes the records modified in its window, as fylr's own modules do, without the objects the task saved itself. A run that ends early (error, cancel, timeout) leaves its window open, so the next run takes those records again.
 
 ### `kind: custom`
 
@@ -101,7 +101,8 @@ fylr writes a JSON document to STDIN (`stdin: { type: body }`):
       "params": { "field": "title", "value": "…", "search": { "…": "…" } },
       "state": { "…": "state.custom of the task" },
       "run_started_at": "2026-11-02T20:30:00Z",
-      "last_run_at": "2026-11-01T20:30:00Z",
+      "window_from": "2026-11-01T20:30:00Z",
+      "window_to": "2026-11-02T20:30:00Z",
       "user": { "user": { "_id": 4, "…": "…" } }
     }
   },
@@ -111,6 +112,7 @@ fylr writes a JSON document to STDIN (`stdin: { type: body }`):
 
 * `info` is also available as the `%info.json%` argument.
 * `params` hold the values of the task, with the defaults of the manifest; `secret` parameters are decrypted.
+* `window_from` and `window_to` are the window of an incremental run: the records modified from `window_from` (`null` before the first run that was done) to before `window_to`. A `custom` module that imports or exports incrementally takes them as its window.
 * `api_user_access_token` is an access token of the task owner. It is revoked when the run ends and lives at most as long as any access token (base config `oauth2.expirations`, 24 hours by default). Use it with `api_url` to [call back into the API](callbacks/contract.md#calling-back-into-the-api). Never send it to a third party.
 * `objects` (kind `search` only) are rendered as `POST /api/v1/search` renders them with `format: long`.
 
