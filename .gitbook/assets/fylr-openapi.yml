@@ -58817,11 +58817,23 @@ components:
                         confirm_email_sent_at:
                             type: string
                             format: date-time
-                            description: When the confirmation mail was last sent.
+                            description: |
+                                UTC time the confirmation mail was queued, in seconds. While it
+                                is set and `email_confirmed_at` is not, the login is rejected
+                                with `LoginUnconfirmedEmail`. An update with `null` or `""`
+                                withdraws the request: the login works again and the link of the
+                                mail is refused. Any other value is ignored, the time is set
+                                only by `confirm_email`.
                         email_confirmed_at:
                             type: string
                             format: date-time
-                            description: When the user confirmed their email.
+                            description: |
+                                UTC time the email was confirmed, in seconds, by the link of the
+                                confirmation mail or by a save. A save may set any time, read
+                                and stored as `login_valid_from` (a value it rejects is
+                                `RequestParseError`): a pending confirmation then no longer
+                                blocks the login. `null` or `""` keeps the stored time; a
+                                changed `email` removes it. Without an `email` it is dropped.
                         welcome_email:
                             type: boolean
                             description: |

@@ -62045,12 +62045,12 @@
               "confirm_email_sent_at": {
                 "type": "string",
                 "format": "date-time",
-                "description": "When the confirmation mail was last sent."
+                "description": "UTC time the confirmation mail was queued, in seconds. While it\nis set and `email_confirmed_at` is not, the login is rejected\nwith `LoginUnconfirmedEmail`. An update with `null` or `\"\"`\nwithdraws the request: the login works again and the link of the\nmail is refused. Any other value is ignored, the time is set\nonly by `confirm_email`.\n"
               },
               "email_confirmed_at": {
                 "type": "string",
                 "format": "date-time",
-                "description": "When the user confirmed their email."
+                "description": "UTC time the email was confirmed, in seconds, by the link of the\nconfirmation mail or by a save. A save may set any time, read\nand stored as `login_valid_from` (a value it rejects is\n`RequestParseError`): a pending confirmation then no longer\nblocks the login. `null` or `\"\"` keeps the stored time; a\nchanged `email` removes it. Without an `email` it is dropped.\n"
               },
               "welcome_email": {
                 "type": "boolean",
