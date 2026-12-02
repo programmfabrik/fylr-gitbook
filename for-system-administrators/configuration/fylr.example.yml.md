@@ -916,7 +916,10 @@ fylr:
       # webDAVHotfolderPath must be set to a folder where fylr will spin up a
       # WebDAV hotfolder with. The directory is created if it doesn't exist.
       # Only if the path is set, fylr will enable support for the drop hotfolder
-      # (write only). There is no default setting configured.
+      # (write only). There is no default setting configured. All fylr running
+      # on one database must share this directory (a network volume): each
+      # serves the hotfolder, one at a time imports the files. A fylr warns in
+      # its log when another one of the database does not see its files.
       webDAVHotfolderPath: ""
 
       # oauth2 server settings
