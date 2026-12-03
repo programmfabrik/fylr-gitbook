@@ -66,6 +66,10 @@ Format can be one of:
 | **square-brackets**   | \[_value1_]                               |
 | **dash**              | _value1_ - _value2_                       |
 | **pipe**              | _value1_ \| _value2_                      |
+| **slash** (from 6.36.0)  | _value1_ / _value2_                    |
+| **period** (from 6.36.0) | _value1_. _value2_                     |
+
+The last value of a standard gets no trailing mark, so **period** on the last field adds no dot. Brackets are always kept.
 
 ### search.fulltext
 
