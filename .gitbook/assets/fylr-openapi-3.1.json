@@ -41899,7 +41899,7 @@
       "description": "Subscribe to the event log over a **WebSocket**. The connection is\nupgraded and new pollable events are pushed as they happen, one `EventApi`\nper JSON text frame, until the socket is closed. Inbound client messages\nare discarded. Requires an authenticated user.\n",
       "get": {
         "summary": "WebSocket stream of new events.",
-        "description": "Upgrades the connection to a **WebSocket** (the handler calls the\ngorilla/websocket upgrader) and pushes new pollable events as they\nhappen. Each event is sent as one JSON text frame carrying the\n`EventApi` object. The client should connect with the `ws://`/`wss://`\nscheme; any inbound message from the client is discarded.\n",
+        "description": "Upgrades the connection to a **WebSocket** (the handler calls the\ngorilla/websocket upgrader) and pushes new pollable events as they\nhappen. Each event is sent as one JSON text frame carrying the\n`EventApi` object. The client should connect with the `ws://`/`wss://`\nscheme; any inbound message from the client is discarded.\n\nThe server sends a ping frame every 25 seconds, so proxies and CDNs\nthat close idle connections keep a stream without events open; a\nWebSocket client answers it with a pong, browsers do so on their own.\nA frame the server cannot write within 10 seconds ends the stream.\n",
         "responses": {
           "101": {
             "description": "The connection was upgraded to a WebSocket. New events follow as\nJSON text frames (one `EventApi` per frame) until the socket is\nclosed.\n"

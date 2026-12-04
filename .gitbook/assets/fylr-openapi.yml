@@ -40068,6 +40068,11 @@ paths:
                 happen. Each event is sent as one JSON text frame carrying the
                 `EventApi` object. The client should connect with the `ws://`/`wss://`
                 scheme; any inbound message from the client is discarded.
+
+                The server sends a ping frame every 25 seconds, so proxies and CDNs
+                that close idle connections keep a stream without events open; a
+                WebSocket client answers it with a pong, browsers do so on their own.
+                A frame the server cannot write within 10 seconds ends the stream.
             responses:
                 "101":
                     description: |
