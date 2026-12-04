@@ -33,73 +33,395 @@ Contact: support@programmfabrik.de
 
 ## Third-party software
 
-fylr contains third-party open source software. Its license texts follow, each
-once, below the components it applies to and their copyright notices.
+fylr contains third-party open source software. Its components are listed
+below with their version, their license and their copyright notice. The
+license texts follow the list, each once. A license which projects word
+differently has its texts numbered, and the list says which one is the text of
+a component.
 
-The programs of the fylr container image carry their own license texts, in
-`/usr/share/doc/<package>/copyright`.
+The programs of the fylr container image carry their own license texts, which
+the image has below `/usr/share/doc`.
+
+### Components
+
+| Component                                                                    | Version                               | License                           | Copyright notice                                                              |
+| ---------------------------------------------------------------------------- | ------------------------------------- | --------------------------------- | ----------------------------------------------------------------------------- |
+| [ace-builds](https://github.com/ajaxorg/ace-builds)                          | 1.44.0                                | BSD-3-Clause (2)                  | Copyright (c) 2010, Ajax.org B.V.<br>All rights reserved.                     |
+| [blurhash-js](https://blurha.sh/)                                            |                                       | MIT                               | Copyright (c) 2020 Dennis Bystrow                                             |
+| [bowser](https://github.com/ded/bowser)                                      |                                       | MIT                               | Bowser - a browser detector<br>https://github.com/ded/bowser<br>MIT License \| (c) Dustin Diaz 2015 |
+| [chroma.js](https://gka.github.io/chroma.js/)                                | 2.4.2                                 | BSD-3-Clause (3)                  |                                                                               |
+| cloud.google.com/go/auth                                                     | v0.19.0                               | Apache-2.0                        |                                                                               |
+| cloud.google.com/go/auth/oauth2adapt                                         | v0.2.8                                | Apache-2.0                        |                                                                               |
+| cloud.google.com/go/compute/metadata                                         | v0.9.0                                | Apache-2.0                        |                                                                               |
+| [coordinate-parser](https://github.com/otto-dev/coordinate-parser)           | 1.0.7                                 | Apache-2.0                        | Copyright 2016 Weprog GmbH.                                                   |
+| dario.cat/mergo                                                              | v1.0.2                                | BSD-3-Clause (4)                  | Copyright (c) 2013 Dario Castañé. All rights reserved.<br>Copyright (c) 2012 The Go Authors. All rights reserved. |
+| [dompurify](https://github.com/cure53/DOMPurify)                             | 3.4.12                                | MPL-2.0 OR Apache-2.0             |                                                                               |
+| [email-addresses](https://github.com/jackbearheart/email-addresses)          | 5.0.0                                 | MIT                               | Copyright (c) 2013 Fog Creek Software                                         |
+| [font-awesome](https://fontawesome.com/v4/)                                  | 4.7.0                                 | OFL-1.1 AND MIT                   |                                                                               |
+| [formatcoords](https://github.com/nerik/formatcoords)                        | 1.1.3                                 | ISC                               |                                                                               |
+| github.com/AfterShip/email-verifier                                          | v1.4.1                                | MIT                               | Copyright (c) 2020 AfterShip                                                  |
+| github.com/alecthomas/kong                                                   | v1.16.1                               | MIT                               | Copyright (C) 2018 Alec Thomas                                                |
+| github.com/andybalholm/cascadia                                              | v1.3.4                                | BSD-2-Clause                      | Copyright (c) 2011 Andy Balholm. All rights reserved.                         |
+| github.com/antchfx/xmlquery                                                  | v1.5.1                                | MIT                               |                                                                               |
+| github.com/antchfx/xpath                                                     | v1.3.6                                | MIT                               |                                                                               |
+| github.com/aws/aws-sdk-go-v2                                                 | v1.45.1                               | Apache-2.0                        |                                                                               |
+| github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream                        | v1.7.20                               | Apache-2.0                        |                                                                               |
+| github.com/aws/aws-sdk-go-v2/config                                          | v1.33.1                               | Apache-2.0                        |                                                                               |
+| github.com/aws/aws-sdk-go-v2/credentials                                     | v1.20.1                               | Apache-2.0                        |                                                                               |
+| github.com/aws/aws-sdk-go-v2/feature/ec2/imds                                | v1.19.1                               | Apache-2.0                        |                                                                               |
+| github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager                      | v0.2.3                                | Apache-2.0                        |                                                                               |
+| github.com/aws/aws-sdk-go-v2/internal/configsources                          | v1.5.1                                | Apache-2.0                        |                                                                               |
+| github.com/aws/aws-sdk-go-v2/internal/endpoints/v2                           | v2.8.1                                | Apache-2.0                        |                                                                               |
+| github.com/aws/aws-sdk-go-v2/internal/sync/singleflight                      | v1.45.1                               | BSD-3-Clause (4)                  | Copyright (c) 2009 The Go Authors. All rights reserved.                       |
+| github.com/aws/aws-sdk-go-v2/internal/v4a                                    | v1.5.1                                | Apache-2.0                        |                                                                               |
+| github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding                | v1.13.19                              | Apache-2.0                        |                                                                               |
+| github.com/aws/aws-sdk-go-v2/service/internal/checksum                       | v1.11.1                               | Apache-2.0                        |                                                                               |
+| github.com/aws/aws-sdk-go-v2/service/internal/presigned-url                  | v1.14.1                               | Apache-2.0                        |                                                                               |
+| github.com/aws/aws-sdk-go-v2/service/internal/s3shared                       | v1.20.1                               | Apache-2.0                        |                                                                               |
+| github.com/aws/aws-sdk-go-v2/service/s3                                      | v1.109.1                              | Apache-2.0                        |                                                                               |
+| github.com/aws/aws-sdk-go-v2/service/signin                                  | v1.7.1                                | Apache-2.0                        |                                                                               |
+| github.com/aws/aws-sdk-go-v2/service/sso                                     | v1.35.1                               | Apache-2.0                        |                                                                               |
+| github.com/aws/aws-sdk-go-v2/service/ssooidc                                 | v1.40.1                               | Apache-2.0                        |                                                                               |
+| github.com/aws/aws-sdk-go-v2/service/sts                                     | v1.47.1                               | Apache-2.0                        |                                                                               |
+| github.com/aws/smithy-go                                                     | v1.28.1                               | Apache-2.0                        |                                                                               |
+| github.com/aws/smithy-go/internal/sync/singleflight                          | v1.28.1                               | BSD-3-Clause (4)                  | Copyright (c) 2009 The Go Authors. All rights reserved.                       |
+| github.com/Azure/azure-sdk-for-go/sdk/azcore                                 | v1.22.0                               | MIT                               | Copyright (c) Microsoft Corporation.                                          |
+| github.com/Azure/azure-sdk-for-go/sdk/azidentity                             | v1.13.1                               | MIT                               | Copyright (c) Microsoft Corporation.                                          |
+| github.com/Azure/azure-sdk-for-go/sdk/internal                               | v1.12.0                               | MIT                               | Copyright (c) Microsoft Corporation.                                          |
+| github.com/Azure/azure-sdk-for-go/sdk/storage/azblob                         | v1.8.0                                | MIT                               | Copyright (c) Microsoft Corporation. All rights reserved.                     |
+| github.com/Azure/go-ntlmssp                                                  | v0.1.1                                | MIT                               | Copyright (c) 2016 Microsoft                                                  |
+| github.com/AzureAD/microsoft-authentication-library-for-go/apps              | v1.7.2                                | MIT                               | Copyright (c) Microsoft Corporation.                                          |
+| github.com/bahlo/generic-list-go                                             | v0.2.0                                | BSD-3-Clause (4)                  | Copyright (c) 2009 The Go Authors. All rights reserved.                       |
+| github.com/bbrks/go-blurhash                                                 | v1.2.0                                | MIT                               | Copyright (c) 2019 Ben Brooks                                                 |
+| github.com/beevik/etree                                                      | v1.7.1                                | BSD-2-Clause                      | Copyright 2015-2024 Brett Vickers. All rights reserved.                       |
+| github.com/beorn7/perks/quantile                                             | v1.0.1                                | MIT                               | Copyright (C) 2013 Blake Mizerany                                             |
+| github.com/bits-and-blooms/bitset                                            | v1.29.0                               | BSD-3-Clause (4)                  | Copyright (c) 2014 the bitset authors. All rights reserved.                   |
+| github.com/blevesearch/bleve/v2/numeric                                      | v2.6.3                                | Apache-2.0                        |                                                                               |
+| github.com/blevesearch/segment                                               | v0.9.1                                | Apache-2.0                        |                                                                               |
+| github.com/boombuler/barcode                                                 | v1.0.1-0.20190219062509-6c824513bacc  | MIT                               | Copyright (c) 2014 Florian Sundermann                                         |
+| github.com/buger/jsonparser                                                  | v1.1.2                                | MIT                               | Copyright (c) 2016 Leonid Bugaev                                              |
+| github.com/caddyserver/certmagic                                             | v0.25.4                               | Apache-2.0                        |                                                                               |
+| github.com/caddyserver/zerossl                                               | v0.1.5                                | MIT                               | Copyright (c) 2024 Matthew Holt                                               |
+| github.com/cespare/xxhash/v2                                                 | v2.3.0                                | MIT                               | Copyright (c) 2016 Caleb Spare                                                |
+| github.com/clipperhouse/displaywidth                                         | v0.11.0                               | MIT                               | Copyright (c) 2025 Matt Sherman                                               |
+| github.com/clipperhouse/uax29/v2/graphemes                                   | v2.7.0                                | MIT                               | Copyright (c) 2020 Matt Sherman                                               |
+| github.com/crewjam/httperr                                                   | v0.2.0                                | BSD-2-Clause                      | Copyright (c) 2016, Ross Kinder<br>All rights reserved.                       |
+| github.com/crewjam/saml                                                      | v0.5.1                                | BSD-2-Clause                      | Copyright (c) 2015, Ross Kinder<br>All rights reserved.                       |
+| github.com/davecgh/go-spew/spew                                              | v1.1.2-0.20180830191138-d8f796af33cc  | ISC                               | Copyright (c) 2012-2016 Dave Collins \<dave@davec.name\>                      |
+| github.com/dlclark/regexp2                                                   | v1.12.0                               | MIT                               | Copyright (c) Doug Clark                                                      |
+| github.com/dlclark/regexp2/v2                                                | v2.5.2                                | MIT                               | Copyright (c) Doug Clark                                                      |
+| github.com/dop251/goja                                                       | v0.0.0-20260826204918-8f1c0696a37b    | MIT                               | Copyright (c) 2016 Dmitry Panov<br>Copyright (c) 2012 Robert Krimen           |
+| github.com/dop251/goja/ftoa                                                  | v0.0.0-20260826204918-8f1c0696a37b    | LicenseRef-MIT-Lucent             | Copyright (C) 1998, 1999 by Lucent Technologies<br>All Rights Reserved        |
+| github.com/dop251/goja/ftoa/internal/fast                                    | v0.0.0-20260826204918-8f1c0696a37b    | BSD-3-Clause (4)                  | Copyright 2014, the V8 project authors. All rights reserved.                  |
+| github.com/dustin/go-humanize                                                | v1.0.1                                | MIT                               | Copyright (c) 2005-2008  Dustin Sallings \<dustin@spy.net\><br>\<http://www.opensource.org/licenses/mit-license.php\> |
+| github.com/ebitengine/purego                                                 | v0.10.2                               | Apache-2.0                        |                                                                               |
+| github.com/elastic/go-elasticsearch/v7                                       | v7.17.10                              | Apache-2.0                        | Copyright 2018 Elasticsearch BV                                               |
+| github.com/fatih/color                                                       | v1.19.0                               | MIT                               | Copyright (c) 2013 Fatih Arslan                                               |
+| github.com/felixge/httpsnoop                                                 | v1.1.0                                | MIT                               | Copyright (c) 2016 Felix Geisendörfer (felix@debuggable.com)                  |
+| github.com/fxamacker/cbor/v2                                                 | v2.9.3                                | MIT                               | Copyright (c) 2019-present Faye Amacker                                       |
+| github.com/gabriel-vasile/mimetype                                           | v1.4.15                               | MIT                               | Copyright (c) 2018 Gabriel Vasile                                             |
+| github.com/go-asn1-ber/asn1-ber                                              | v1.5.8                                | MIT                               | Copyright (c) 2011-2015 Michael Mitton (mmitton@gmail.com)<br>Portions copyright (c) 2015-2016 go-asn1-ber Authors |
+| github.com/go-ldap/ldap/v3                                                   | v3.4.14                               | MIT                               | Copyright (c) 2011-2015 Michael Mitton (mmitton@gmail.com)<br>Portions copyright (c) 2015-2024 go-ldap Authors |
+| github.com/go-logr/logr                                                      | v1.4.3                                | Apache-2.0                        |                                                                               |
+| github.com/go-logr/stdr                                                      | v1.2.2                                | Apache-2.0                        |                                                                               |
+| github.com/go-ole/go-ole                                                     | v1.3.0                                | MIT                               | Copyright © 2013-2017 Yasuhiro Matsumoto, \<mattn.jp@gmail.com\>              |
+| github.com/go-sourcemap/sourcemap                                            | v2.1.4                                | BSD-2-Clause                      | Copyright (c) 2016 The github.com/go-sourcemap/sourcemap Contributors.<br>All rights reserved. |
+| github.com/go-viper/mapstructure/v2                                          | v2.5.0                                | MIT                               | Copyright (c) 2013 Mitchell Hashimoto                                         |
+| github.com/go-webauthn/webauthn                                              | v0.18.0                               | BSD-3-Clause (6)                  | Copyright (c) 2025 github.com/go-webauthn/webauthn authors.                   |
+| github.com/go-webauthn/x/crypto/secp256k1                                    | v0.3.0                                | ISC                               | Copyright (c) 2013-2017 The btcsuite developers<br>Copyright (c) 2015-2024 The Decred developers<br>Copyright (c) 2017 The Lightning Network Developers |
+| github.com/go-webauthn/x/encoding/asn1                                       | v0.3.0                                | BSD-3-Clause (6)                  | Copyright (c) 2021-2023 github.com/go-webauthn authors.                       |
+| github.com/go-webauthn/x/revoke                                              | v0.3.0                                | BSD-2-Clause                      | Copyright (c) 2014 CloudFlare Inc.                                            |
+| github.com/go-xmlfmt/xmlfmt                                                  | v1.1.3                                | MIT                               | Copyright (c) 2016 go-xmlfmt                                                  |
+| github.com/goccy/go-json                                                     | v0.10.6                               | MIT                               | Copyright (c) 2020 Masaaki Goshima                                            |
+| github.com/gofrs/uuid                                                        | v4.4.0                                | MIT                               | Copyright (C) 2013-2018 by Maxim Bublis \<b@codemonkey.ru\>                   |
+| github.com/golang-jwt/jwt/v4                                                 | v4.5.2                                | MIT                               | Copyright (c) 2012 Dave Grijalva<br>Copyright (c) 2021 golang-jwt maintainers |
+| github.com/golang-jwt/jwt/v5                                                 | v5.3.1                                | MIT                               | Copyright (c) 2012 Dave Grijalva<br>Copyright (c) 2021 golang-jwt maintainers |
+| github.com/golang/groupcache/lru                                             | v0.0.0-20241129210726-2c02b8208cf8    | Apache-2.0                        |                                                                               |
+| github.com/google/go-tpm                                                     | v0.9.8                                | Apache-2.0                        |                                                                               |
+| github.com/google/pprof/profile                                              | v0.0.0-20260802141513-ef3492d7dac3    | Apache-2.0                        |                                                                               |
+| github.com/google/s2a-go                                                     | v0.1.9                                | Apache-2.0                        |                                                                               |
+| github.com/google/uuid                                                       | v1.6.0                                | BSD-3-Clause (4)                  | Copyright (c) 2009,2014 Google Inc. All rights reserved.                      |
+| github.com/google/wire                                                       | v0.7.0                                | Apache-2.0                        |                                                                               |
+| github.com/googleapis/enterprise-certificate-proxy/client                    | v0.3.14                               | Apache-2.0                        |                                                                               |
+| github.com/googleapis/gax-go/v2                                              | v2.19.0                               | BSD-3-Clause (4)                  | Copyright 2016, Google Inc.<br>All rights reserved.                           |
+| github.com/gorilla/css/scanner                                               | v1.0.1                                | BSD-3-Clause (4)                  | Copyright (c) 2023 The Gorilla Authors. All rights reserved.                  |
+| github.com/gorilla/mux                                                       | v1.8.1                                | BSD-3-Clause (4)                  | Copyright (c) 2023 The Gorilla Authors. All rights reserved.                  |
+| github.com/gorilla/websocket                                                 | v1.5.3                                | BSD-2-Clause                      | Copyright (c) 2013 The Gorilla WebSocket Authors. All rights reserved.        |
+| github.com/gosimple/slug                                                     | v1.15.0                               | MPL-2.0                           |                                                                               |
+| github.com/gosimple/unidecode                                                | v1.0.1                                | Apache-2.0                        | Copyright 2014 Rainy Cape S.L. \<hello@rainycape.com\>                        |
+| github.com/grantae/certinfo                                                  | v0.0.0-20170412194111-59d56a35515b    | MIT                               | Copyright (c) 2016 Grant Ayers                                                |
+| github.com/hbollon/go-edlib                                                  | v1.7.0                                | MIT                               | Copyright (c) 2020 Hugo Bollon                                                |
+| github.com/huandu/xstrings                                                   | v1.5.0                                | MIT                               | Copyright (c) 2015 Huan Du                                                    |
+| github.com/inbucket/html2text                                                | v1.0.0                                | MIT                               | Copyright (c) 2015 Jay Taylor                                                 |
+| github.com/jackc/pgpassfile                                                  | v1.0.0                                | MIT                               | Copyright (c) 2019 Jack Christensen                                           |
+| github.com/jackc/pgservicefile                                               | v0.0.0-20240606120523-5a60cdf6a761    | MIT                               | Copyright (c) 2020 Jack Christensen                                           |
+| github.com/jackc/pgx/v5                                                      | v5.11.0                               | MIT                               | Copyright (c) 2013-2021 Jack Christensen                                      |
+| github.com/jackc/puddle/v2                                                   | v2.2.2                                | MIT                               | Copyright (c) 2018 Jack Christensen                                           |
+| github.com/jbenet/go-context/io                                              | v0.0.0-20150711004518-d14ea06fba99    | MIT                               | Copyright (c) 2014 Juan Batiz-Benet                                           |
+| github.com/jonboulle/clockwork                                               | v0.5.0                                | Apache-2.0                        |                                                                               |
+| github.com/josharian/intern                                                  | v1.0.0                                | MIT                               | Copyright (c) 2019 Josh Bleecher Snyder                                       |
+| github.com/kardianos/service                                                 | v1.3.0                                | Zlib                              | Copyright (c) 2015 Daniel Theophanes                                          |
+| github.com/kataras/tablewriter                                               | v0.0.0-20180708051242-e063d29b7c23    | MIT                               | Copyright (C) 2014 by Oleku Konko                                             |
+| github.com/klauspost/compress                                                | v1.20.3                               | Apache-2.0 OR BSD-3-Clause OR MIT | Copyright (c) 2012 The Go Authors. All rights reserved.<br>Copyright (c) 2019 Klaus Post. All rights reserved.<br>Copyright 2016-2017 The New York Times Company<br>Copyright (c) 2015 Klaus Post<br>Copyright (c) 2011 The Snappy-Go Authors. All rights reserved.<br>copyright notice, this list of conditions and the following disclaimer<br>Copyright 2016 The filepathx Authors |
+| github.com/klauspost/compress/internal/snapref                               | v1.20.3                               | BSD-3-Clause (4)                  | Copyright (c) 2011 The Snappy-Go Authors. All rights reserved.                |
+| github.com/klauspost/compress/zstd/internal/xxhash                           | v1.20.3                               | MIT                               | Copyright (c) 2016 Caleb Spare                                                |
+| github.com/klauspost/cpuid/v2                                                | v2.3.0                                | MIT                               | Copyright (c) 2015 Klaus Post                                                 |
+| github.com/kylelemons/godebug                                                | v1.1.0                                | Apache-2.0                        |                                                                               |
+| github.com/landoop/tableprinter                                              | v0.0.0-20201125135848-89e81fc956e7    | Apache-2.0                        | Copyright 2018 lensesio                                                       |
+| github.com/libdns/libdns                                                     | v1.1.1                                | MIT                               | Copyright (c) 2020 Matthew Holt                                               |
+| github.com/logrusorgru/aurora                                                | v2.0.3                                | Unlicense                         |                                                                               |
+| github.com/lucasb-eyer/go-colorful                                           | v1.4.1                                | MIT                               | Copyright (c) 2013 Lucas Beyer                                                |
+| github.com/mailru/easyjson                                                   | v0.9.2                                | MIT                               | Copyright (c) 2016 Mail.Ru Group                                              |
+| github.com/Masterminds/goutils                                               | v1.1.1                                | Apache-2.0                        |                                                                               |
+| github.com/Masterminds/semver/v3                                             | v3.5.0                                | MIT                               | Copyright (C) 2014-2019, Matt Butcher and Matt Farina                         |
+| github.com/Masterminds/sprig/v3                                              | v3.3.0                                | MIT                               | Copyright (C) 2013-2020 Masterminds                                           |
+| github.com/mattermost/xml-roundtrip-validator                                | v0.1.0                                | Apache-2.0                        |                                                                               |
+| github.com/mattn/go-colorable                                                | v0.1.14                               | MIT                               | Copyright (c) 2016 Yasuhiro Matsumoto                                         |
+| github.com/mattn/go-isatty                                                   | v0.0.24                               | MIT                               | Copyright (c) Yasuhiro MATSUMOTO \<mattn.jp@gmail.com\>                       |
+| github.com/mattn/go-runewidth                                                | v0.0.23                               | MIT                               | Copyright (c) 2016 Yasuhiro Matsumoto                                         |
+| github.com/mattn/go-shellwords                                               | v1.0.14                               | MIT                               | Copyright (c) 2017 Yasuhiro Matsumoto                                         |
+| github.com/mattn/go-sqlite3                                                  | v1.14.50                              | MIT                               | Copyright (c) 2014 Yasuhiro Matsumoto                                         |
+| github.com/mholt/acmez/v3                                                    | v3.1.6                                | Apache-2.0                        |                                                                               |
+| github.com/miekg/dns                                                         | v1.1.72                               | BSD-3-Clause (6)                  | Copyright (c) 2009, The Go Authors. Extensions copyright (c) 2011, Miek Gieben.<br>All rights reserved. |
+| github.com/mitchellh/copystructure                                           | v1.2.0                                | MIT                               | Copyright (c) 2014 Mitchell Hashimoto                                         |
+| github.com/mitchellh/reflectwalk                                             | v1.0.2                                | MIT                               | Copyright (c) 2013 Mitchell Hashimoto                                         |
+| github.com/mmcloughlin/geohash                                               | v0.10.0                               | MIT                               | Copyright (c) 2015 Michael McLoughlin                                         |
+| github.com/munnerz/goautoneg                                                 | v0.0.0-20191010083416-a7dc8b61c822    | BSD-3-Clause (7)                  | Copyright (c) 2011, Open Knowledge Foundation Ltd.<br>All rights reserved.    |
+| github.com/ncruces/go-strftime                                               | v1.0.0                                | MIT                               | Copyright (c) 2022 Nuno Cruces                                                |
+| github.com/nfnt/resize                                                       | v0.0.0-20180221191011-83c6a9932646    | ISC                               | Copyright (c) 2012, Jan Schlicht \<jan.schlicht@gmail.com\>                   |
+| github.com/olekukonko/cat                                                    | v0.0.0-20250911104152-50322a0618f6    | MIT                               | Copyright (c) 2025 Oleku Konko                                                |
+| github.com/olekukonko/errors                                                 | v1.3.0                                | MIT                               | Copyright (c) 2025 Oleku Konko                                                |
+| github.com/olekukonko/ll                                                     | v0.1.8                                | MIT                               | Copyright (c) 2025 Oleku Konko                                                |
+| github.com/olekukonko/tablewriter                                            | v1.1.4                                | MIT                               | Copyright (C) 2014 by Oleku Konko                                             |
+| github.com/olivere/elastic/v7/config                                         | v7.0.32                               | MIT                               | Copyright © 2012-2015 Oliver Eilhard                                          |
+| github.com/olivere/elastic/v7/uritemplates                                   | v7.0.32                               | MIT                               | Copyright (c) 2013 Joshua Tacoma                                              |
+| github.com/pb33f/jsonpath/pkg/jsonpath                                       | v0.8.2                                | Apache-2.0                        |                                                                               |
+| github.com/pb33f/libopenapi                                                  | v0.38.7                               | MIT                               | Copyright (c) 2022-2025 Princess Beef Heavy Industries, LLC / Dave Shanley    |
+| github.com/pb33f/ordered-map/v2                                              | v2.3.1                                | Apache-2.0                        |                                                                               |
+| github.com/philhofer/fwd                                                     | v1.2.0                                | MIT                               | Copyright (c) 2014-2015, Philip Hofer                                         |
+| github.com/pkg/browser                                                       | v0.0.0-20240102092130-5ac0b6a4141c    | BSD-2-Clause                      | Copyright (c) 2014, Dave Cheney \<dave@cheney.net\><br>All rights reserved.   |
+| github.com/pkg/errors                                                        | v0.9.1                                | BSD-2-Clause                      | Copyright (c) 2015, Dave Cheney \<dave@cheney.net\><br>All rights reserved.   |
+| github.com/pquerna/otp                                                       | v1.5.0                                | Apache-2.0                        |                                                                               |
+| github.com/programmfabrik/elastic/v7                                         | v7.0.31-0.20220107153946-70fc46807afe | MIT                               | Copyright © 2012-2015 Oliver Eilhard                                          |
+| github.com/programmfabrik/fylr-build-plugin/pluginseal                       | v1.9.0                                | Unlicense                         |                                                                               |
+| github.com/programmfabrik/go-datasize                                        | v0.0.0-20230103131654-7145e216c8b9    | MIT                               | Copyright (c) 2016 Maciej Lisiewski                                           |
+| github.com/programmfabrik/go-email                                           | v0.0.0-20230712170028-d40481e23141    | MIT                               | Copyright (c) 2013 Jordan Wright                                              |
+| github.com/programmfabrik/go-iso8601                                         | v0.0.0-20260908085253-529901e90db0    | MIT                               | Copyright (c) 2026 Programmfabrik GmbH                                        |
+| github.com/programmfabrik/sqlpro                                             | v0.0.0-20261126103744-3270706de6cc    | MIT                               | Copyright (c) 2019 Programmfabrik GmbH                                        |
+| github.com/prometheus/client_golang/internal/github.com/golang/gddo/httputil | v1.24.1                               | BSD-3-Clause (4)                  | Copyright (c) 2013 The Go Authors. All rights reserved.                       |
+| github.com/prometheus/client_golang/prometheus                               | v1.24.1                               | Apache-2.0                        |                                                                               |
+| github.com/prometheus/client_model/go                                        | v0.6.2                                | Apache-2.0                        |                                                                               |
+| github.com/prometheus/common                                                 | v0.70.1                               | Apache-2.0                        |                                                                               |
+| github.com/prometheus/procfs                                                 | v0.21.1                               | Apache-2.0                        |                                                                               |
+| github.com/PuerkitoBio/goquery                                               | v1.13.0                               | BSD-3-Clause (5)                  | Copyright (c) 2012-2021, Martin Angers & Contributors<br>All rights reserved. |
+| github.com/remyoudompheng/bigfft                                             | v0.0.0-20230129092748-24d4a6f8daec    | BSD-3-Clause (4)                  | Copyright (c) 2012 The Go Authors. All rights reserved.                       |
+| github.com/richardlehane/mscfb                                               | v1.0.7                                | Apache-2.0                        |                                                                               |
+| github.com/richardlehane/msoleps/types                                       | v1.0.6                                | Apache-2.0                        |                                                                               |
+| github.com/RoaringBitmap/roaring/v2                                          | v2.30.0                               | Apache-2.0 OR BSD-3-Clause (1)    | Copyright 2016 by the authors<br>Copyright (c) 2009 The Go Authors. All rights reserved.<br>copyright notice, this list of conditions and the following disclaimer |
+| github.com/robert-nix/ansihtml                                               | v1.0.1                                | MIT                               | Copyright (c) 2020 Robert Nix                                                 |
+| github.com/rs/zerolog                                                        | v1.35.1                               | MIT                               | Copyright (c) 2017 Olivier Poitrey                                            |
+| github.com/russellhaering/goxmldsig                                          | v1.6.1                                | Apache-2.0                        |                                                                               |
+| github.com/saintfish/chardet                                                 | v0.0.0-20230101081208-5e3ef4b5456d    | MIT                               | Copyright (c) 2012 chardet Authors<br>Partial of the Software is derived from ICU project. See icu-license.html for<br>license of the derivative portions. |
+| github.com/shirou/gopsutil/v4                                                | v4.26.7                               | BSD-3-Clause (8)                  |                                                                               |
+| github.com/shopspring/decimal                                                | v1.4.0                                | MIT                               | Copyright (c) 2015 Spring, Inc.<br>- Based on https://github.com/oguzbilgic/fpd, which has the following license:<br>Copyright (c) 2013 Oguz Bilgic |
+| github.com/skip2/go-qrcode                                                   | v0.0.0-20200617195104-da1b6568686e    | MIT                               | Copyright (c) 2014 Tom Harwood                                                |
+| github.com/spf13/cast                                                        | v1.10.0                               | MIT                               | Copyright (c) 2014 Steve Francia                                              |
+| github.com/ssor/bom                                                          | v0.0.0-20170718123548-6386211fdfcf    | MIT                               | Copyright (c) 2017 Asher                                                      |
+| github.com/theplant/cldr                                                     | v0.0.0-20190423050709-9f76f7ce4ee8    | MIT                               | Copyright (c) 2019 The Plant Co., Ltd.                                        |
+| github.com/tidwall/gjson                                                     | v1.19.0                               | MIT                               | Copyright (c) 2016 Josh Baker                                                 |
+| github.com/tidwall/match                                                     | v1.2.0                                | MIT                               | Copyright (c) 2016 Josh Baker                                                 |
+| github.com/tidwall/pretty                                                    | v1.2.1                                | MIT                               | Copyright (c) 2017 Josh Baker                                                 |
+| github.com/tidwall/sjson                                                     | v1.2.5                                | MIT                               | Copyright (c) 2016 Josh Baker                                                 |
+| github.com/tiendc/go-deepcopy                                                | v1.7.2                                | MIT                               | Copyright (c) 2023 tiendc                                                     |
+| github.com/tinylib/msgp/msgp                                                 | v1.6.4                                | MIT                               | Copyright (c) 2014 Philip Hofer<br>Portions Copyright (c) 2009 The Go Authors (license at http://golang.org) where indicated |
+| github.com/tredoe/osutil/user/crypt                                          | v1.5.0                                | BSD-2-Clause                      | Copyright (c) 2012, Jeramey Crawford \<jeramey@antihe.ro\><br>Copyright (c) 2013, Jonas mg<br>All rights reserved. |
+| github.com/twpayne/go-geom                                                   | v1.6.1                                | BSD-2-Clause                      | Copyright (c) 2013, Tom Payne<br>All rights reserved.                         |
+| github.com/vanng822/css                                                      | v1.0.1                                | MIT                               | Copyright (c) 2015 Nguyen Van Nhu                                             |
+| github.com/vanng822/go-premailer/premailer                                   | v1.35.0                               | MIT                               | Copyright (c) 2015 Nguyen Van Nhu                                             |
+| github.com/x448/float16                                                      | v0.8.4                                | MIT                               | Copyright (c) 2019 Montgomery Edwards⁴⁴⁸ and Faye Amacker                     |
+| github.com/xuri/efp                                                          | v0.0.1                                | BSD-3-Clause (9)                  | Copyright (c) 2017 - 2025 Ri Xu All rights reserved.                          |
+| github.com/xuri/excelize/v2                                                  | v2.11.0                               | BSD-3-Clause (6)                  | Copyright (c) 2016-2026 The excelize Authors.<br>Copyright (c) 2011-2017 Geoffrey J. Teale<br>All rights reserved. |
+| github.com/xuri/nfp                                                          | v0.0.2-0.20250530014748-2ddeb826f9a9  | BSD-3-Clause (10)                 | Copyright (c) 2022-2025 Ri Xu All rights reserved.                            |
+| github.com/yuin/goldmark                                                     | v1.8.5                                | MIT                               | Copyright (c) 2019 Yusuke Inuzuka                                             |
+| github.com/yusufpapurcu/wmi                                                  | v1.2.4                                | MIT                               | Copyright (c) 2013 Stack Exchange                                             |
+| github.com/zeebo/blake3                                                      | v0.2.4                                | CC0-1.0                           |                                                                               |
+| [Go standard library](https://go.dev/)                                       | go1.27.4                              | BSD-3-Clause (1)                  | Copyright 2009 The Go Authors.                                                |
+| go.opentelemetry.io/auto/sdk                                                 | v1.2.1                                | Apache-2.0                        |                                                                               |
+| go.opentelemetry.io/otel                                                     | v1.44.0                               | Apache-2.0 OR BSD-3-Clause (2)    | Copyright 2009 The Go Authors.<br>copyright notice, this list of conditions and the following disclaimer |
+| go.opentelemetry.io/otel/metric                                              | v1.44.0                               | Apache-2.0 OR BSD-3-Clause (2)    | Copyright 2009 The Go Authors.<br>copyright notice, this list of conditions and the following disclaimer |
+| go.opentelemetry.io/otel/sdk                                                 | v1.44.0                               | Apache-2.0 OR BSD-3-Clause (2)    | Copyright 2009 The Go Authors.<br>copyright notice, this list of conditions and the following disclaimer |
+| go.opentelemetry.io/otel/sdk/metric                                          | v1.44.0                               | Apache-2.0 OR BSD-3-Clause (2)    | Copyright 2009 The Go Authors.<br>copyright notice, this list of conditions and the following disclaimer |
+| go.opentelemetry.io/otel/trace                                               | v1.44.0                               | Apache-2.0 OR BSD-3-Clause (2)    | Copyright 2009 The Go Authors.<br>copyright notice, this list of conditions and the following disclaimer |
+| go.uber.org/multierr                                                         | v1.11.0                               | MIT                               | Copyright (c) 2017-2021 Uber Technologies, Inc.                               |
+| go.uber.org/zap                                                              | v1.28.0                               | MIT                               | Copyright (c) 2016-2024 Uber Technologies, Inc.                               |
+| go.uber.org/zap/exp/zapslog                                                  | v0.3.0                                | MIT                               | Copyright (c) 2016-2024 Uber Technologies, Inc.                               |
+| go.yaml.in/yaml/v4                                                           | v4.0.0-rc.6                           | Apache-2.0                        | Copyright 2025 - The go-yaml Project Contributors                             |
+| gocloud.dev                                                                  | v0.46.0                               | Apache-2.0                        |                                                                               |
+| golang.org/x/crypto                                                          | v0.57.0                               | BSD-3-Clause (1)                  | Copyright 2009 The Go Authors.                                                |
+| golang.org/x/image                                                           | v0.45.0                               | BSD-3-Clause (1)                  | Copyright 2009 The Go Authors.                                                |
+| golang.org/x/mod                                                             | v0.41.0                               | BSD-3-Clause (1)                  | Copyright 2009 The Go Authors.                                                |
+| golang.org/x/net                                                             | v0.59.0                               | BSD-3-Clause (1)                  | Copyright 2009 The Go Authors.                                                |
+| golang.org/x/oauth2                                                          | v0.36.0                               | BSD-3-Clause (1)                  | Copyright 2009 The Go Authors.                                                |
+| golang.org/x/sync                                                            | v0.24.0                               | BSD-3-Clause (1)                  | Copyright 2009 The Go Authors.                                                |
+| golang.org/x/sys                                                             | v0.49.0                               | BSD-3-Clause (1)                  | Copyright 2009 The Go Authors.                                                |
+| golang.org/x/text                                                            | v0.43.0                               | BSD-3-Clause (1)                  | Copyright 2009 The Go Authors.                                                |
+| golang.org/x/tools/godoc/vfs                                                 | v0.1.0-deprecated                     | BSD-3-Clause (1)                  | Copyright 2009 The Go Authors.                                                |
+| golang.org/x/xerrors                                                         | v0.0.0-20240903120638-7835f813f4da    | BSD-3-Clause (1)                  | Copyright 2019 The Go Authors.                                                |
+| google.golang.org/api                                                        | v0.272.0                              | BSD-3-Clause (4)                  | Copyright (c) 2011 Google Inc. All rights reserved.                           |
+| google.golang.org/api/internal/third_party/uritemplates                      | v0.272.0                              | BSD-3-Clause (4)                  | Copyright (c) 2013 Joshua Tacoma. All rights reserved.                        |
+| google.golang.org/genproto/googleapis/rpc                                    | v0.0.0-20260526163538-3dc84a4a5aaa    | Apache-2.0                        |                                                                               |
+| google.golang.org/grpc                                                       | v1.83.1                               | Apache-2.0                        |                                                                               |
+| google.golang.org/protobuf                                                   | v1.36.11                              | BSD-3-Clause (4)                  | Copyright (c) 2018 The Go Authors. All rights reserved.                       |
+| [leaflet](https://leafletjs.com/)                                            | 1.9.4                                 | BSD-2-Clause                      | Copyright (c) 2010-2023, Volodymyr Agafonkin<br>Copyright (c) 2010-2011, CloudMade<br>All rights reserved. |
+| [leaflet-defaulticon-compatibility](https://github.com/ghybs/leaflet-defaulticon-compatibility#readme) | 0.1.2                                 | BSD-2-Clause                      | Copyright (c) 2018, ghybs<br>All rights reserved.                             |
+| [load-google-maps-api](https://github.com/yuanqing/load-google-maps-api)     | 1.3.3                                 | MIT                               | Copyright (c) 2018 Lim Yuan Qing                                              |
+| [marked](https://marked.js.org)                                              | 18.0.5                                | MIT                               | # License information<br>## Contribution License Agreement<br>If you contribute code to this project, you are implicitly allowing your code<br>to be distributed under the MIT license. You are also implicitly verifying that<br>all code is your original work. \`\</legalese\>\`<br>## Marked<br>Copyright (c) 2018+, MarkedJS (https://github.com/markedjs/)<br>Copyright (c) 2011-2018, Christopher Jeffrey (https://github.com/chjj/)<br>## Markdown<br>Copyright © 2004, John Gruber<br>http://daringfireball.net/<br>All rights reserved.<br>Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:<br>\* Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.<br>\* Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.<br>\* Neither the name “Markdown” nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.<br>This software is provided by the copyright holders and contributors “as is” and any express or implied warranties, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose are disclaimed. In no event shall the copyright owner or contributors be liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, procurement of substitute goods or services; loss of use, data, or profits; or business interruption) however caused and on any theory of liability, whether in contract, strict liability, or tort (including negligence or otherwise) arising in any way out of the use of this software, even if advised of the possibility of such damage. |
+| modernc.org/libc                                                             | v1.74.4                               | BSD-3-Clause (11)                 | Copyright (c) 2017 The Libc Authors. All rights reserved.                     |
+| modernc.org/mathutil                                                         | v1.7.1                                | BSD-3-Clause (11)                 | Copyright (c) 2014 The mathutil Authors. All rights reserved.                 |
+| modernc.org/memory                                                           | v1.11.0                               | BSD-3-Clause (11)                 | Copyright (c) 2017 The Memory Authors. All rights reserved.                   |
+| modernc.org/sqlite                                                           | v1.57.0                               | BSD-3-Clause (6)                  | Copyright (c) 2017 The Sqlite Authors. All rights reserved.                   |
+| [moment](https://momentjs.com)                                               | 2.30.1                                | MIT                               | Copyright (c) JS Foundation and other contributors                            |
+| [moment-timezone](http://momentjs.com/timezone/)                             | 0.6.2                                 | MIT                               | Copyright (c) JS Foundation and other contributors                            |
+
+### Notices
+
+These components come with a NOTICE file. What it says is passed on here, as
+their license requires.
+
+**github.com/aws/aws-sdk-go-v2**
+
+```
+AWS SDK for Go
+Copyright 2015 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+Copyright 2014-2015 Stripe, Inc.
+```
+
+**github.com/aws/smithy-go**
+
+```
+Copyright Amazon.com, Inc. or its affiliates. All Rights Reserved.
+```
+
+**github.com/landoop/tableprinter**
+
+```
+Third Party libraries and components
+------------------------------------
+
+tablewriter      : MIT                 - https://github.com/kataras/tablewriter
+go-humanize      : MIT                 - https://github.com/dustin/go-humanize
+```
+
+**github.com/pquerna/otp**
+
+```
+otp
+Copyright (c) 2014, Paul Querna
+
+This product includes software developed by
+Paul Querna (http://paul.querna.org/).
+```
+
+**github.com/prometheus/client_golang/prometheus**
+
+```
+Prometheus instrumentation library for Go applications
+Copyright 2012-2015 The Prometheus Authors
+
+This product includes software developed at
+SoundCloud Ltd. (http://soundcloud.com/).
+
+
+The following components are included in this product:
+
+perks - a fork of https://github.com/bmizerany/perks
+https://github.com/beorn7/perks
+Copyright 2013-2015 Blake Mizerany, Björn Rabenstein
+See https://github.com/beorn7/perks/blob/master/README.md for license details.
+
+Go support for Protocol Buffers - Google's data interchange format
+http://github.com/golang/protobuf/
+Copyright 2010 The Go Authors
+See source code for license details.
+```
+
+**github.com/prometheus/client_model/go**
+
+```
+Data model artifacts for Prometheus.
+Copyright 2012-2015 The Prometheus Authors
+
+This product includes software developed at
+SoundCloud Ltd. (http://soundcloud.com/).
+```
+
+**github.com/prometheus/common**
+
+```
+Common libraries shared by Prometheus Go components.
+Copyright 2015 The Prometheus Authors
+
+This product includes software developed at
+SoundCloud Ltd. (http://soundcloud.com/).
+```
+
+**github.com/prometheus/procfs**
+
+```
+procfs provides functions to retrieve system, kernel and process
+metrics from the pseudo-filesystem proc.
+
+Copyright 2014-2015 The Prometheus Authors
+
+This product includes software developed at
+SoundCloud Ltd. (http://soundcloud.com/).
+```
+
+**go.yaml.in/yaml/v4**
+
+```
+The following files were ported to Go from C files of libyaml, and thus are
+still covered by their original MIT license, with the additional copyright
+starting in 2011 when the project was ported over:
+
+- internal/libyaml/api.go
+- internal/libyaml/emitter.go
+- internal/libyaml/parser.go
+- internal/libyaml/reader.go
+- internal/libyaml/scanner.go
+- internal/libyaml/writer.go
+- internal/libyaml/yaml.go
+- internal/libyaml/yamlprivate.go
+
+Copyright 2006-2010 Kirill Simonov
+https://opensource.org/license/mit
+
+All the remaining project files are covered by the Apache license:
+
+Copyright 2011-2019 Canonical Ltd
+Copyright 2025 The go-yaml Project Contributors
+http://www.apache.org/licenses/LICENSE-2.0
+```
+
+**google.golang.org/grpc**
+
+```
+Copyright 2014 gRPC authors.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+```
 
 ### Apache-2.0
-
-| Component                                                          | Copyright notice                                       |
-| ------------------------------------------------------------------ | ------------------------------------------------------ |
-| cloud.google.com/go/auth                                           |                                                        |
-| cloud.google.com/go/auth/oauth2adapt                               |                                                        |
-| cloud.google.com/go/compute/metadata                               |                                                        |
-| [coordinate-parser](https://github.com/otto-dev/coordinate-parser) | Copyright 2016 Weprog GmbH.                            |
-| github.com/Masterminds/goutils                                     |                                                        |
-| github.com/aws/aws-sdk-go-v2                                       |                                                        |
-| github.com/aws/aws-sdk-go-v2/aws/protocol/eventstream              |                                                        |
-| github.com/aws/aws-sdk-go-v2/config                                |                                                        |
-| github.com/aws/aws-sdk-go-v2/credentials                           |                                                        |
-| github.com/aws/aws-sdk-go-v2/feature/ec2/imds                      |                                                        |
-| github.com/aws/aws-sdk-go-v2/feature/s3/transfermanager            |                                                        |
-| github.com/aws/aws-sdk-go-v2/internal/configsources                |                                                        |
-| github.com/aws/aws-sdk-go-v2/internal/endpoints/v2                 |                                                        |
-| github.com/aws/aws-sdk-go-v2/internal/v4a                          |                                                        |
-| github.com/aws/aws-sdk-go-v2/service/internal/accept-encoding      |                                                        |
-| github.com/aws/aws-sdk-go-v2/service/internal/checksum             |                                                        |
-| github.com/aws/aws-sdk-go-v2/service/internal/presigned-url        |                                                        |
-| github.com/aws/aws-sdk-go-v2/service/internal/s3shared             |                                                        |
-| github.com/aws/aws-sdk-go-v2/service/s3                            |                                                        |
-| github.com/aws/aws-sdk-go-v2/service/signin                        |                                                        |
-| github.com/aws/aws-sdk-go-v2/service/sso                           |                                                        |
-| github.com/aws/aws-sdk-go-v2/service/ssooidc                       |                                                        |
-| github.com/aws/aws-sdk-go-v2/service/sts                           |                                                        |
-| github.com/aws/smithy-go                                           |                                                        |
-| github.com/blevesearch/segment                                     |                                                        |
-| github.com/caddyserver/certmagic                                   |                                                        |
-| github.com/ebitengine/purego                                       |                                                        |
-| github.com/elastic/go-elasticsearch/v7                             | Copyright 2018 Elasticsearch BV                        |
-| github.com/go-logr/logr                                            |                                                        |
-| github.com/go-logr/stdr                                            |                                                        |
-| github.com/golang/groupcache/lru                                   |                                                        |
-| github.com/google/go-tpm                                           |                                                        |
-| github.com/google/pprof/profile                                    |                                                        |
-| github.com/google/s2a-go                                           |                                                        |
-| github.com/google/wire                                             |                                                        |
-| github.com/googleapis/enterprise-certificate-proxy/client          |                                                        |
-| github.com/gosimple/unidecode                                      | Copyright 2014 Rainy Cape S.L. \<hello@rainycape.com\> |
-| github.com/jonboulle/clockwork                                     |                                                        |
-| github.com/kylelemons/godebug                                      |                                                        |
-| github.com/landoop/tableprinter                                    | Copyright 2018 lensesio                                |
-| github.com/mattermost/xml-roundtrip-validator                      |                                                        |
-| github.com/mholt/acmez/v3                                          |                                                        |
-| github.com/pb33f/jsonpath/pkg/jsonpath                             |                                                        |
-| github.com/pb33f/ordered-map/v2                                    |                                                        |
-| github.com/pquerna/otp                                             |                                                        |
-| github.com/prometheus/client_golang/prometheus                     |                                                        |
-| github.com/prometheus/client_model/go                              |                                                        |
-| github.com/prometheus/common                                       |                                                        |
-| github.com/prometheus/procfs                                       |                                                        |
-| github.com/richardlehane/mscfb                                     |                                                        |
-| github.com/richardlehane/msoleps/types                             |                                                        |
-| github.com/russellhaering/goxmldsig                                |                                                        |
-| go.opentelemetry.io/auto/sdk                                       |                                                        |
-| go.yaml.in/yaml/v4                                                 | Copyright 2025 - The go-yaml Project Contributors      |
-| gocloud.dev                                                        |                                                        |
-| google.golang.org/genproto/googleapis/rpc                          |                                                        |
-| google.golang.org/grpc                                             |                                                        |
 
 ```
                               Apache License
@@ -305,18 +627,249 @@ See the License for the specific language governing permissions and
 limitations under the License.
 ```
 
-### Apache-2.0 OR BSD-3-Clause
+### Apache-2.0 OR BSD-3-Clause (1)
 
-| Component                           |
-| ----------------------------------- |
-| go.opentelemetry.io/otel            |
-| go.opentelemetry.io/otel/metric     |
-| go.opentelemetry.io/otel/sdk        |
-| go.opentelemetry.io/otel/sdk/metric |
-| go.opentelemetry.io/otel/trace      |
+```
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
 
-*The text of the Apache-2.0 license is printed under the heading Apache-2.0,
-for cloud.google.com/go/auth and others, and is not repeated here.*
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright 2016 by the authors
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+================================================================================
+
+Portions of runcontainer.go are from the Go standard library, which is licensed
+under:
+
+Copyright (c) 2009 The Go Authors. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+     notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+     copyright notice, this list of conditions and the following disclaimer
+     in the documentation and/or other materials provided with the
+     distribution.
+   * Neither the name of Google Inc. nor the names of its
+     contributors may be used to endorse or promote products derived from
+     this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```
+
+### Apache-2.0 OR BSD-3-Clause (2)
+
+*The text of the Apache-2.0 license is printed under the heading Apache-2.0
+and is not repeated here.*
 
 ```
 --------------------------------------------------------------------------------
@@ -350,23 +903,316 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### BSD-2-Clause
+### Apache-2.0 OR BSD-3-Clause OR MIT
 
-| Component                           | Copyright notice                                                            |
-| ----------------------------------- | --------------------------------------------------------------------------- |
-| github.com/andybalholm/cascadia     | Copyright (c) 2011 Andy Balholm. All rights reserved.                       |
-| github.com/beevik/etree             | Copyright 2015-2024 Brett Vickers. All rights reserved.                     |
-| github.com/crewjam/httperr          | Copyright (c) 2016, Ross Kinder<br>All rights reserved.                     |
-| github.com/crewjam/saml             | Copyright (c) 2015, Ross Kinder<br>All rights reserved.                     |
-| github.com/go-sourcemap/sourcemap   | Copyright (c) 2016 The github.com/go-sourcemap/sourcemap Contributors.<br>All rights reserved. |
-| github.com/go-webauthn/x/revoke     | Copyright (c) 2014 CloudFlare Inc.                                          |
-| github.com/gorilla/websocket        | Copyright (c) 2013 The Gorilla WebSocket Authors. All rights reserved.      |
-| github.com/pkg/browser              | Copyright (c) 2014, Dave Cheney \<dave@cheney.net\><br>All rights reserved. |
-| github.com/pkg/errors               | Copyright (c) 2015, Dave Cheney \<dave@cheney.net\><br>All rights reserved. |
-| github.com/tredoe/osutil/user/crypt | Copyright (c) 2012, Jeramey Crawford \<jeramey@antihe.ro\><br>Copyright (c) 2013, Jonas mg<br>All rights reserved. |
-| github.com/twpayne/go-geom          | Copyright (c) 2013, Tom Payne<br>All rights reserved.                       |
-| [leaflet](https://leafletjs.com/)   | Copyright (c) 2010-2023, Volodymyr Agafonkin<br>Copyright (c) 2010-2011, CloudMade<br>All rights reserved. |
-| [leaflet-defaulticon-compatibility](https://github.com/ghybs/leaflet-defaulticon-compatibility#readme) | Copyright (c) 2018, ghybs<br>All rights reserved.                           |
+```
+Copyright (c) 2012 The Go Authors. All rights reserved.
+Copyright (c) 2019 Klaus Post. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google Inc. nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+------------------
+
+Files: gzhttp/*
+
+                                 Apache License
+                           Version 2.0, January 2004
+                        http://www.apache.org/licenses/
+
+   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION
+
+   1. Definitions.
+
+      "License" shall mean the terms and conditions for use, reproduction,
+      and distribution as defined by Sections 1 through 9 of this document.
+
+      "Licensor" shall mean the copyright owner or entity authorized by
+      the copyright owner that is granting the License.
+
+      "Legal Entity" shall mean the union of the acting entity and all
+      other entities that control, are controlled by, or are under common
+      control with that entity. For the purposes of this definition,
+      "control" means (i) the power, direct or indirect, to cause the
+      direction or management of such entity, whether by contract or
+      otherwise, or (ii) ownership of fifty percent (50%) or more of the
+      outstanding shares, or (iii) beneficial ownership of such entity.
+
+      "You" (or "Your") shall mean an individual or Legal Entity
+      exercising permissions granted by this License.
+
+      "Source" form shall mean the preferred form for making modifications,
+      including but not limited to software source code, documentation
+      source, and configuration files.
+
+      "Object" form shall mean any form resulting from mechanical
+      transformation or translation of a Source form, including but
+      not limited to compiled object code, generated documentation,
+      and conversions to other media types.
+
+      "Work" shall mean the work of authorship, whether in Source or
+      Object form, made available under the License, as indicated by a
+      copyright notice that is included in or attached to the work
+      (an example is provided in the Appendix below).
+
+      "Derivative Works" shall mean any work, whether in Source or Object
+      form, that is based on (or derived from) the Work and for which the
+      editorial revisions, annotations, elaborations, or other modifications
+      represent, as a whole, an original work of authorship. For the purposes
+      of this License, Derivative Works shall not include works that remain
+      separable from, or merely link (or bind by name) to the interfaces of,
+      the Work and Derivative Works thereof.
+
+      "Contribution" shall mean any work of authorship, including
+      the original version of the Work and any modifications or additions
+      to that Work or Derivative Works thereof, that is intentionally
+      submitted to Licensor for inclusion in the Work by the copyright owner
+      or by an individual or Legal Entity authorized to submit on behalf of
+      the copyright owner. For the purposes of this definition, "submitted"
+      means any form of electronic, verbal, or written communication sent
+      to the Licensor or its representatives, including but not limited to
+      communication on electronic mailing lists, source code control systems,
+      and issue tracking systems that are managed by, or on behalf of, the
+      Licensor for the purpose of discussing and improving the Work, but
+      excluding communication that is conspicuously marked or otherwise
+      designated in writing by the copyright owner as "Not a Contribution."
+
+      "Contributor" shall mean Licensor and any individual or Legal Entity
+      on behalf of whom a Contribution has been received by Licensor and
+      subsequently incorporated within the Work.
+
+   2. Grant of Copyright License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      copyright license to reproduce, prepare Derivative Works of,
+      publicly display, publicly perform, sublicense, and distribute the
+      Work and such Derivative Works in Source or Object form.
+
+   3. Grant of Patent License. Subject to the terms and conditions of
+      this License, each Contributor hereby grants to You a perpetual,
+      worldwide, non-exclusive, no-charge, royalty-free, irrevocable
+      (except as stated in this section) patent license to make, have made,
+      use, offer to sell, sell, import, and otherwise transfer the Work,
+      where such license applies only to those patent claims licensable
+      by such Contributor that are necessarily infringed by their
+      Contribution(s) alone or by combination of their Contribution(s)
+      with the Work to which such Contribution(s) was submitted. If You
+      institute patent litigation against any entity (including a
+      cross-claim or counterclaim in a lawsuit) alleging that the Work
+      or a Contribution incorporated within the Work constitutes direct
+      or contributory patent infringement, then any patent licenses
+      granted to You under this License for that Work shall terminate
+      as of the date such litigation is filed.
+
+   4. Redistribution. You may reproduce and distribute copies of the
+      Work or Derivative Works thereof in any medium, with or without
+      modifications, and in Source or Object form, provided that You
+      meet the following conditions:
+
+      (a) You must give any other recipients of the Work or
+          Derivative Works a copy of this License; and
+
+      (b) You must cause any modified files to carry prominent notices
+          stating that You changed the files; and
+
+      (c) You must retain, in the Source form of any Derivative Works
+          that You distribute, all copyright, patent, trademark, and
+          attribution notices from the Source form of the Work,
+          excluding those notices that do not pertain to any part of
+          the Derivative Works; and
+
+      (d) If the Work includes a "NOTICE" text file as part of its
+          distribution, then any Derivative Works that You distribute must
+          include a readable copy of the attribution notices contained
+          within such NOTICE file, excluding those notices that do not
+          pertain to any part of the Derivative Works, in at least one
+          of the following places: within a NOTICE text file distributed
+          as part of the Derivative Works; within the Source form or
+          documentation, if provided along with the Derivative Works; or,
+          within a display generated by the Derivative Works, if and
+          wherever such third-party notices normally appear. The contents
+          of the NOTICE file are for informational purposes only and
+          do not modify the License. You may add Your own attribution
+          notices within Derivative Works that You distribute, alongside
+          or as an addendum to the NOTICE text from the Work, provided
+          that such additional attribution notices cannot be construed
+          as modifying the License.
+
+      You may add Your own copyright statement to Your modifications and
+      may provide additional or different license terms and conditions
+      for use, reproduction, or distribution of Your modifications, or
+      for any such Derivative Works as a whole, provided Your use,
+      reproduction, and distribution of the Work otherwise complies with
+      the conditions stated in this License.
+
+   5. Submission of Contributions. Unless You explicitly state otherwise,
+      any Contribution intentionally submitted for inclusion in the Work
+      by You to the Licensor shall be under the terms and conditions of
+      this License, without any additional terms or conditions.
+      Notwithstanding the above, nothing herein shall supersede or modify
+      the terms of any separate license agreement you may have executed
+      with Licensor regarding such Contributions.
+
+   6. Trademarks. This License does not grant permission to use the trade
+      names, trademarks, service marks, or product names of the Licensor,
+      except as required for reasonable and customary use in describing the
+      origin of the Work and reproducing the content of the NOTICE file.
+
+   7. Disclaimer of Warranty. Unless required by applicable law or
+      agreed to in writing, Licensor provides the Work (and each
+      Contributor provides its Contributions) on an "AS IS" BASIS,
+      WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or
+      implied, including, without limitation, any warranties or conditions
+      of TITLE, NON-INFRINGEMENT, MERCHANTABILITY, or FITNESS FOR A
+      PARTICULAR PURPOSE. You are solely responsible for determining the
+      appropriateness of using or redistributing the Work and assume any
+      risks associated with Your exercise of permissions under this License.
+
+   8. Limitation of Liability. In no event and under no legal theory,
+      whether in tort (including negligence), contract, or otherwise,
+      unless required by applicable law (such as deliberate and grossly
+      negligent acts) or agreed to in writing, shall any Contributor be
+      liable to You for damages, including any direct, indirect, special,
+      incidental, or consequential damages of any character arising as a
+      result of this License or out of the use or inability to use the
+      Work (including but not limited to damages for loss of goodwill,
+      work stoppage, computer failure or malfunction, or any and all
+      other commercial damages or losses), even if such Contributor
+      has been advised of the possibility of such damages.
+
+   9. Accepting Warranty or Additional Liability. While redistributing
+      the Work or Derivative Works thereof, You may choose to offer,
+      and charge a fee for, acceptance of support, warranty, indemnity,
+      or other liability obligations and/or rights consistent with this
+      License. However, in accepting such obligations, You may act only
+      on Your own behalf and on Your sole responsibility, not on behalf
+      of any other Contributor, and only if You agree to indemnify,
+      defend, and hold each Contributor harmless for any liability
+      incurred by, or claims asserted against, such Contributor by reason
+      of your accepting any such warranty or additional liability.
+
+   END OF TERMS AND CONDITIONS
+
+   APPENDIX: How to apply the Apache License to your work.
+
+      To apply the Apache License to your work, attach the following
+      boilerplate notice, with the fields enclosed by brackets "[]"
+      replaced with your own identifying information. (Don't include
+      the brackets!)  The text should be enclosed in the appropriate
+      comment syntax for the file format. We also recommend that a
+      file or class name and description of purpose be included on the
+      same "printed page" as the copyright notice for easier
+      identification within third-party archives.
+
+   Copyright 2016-2017 The New York Times Company
+
+   Licensed under the Apache License, Version 2.0 (the "License");
+   you may not use this file except in compliance with the License.
+   You may obtain a copy of the License at
+
+       http://www.apache.org/licenses/LICENSE-2.0
+
+   Unless required by applicable law or agreed to in writing, software
+   distributed under the License is distributed on an "AS IS" BASIS,
+   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+   See the License for the specific language governing permissions and
+   limitations under the License.
+
+------------------
+
+Files: s2/cmd/internal/readahead/*
+
+The MIT License (MIT)
+
+Copyright (c) 2015 Klaus Post
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---------------------
+Files: snappy/*
+Files: internal/snapref/*
+
+Copyright (c) 2011 The Snappy-Go Authors. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * Neither the name of Google Inc. nor the names of its
+contributors may be used to endorse or promote products derived from
+this software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+
+-----------------
+
+Files: s2/cmd/internal/filepathx/*
+
+Copyright 2016 The filepathx Authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+### BSD-2-Clause
 
 ```
 Redistribution and use in source and binary forms, with or without
@@ -391,21 +1237,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-### BSD-3-Clause
-
-| Component                              | Copyright notice               |
-| -------------------------------------- | ------------------------------ |
-| [Go standard library](https://go.dev/) | Copyright 2009 The Go Authors. |
-| golang.org/x/crypto                    | Copyright 2009 The Go Authors. |
-| golang.org/x/image                     | Copyright 2009 The Go Authors. |
-| golang.org/x/mod                       | Copyright 2009 The Go Authors. |
-| golang.org/x/net                       | Copyright 2009 The Go Authors. |
-| golang.org/x/oauth2                    | Copyright 2009 The Go Authors. |
-| golang.org/x/sync                      | Copyright 2009 The Go Authors. |
-| golang.org/x/sys                       | Copyright 2009 The Go Authors. |
-| golang.org/x/text                      | Copyright 2009 The Go Authors. |
-| golang.org/x/tools/godoc/vfs           | Copyright 2009 The Go Authors. |
-| golang.org/x/xerrors                   | Copyright 2019 The Go Authors. |
+### BSD-3-Clause (1)
 
 ```
 Redistribution and use in source and binary forms, with or without
@@ -435,9 +1267,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-| Component                                           |
-| --------------------------------------------------- |
-| [ace-builds](https://github.com/ajaxorg/ace-builds) |
+### BSD-3-Clause (2)
 
 ```
 Copyright (c) 2010, Ajax.org B.V.
@@ -466,9 +1296,7 @@ ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-| Component                                     |
-| --------------------------------------------- |
-| [chroma.js](https://gka.github.io/chroma.js/) |
+### BSD-3-Clause (3)
 
 ```
 chroma.js - JavaScript library for color conversions
@@ -525,22 +1353,7 @@ Named colors are taken from X11 Color Names.
 http://www.w3.org/TR/css3-color/#svg-color
 ```
 
-| Component                                                                    | Copyright notice                                             |
-| ---------------------------------------------------------------------------- | ------------------------------------------------------------ |
-| dario.cat/mergo                                                              | Copyright (c) 2013 Dario Castañé. All rights reserved.<br>Copyright (c) 2012 The Go Authors. All rights reserved. |
-| github.com/aws/aws-sdk-go-v2/internal/sync/singleflight                      | Copyright (c) 2009 The Go Authors. All rights reserved.      |
-| github.com/aws/smithy-go/internal/sync/singleflight                          | Copyright (c) 2009 The Go Authors. All rights reserved.      |
-| github.com/bahlo/generic-list-go                                             | Copyright (c) 2009 The Go Authors. All rights reserved.      |
-| github.com/dop251/goja/ftoa/internal/fast                                    | Copyright 2014, the V8 project authors. All rights reserved. |
-| github.com/google/uuid                                                       | Copyright (c) 2009,2014 Google Inc. All rights reserved.     |
-| github.com/googleapis/gax-go/v2                                              | Copyright 2016, Google Inc.<br>All rights reserved.          |
-| github.com/gorilla/css/scanner                                               | Copyright (c) 2023 The Gorilla Authors. All rights reserved. |
-| github.com/gorilla/mux                                                       | Copyright (c) 2023 The Gorilla Authors. All rights reserved. |
-| github.com/prometheus/client_golang/internal/github.com/golang/gddo/httputil | Copyright (c) 2013 The Go Authors. All rights reserved.      |
-| github.com/remyoudompheng/bigfft                                             | Copyright (c) 2012 The Go Authors. All rights reserved.      |
-| google.golang.org/api                                                        | Copyright (c) 2011 Google Inc. All rights reserved.          |
-| google.golang.org/api/internal/third_party/uritemplates                      | Copyright (c) 2013 Joshua Tacoma. All rights reserved.       |
-| google.golang.org/protobuf                                                   | Copyright (c) 2018 The Go Authors. All rights reserved.      |
+### BSD-3-Clause (4)
 
 ```
 Redistribution and use in source and binary forms, with or without
@@ -570,9 +1383,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-| Component                      |
-| ------------------------------ |
-| github.com/PuerkitoBio/goquery |
+### BSD-3-Clause (5)
 
 ```
 Copyright (c) 2012-2021, Martin Angers & Contributors
@@ -589,13 +1400,7 @@ Redistribution and use in source and binary forms, with or without modification,
 THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-| Component                              | Copyright notice                                            |
-| -------------------------------------- | ----------------------------------------------------------- |
-| github.com/go-webauthn/webauthn        | Copyright (c) 2025 github.com/go-webauthn/webauthn authors. |
-| github.com/go-webauthn/x/encoding/asn1 | Copyright (c) 2021-2023 github.com/go-webauthn authors.     |
-| github.com/miekg/dns                   | Copyright (c) 2009, The Go Authors. Extensions copyright (c) 2011, Miek Gieben.<br>All rights reserved. |
-| github.com/xuri/excelize/v2            | Copyright (c) 2016-2026 The excelize Authors.<br>Copyright (c) 2011-2017 Geoffrey J. Teale<br>All rights reserved. |
-| modernc.org/sqlite                     | Copyright (c) 2017 The Sqlite Authors. All rights reserved. |
+### BSD-3-Clause (6)
 
 ```
 Redistribution and use in source and binary forms, with or without
@@ -624,9 +1429,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-| Component                    |
-| ---------------------------- |
-| github.com/munnerz/goautoneg |
+### BSD-3-Clause (7)
 
 ```
 Copyright (c) 2011, Open Knowledge Foundation Ltd.
@@ -662,9 +1465,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-| Component                     |
-| ----------------------------- |
-| github.com/shirou/gopsutil/v4 |
+### BSD-3-Clause (8)
 
 ```
 gopsutil is distributed under BSD license reproduced below.
@@ -730,9 +1531,7 @@ THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-| Component           |
-| ------------------- |
-| github.com/xuri/efp |
+### BSD-3-Clause (9)
 
 ```
 BSD 3-Clause License
@@ -765,9 +1564,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-| Component           |
-| ------------------- |
-| github.com/xuri/nfp |
+### BSD-3-Clause (10)
 
 ```
 BSD 3-Clause License
@@ -800,11 +1597,7 @@ OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
 OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
-| Component            | Copyright notice                                              |
-| -------------------- | ------------------------------------------------------------- |
-| modernc.org/libc     | Copyright (c) 2017 The Libc Authors. All rights reserved.     |
-| modernc.org/mathutil | Copyright (c) 2014 The mathutil Authors. All rights reserved. |
-| modernc.org/memory   | Copyright (c) 2017 The Memory Authors. All rights reserved.   |
+### BSD-3-Clause (11)
 
 ```
 Redistribution and use in source and binary forms, with or without
@@ -835,10 +1628,6 @@ OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 ```
 
 ### CC0-1.0
-
-| Component               |
-| ----------------------- |
-| github.com/zeebo/blake3 |
 
 ```
 This work is released into the public domain with CC0 1.0.
@@ -970,12 +1759,6 @@ express Statement of Purpose.
 
 ### ISC
 
-| Component                                 | Copyright notice                                            |
-| ----------------------------------------- | ----------------------------------------------------------- |
-| github.com/davecgh/go-spew/spew           | Copyright (c) 2012-2016 Dave Collins \<dave@davec.name\>    |
-| github.com/go-webauthn/x/crypto/secp256k1 | Copyright (c) 2013-2017 The btcsuite developers<br>Copyright (c) 2015-2024 The Decred developers<br>Copyright (c) 2017 The Lightning Network Developers |
-| github.com/nfnt/resize                    | Copyright (c) 2012, Jan Schlicht \<jan.schlicht@gmail.com\> |
-
 ```
 Permission to use, copy, modify, and/or distribute this software for any purpose
 with or without fee is hereby granted, provided that the above copyright notice
@@ -991,10 +1774,6 @@ THIS SOFTWARE.
 ```
 
 ### LicenseRef-MIT-Lucent
-
-| Component                   |
-| --------------------------- |
-| github.com/dop251/goja/ftoa |
 
 ```
 Copyright (C) 1998, 1999 by Lucent Technologies
@@ -1022,112 +1801,6 @@ THIS SOFTWARE.
 
 ### MIT
 
-| Component                                                                | Copyright notice                                                              |
-| ------------------------------------------------------------------------ | ----------------------------------------------------------------------------- |
-| [blurhash-js](https://blurha.sh/)                                        | Copyright (c) 2020 Dennis Bystrow                                             |
-| [bowser](https://github.com/ded/bowser)                                  | Bowser - a browser detector<br>https://github.com/ded/bowser<br>MIT License \| (c) Dustin Diaz 2015 |
-| [email-addresses](https://github.com/jackbearheart/email-addresses)      | Copyright (c) 2013 Fog Creek Software                                         |
-| github.com/AfterShip/email-verifier                                      | Copyright (c) 2020 AfterShip                                                  |
-| github.com/Azure/azure-sdk-for-go/sdk/azcore                             | Copyright (c) Microsoft Corporation.                                          |
-| github.com/Azure/azure-sdk-for-go/sdk/azidentity                         | Copyright (c) Microsoft Corporation.                                          |
-| github.com/Azure/azure-sdk-for-go/sdk/internal                           | Copyright (c) Microsoft Corporation.                                          |
-| github.com/Azure/azure-sdk-for-go/sdk/storage/azblob                     | Copyright (c) Microsoft Corporation. All rights reserved.                     |
-| github.com/Azure/go-ntlmssp                                              | Copyright (c) 2016 Microsoft                                                  |
-| github.com/AzureAD/microsoft-authentication-library-for-go/apps          | Copyright (c) Microsoft Corporation.                                          |
-| github.com/Masterminds/semver/v3                                         | Copyright (C) 2014-2019, Matt Butcher and Matt Farina                         |
-| github.com/Masterminds/sprig/v3                                          | Copyright (C) 2013-2020 Masterminds                                           |
-| github.com/alecthomas/kong                                               | Copyright (C) 2018 Alec Thomas                                                |
-| github.com/antchfx/xmlquery                                              |                                                                               |
-| github.com/antchfx/xpath                                                 |                                                                               |
-| github.com/bbrks/go-blurhash                                             | Copyright (c) 2019 Ben Brooks                                                 |
-| github.com/beorn7/perks/quantile                                         | Copyright (C) 2013 Blake Mizerany                                             |
-| github.com/boombuler/barcode                                             | Copyright (c) 2014 Florian Sundermann                                         |
-| github.com/buger/jsonparser                                              | Copyright (c) 2016 Leonid Bugaev                                              |
-| github.com/caddyserver/zerossl                                           | Copyright (c) 2024 Matthew Holt                                               |
-| github.com/cespare/xxhash/v2                                             | Copyright (c) 2016 Caleb Spare                                                |
-| github.com/clipperhouse/displaywidth                                     | Copyright (c) 2025 Matt Sherman                                               |
-| github.com/clipperhouse/uax29/v2/graphemes                               | Copyright (c) 2020 Matt Sherman                                               |
-| github.com/dlclark/regexp2                                               | Copyright (c) Doug Clark                                                      |
-| github.com/dlclark/regexp2/v2                                            | Copyright (c) Doug Clark                                                      |
-| github.com/dop251/goja                                                   | Copyright (c) 2016 Dmitry Panov<br>Copyright (c) 2012 Robert Krimen           |
-| github.com/dustin/go-humanize                                            | Copyright (c) 2005-2008  Dustin Sallings \<dustin@spy.net\><br>\<http://www.opensource.org/licenses/mit-license.php\> |
-| github.com/fatih/color                                                   | Copyright (c) 2013 Fatih Arslan                                               |
-| github.com/felixge/httpsnoop                                             | Copyright (c) 2016 Felix Geisendörfer (felix@debuggable.com)                  |
-| github.com/fxamacker/cbor/v2                                             | Copyright (c) 2019-present Faye Amacker                                       |
-| github.com/gabriel-vasile/mimetype                                       | Copyright (c) 2018 Gabriel Vasile                                             |
-| github.com/go-asn1-ber/asn1-ber                                          | Copyright (c) 2011-2015 Michael Mitton (mmitton@gmail.com)<br>Portions copyright (c) 2015-2016 go-asn1-ber Authors |
-| github.com/go-ldap/ldap/v3                                               | Copyright (c) 2011-2015 Michael Mitton (mmitton@gmail.com)<br>Portions copyright (c) 2015-2024 go-ldap Authors |
-| github.com/go-ole/go-ole                                                 | Copyright © 2013-2017 Yasuhiro Matsumoto, \<mattn.jp@gmail.com\>              |
-| github.com/go-viper/mapstructure/v2                                      | Copyright (c) 2013 Mitchell Hashimoto                                         |
-| github.com/go-xmlfmt/xmlfmt                                              | Copyright (c) 2016 go-xmlfmt                                                  |
-| github.com/goccy/go-json                                                 | Copyright (c) 2020 Masaaki Goshima                                            |
-| github.com/gofrs/uuid                                                    | Copyright (C) 2013-2018 by Maxim Bublis \<b@codemonkey.ru\>                   |
-| github.com/golang-jwt/jwt/v4                                             | Copyright (c) 2012 Dave Grijalva<br>Copyright (c) 2021 golang-jwt maintainers |
-| github.com/golang-jwt/jwt/v5                                             | Copyright (c) 2012 Dave Grijalva<br>Copyright (c) 2021 golang-jwt maintainers |
-| github.com/grantae/certinfo                                              | Copyright (c) 2016 Grant Ayers                                                |
-| github.com/hbollon/go-edlib                                              | Copyright (c) 2020 Hugo Bollon                                                |
-| github.com/huandu/xstrings                                               | Copyright (c) 2015 Huan Du                                                    |
-| github.com/inbucket/html2text                                            | Copyright (c) 2015 Jay Taylor                                                 |
-| github.com/jackc/pgpassfile                                              | Copyright (c) 2019 Jack Christensen                                           |
-| github.com/jackc/pgservicefile                                           | Copyright (c) 2020 Jack Christensen                                           |
-| github.com/jackc/pgx/v5                                                  | Copyright (c) 2013-2021 Jack Christensen                                      |
-| github.com/jackc/puddle/v2                                               | Copyright (c) 2018 Jack Christensen                                           |
-| github.com/jbenet/go-context/io                                          | Copyright (c) 2014 Juan Batiz-Benet                                           |
-| github.com/josharian/intern                                              | Copyright (c) 2019 Josh Bleecher Snyder                                       |
-| github.com/kataras/tablewriter                                           | Copyright (C) 2014 by Oleku Konko                                             |
-| github.com/klauspost/cpuid/v2                                            | Copyright (c) 2015 Klaus Post                                                 |
-| github.com/libdns/libdns                                                 | Copyright (c) 2020 Matthew Holt                                               |
-| github.com/lucasb-eyer/go-colorful                                       | Copyright (c) 2013 Lucas Beyer                                                |
-| github.com/mailru/easyjson                                               | Copyright (c) 2016 Mail.Ru Group                                              |
-| github.com/mattn/go-colorable                                            | Copyright (c) 2016 Yasuhiro Matsumoto                                         |
-| github.com/mattn/go-isatty                                               | Copyright (c) Yasuhiro MATSUMOTO \<mattn.jp@gmail.com\>                       |
-| github.com/mattn/go-runewidth                                            | Copyright (c) 2016 Yasuhiro Matsumoto                                         |
-| github.com/mattn/go-shellwords                                           | Copyright (c) 2017 Yasuhiro Matsumoto                                         |
-| github.com/mattn/go-sqlite3                                              | Copyright (c) 2014 Yasuhiro Matsumoto                                         |
-| github.com/mitchellh/copystructure                                       | Copyright (c) 2014 Mitchell Hashimoto                                         |
-| github.com/mitchellh/reflectwalk                                         | Copyright (c) 2013 Mitchell Hashimoto                                         |
-| github.com/mmcloughlin/geohash                                           | Copyright (c) 2015 Michael McLoughlin                                         |
-| github.com/ncruces/go-strftime                                           | Copyright (c) 2022 Nuno Cruces                                                |
-| github.com/olekukonko/cat                                                | Copyright (c) 2025 Oleku Konko                                                |
-| github.com/olekukonko/errors                                             | Copyright (c) 2025 Oleku Konko                                                |
-| github.com/olekukonko/ll                                                 | Copyright (c) 2025 Oleku Konko                                                |
-| github.com/olekukonko/tablewriter                                        | Copyright (C) 2014 by Oleku Konko                                             |
-| github.com/olivere/elastic/v7/config                                     | Copyright © 2012-2015 Oliver Eilhard                                          |
-| github.com/olivere/elastic/v7/uritemplates                               | Copyright (c) 2013 Joshua Tacoma                                              |
-| github.com/pb33f/libopenapi                                              | Copyright (c) 2022-2025 Princess Beef Heavy Industries, LLC / Dave Shanley    |
-| github.com/philhofer/fwd                                                 | Copyright (c) 2014-2015, Philip Hofer                                         |
-| github.com/programmfabrik/elastic/v7                                     | Copyright © 2012-2015 Oliver Eilhard                                          |
-| github.com/programmfabrik/go-datasize                                    | Copyright (c) 2016 Maciej Lisiewski                                           |
-| github.com/programmfabrik/go-email                                       | Copyright (c) 2013 Jordan Wright                                              |
-| github.com/programmfabrik/go-iso8601                                     | Copyright (c) 2026 Programmfabrik GmbH                                        |
-| github.com/programmfabrik/sqlpro                                         | Copyright (c) 2019 Programmfabrik GmbH                                        |
-| github.com/robert-nix/ansihtml                                           | Copyright (c) 2020 Robert Nix                                                 |
-| github.com/rs/zerolog                                                    | Copyright (c) 2017 Olivier Poitrey                                            |
-| github.com/saintfish/chardet                                             | Copyright (c) 2012 chardet Authors<br>Partial of the Software is derived from ICU project. See icu-license.html for<br>license of the derivative portions. |
-| github.com/shopspring/decimal                                            | Copyright (c) 2015 Spring, Inc.<br>- Based on https://github.com/oguzbilgic/fpd, which has the following license:<br>Copyright (c) 2013 Oguz Bilgic |
-| github.com/skip2/go-qrcode                                               | Copyright (c) 2014 Tom Harwood                                                |
-| github.com/spf13/cast                                                    | Copyright (c) 2014 Steve Francia                                              |
-| github.com/ssor/bom                                                      | Copyright (c) 2017 Asher                                                      |
-| github.com/theplant/cldr                                                 | Copyright (c) 2019 The Plant Co., Ltd.                                        |
-| github.com/tidwall/gjson                                                 | Copyright (c) 2016 Josh Baker                                                 |
-| github.com/tidwall/match                                                 | Copyright (c) 2016 Josh Baker                                                 |
-| github.com/tidwall/pretty                                                | Copyright (c) 2017 Josh Baker                                                 |
-| github.com/tidwall/sjson                                                 | Copyright (c) 2016 Josh Baker                                                 |
-| github.com/tiendc/go-deepcopy                                            | Copyright (c) 2023 tiendc                                                     |
-| github.com/tinylib/msgp/msgp                                             | Copyright (c) 2014 Philip Hofer<br>Portions Copyright (c) 2009 The Go Authors (license at http://golang.org) where indicated |
-| github.com/vanng822/css                                                  | Copyright (c) 2015 Nguyen Van Nhu                                             |
-| github.com/vanng822/go-premailer/premailer                               | Copyright (c) 2015 Nguyen Van Nhu                                             |
-| github.com/x448/float16                                                  | Copyright (c) 2019 Montgomery Edwards⁴⁴⁸ and Faye Amacker                     |
-| github.com/yuin/goldmark                                                 | Copyright (c) 2019 Yusuke Inuzuka                                             |
-| github.com/yusufpapurcu/wmi                                              | Copyright (c) 2013 Stack Exchange                                             |
-| go.uber.org/multierr                                                     | Copyright (c) 2017-2021 Uber Technologies, Inc.                               |
-| go.uber.org/zap                                                          | Copyright (c) 2016-2024 Uber Technologies, Inc.                               |
-| go.uber.org/zap/exp/zapslog                                              | Copyright (c) 2016-2024 Uber Technologies, Inc.                               |
-| [load-google-maps-api](https://github.com/yuanqing/load-google-maps-api) | Copyright (c) 2018 Lim Yuan Qing                                              |
-| [marked](https://marked.js.org)                                          | # License information<br>## Contribution License Agreement<br>If you contribute code to this project, you are implicitly allowing your code<br>to be distributed under the MIT license. You are also implicitly verifying that<br>all code is your original work. \`\</legalese\>\`<br>## Marked<br>Copyright (c) 2018+, MarkedJS (https://github.com/markedjs/)<br>Copyright (c) 2011-2018, Christopher Jeffrey (https://github.com/chjj/)<br>## Markdown<br>Copyright © 2004, John Gruber<br>http://daringfireball.net/<br>All rights reserved.<br>Redistribution and use in source and binary forms, with or without modification, are permitted provided that the following conditions are met:<br>\* Redistributions of source code must retain the above copyright notice, this list of conditions and the following disclaimer.<br>\* Redistributions in binary form must reproduce the above copyright notice, this list of conditions and the following disclaimer in the documentation and/or other materials provided with the distribution.<br>\* Neither the name “Markdown” nor the names of its contributors may be used to endorse or promote products derived from this software without specific prior written permission.<br>This software is provided by the copyright holders and contributors “as is” and any express or implied warranties, including, but not limited to, the implied warranties of merchantability and fitness for a particular purpose are disclaimed. In no event shall the copyright owner or contributors be liable for any direct, indirect, incidental, special, exemplary, or consequential damages (including, but not limited to, procurement of substitute goods or services; loss of use, data, or profits; or business interruption) however caused and on any theory of liability, whether in contract, strict liability, or tort (including negligence or otherwise) arising in any way out of the use of this software, even if advised of the possibility of such damage. |
-| [moment](https://momentjs.com)                                           | Copyright (c) JS Foundation and other contributors                            |
-| [moment-timezone](http://momentjs.com/timezone/)                         | Copyright (c) JS Foundation and other contributors                            |
-
 ```
 Permission is hereby granted, free of charge, to any person obtaining a copy
 of this software and associated documentation files (the "Software"), to deal
@@ -1149,10 +1822,6 @@ THE SOFTWARE.
 ```
 
 ### MPL-2.0
-
-| Component                |
-| ------------------------ |
-| github.com/gosimple/slug |
 
 ```
 Mozilla Public License Version 2.0
@@ -1532,18 +2201,10 @@ Exhibit B - "Incompatible With Secondary Licenses" Notice
 
 ### MPL-2.0 OR Apache-2.0
 
-| Component                                        |
-| ------------------------------------------------ |
-| [dompurify](https://github.com/cure53/DOMPurify) |
-
-*The text of the Apache-2.0 license is printed under the heading Apache-2.0,
-for cloud.google.com/go/auth and others, and is not repeated here.*
+*The text of the Apache-2.0 license is printed under the heading Apache-2.0
+and is not repeated here.*
 
 ### OFL-1.1 AND MIT
-
-| Component                                   |
-| ------------------------------------------- |
-| [font-awesome](https://fontawesome.com/v4/) |
 
 ```
 Font Awesome 4.7.0 by Dave Gandy - http://fontawesome.io
@@ -1563,11 +2224,6 @@ in its README:
 ```
 
 ### Unlicense
-
-| Component                                              |
-| ------------------------------------------------------ |
-| github.com/logrusorgru/aurora                          |
-| github.com/programmfabrik/fylr-build-plugin/pluginseal |
 
 ```
 This is free and unencumbered software released into the public domain.
@@ -1598,10 +2254,6 @@ For more information, please refer to <http://unlicense.org/>
 
 ### Zlib
 
-| Component                    |
-| ---------------------------- |
-| github.com/kardianos/service |
-
 ```
 Copyright (c) 2015 Daniel Theophanes
 
@@ -1631,7 +2283,6 @@ No license file could be located for the following components. They are listed
 with the license they declare where they declare one; their terms have to be
 established from their upstream sources.
 
-| Component           | License |
-| ------------------- | ------- |
-| github.com/yudai/pp | Unknown |
-| formatcoords        | ISC     |
+| Component    | License |
+| ------------ | ------- |
+| formatcoords | ISC     |
