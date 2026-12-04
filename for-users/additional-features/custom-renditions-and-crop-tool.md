@@ -3,16 +3,16 @@
 Custom renditions let you create additional versions of images with your own settings. You can control the output size, file format, and other export options. When using **Resize/Crop**, you can also define a crop individually for each image before downloading.
 
 {% hint style="info" %}
-Please note, that the custom renditions and crop tool are currently only available to users that have the permission to download the original file.
+Please note, that the custom renditions and crop tool are currently only available to users that have the permission to download the original file. From fylr **6.36.0** a user who may download a pre-defined custom rendition but not the original gets that rendition as the administrator configured it; a rendition with a fixed aspect ratio is cropped around the center of the image.
 {% endhint %}
 
 ## Using Custom Renditions
 
 The [Download Manager](../download-and-export/downloading.md) lists all available standard renditions (pre-calculated) and pre-defined custom renditions (calculated on demand).
 
-Pre-defined custom renditions [are created by your administrator](../../for-administrators/readme/file-worker/custom-version-presets.md) and are available to all users. To include a pre-defined custom rendition in the download, select its checkbox.
+Pre-defined custom renditions [are created by your administrator](../../for-administrators/readme/file-worker/custom-version-presets.md) and are available to all users. From fylr **6.36.0** each one has its own download right, so you see the ones your permissions grant; with the permission to download the original you see all of them. To include a pre-defined custom rendition in the download, select its checkbox.
 
-If the preset supports cropping, a **Crop** button becomes available after the rendition is selected. Clicking it opens the Crop Editor, where you can adjust the crop for each image. If you use a crop-enabled rendition without adjusting it, the image is cropped automatically using a centered crop.
+If the preset supports cropping, a **Crop** button becomes available after the rendition is selected. Clicking it opens the Crop Editor, where you can adjust the crop for each image. If you use a crop-enabled rendition without adjusting it, the image is cropped automatically using a centered crop. From fylr **6.36.0** the crop can be adjusted for the images whose original you may download; the other images of the download are cropped automatically.
 
 Additionally a **Custom rendition** can be created for the current download only. Select the **Custom rendition** entry to open the Crop Editor and configure your own export settings. These settings are not saved and are available only for the current download. You can optionally start from an existing preset and modify its settings.
 
@@ -102,6 +102,17 @@ The Crop Tool supports:
 * Automatic straightening by drawing a reference line along an edge or horizon.
 
 These adjustments are applied to the exported image before it is cropped.
+
+### Saving a rendition as a file variant
+
+From fylr **6.36.0** the rendition editor can save a rendition as a file variant of its record, so you do not have to crop the image a second time in the record's variant editor. This works for a custom rendition and for the crop of a pre-defined one. The **⋮** next to **Apply** offers:
+
+* **Selected image**: *Save as variant* and *Save as preferred variant* save the selected image. The editor stays open, so you can crop and save one image after the other.
+* **All images (n)**: *Apply and save as variants* and *Apply and save as preferred variants* save every image the count includes, apply the rendition and close the editor.
+
+The variant is the file the download gets, with the size, format, quality, DPI and watermark of the rendition. It is named after the rendition and added next to the existing variants, in the file field or in the row of the nested table that holds the file. Only the *preferred* options make it the preferred file. Saving changes the record, so you need the permission to edit it; an image that could not be saved is listed with the reason. Not saved and not counted are images excluded from the rendition, images the rendition would not change, files of linked records and files in a nested table inside another nested table.
+
+While the download dialog is open, the **Files** list marks a saved image with a green save icon (*Saved as file variant*). The download gets the files the dialog was opened with: a variant saved from it is not downloaded as well, also not with **Include File Variants**.
 
 ## Video Editor
 
