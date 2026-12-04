@@ -45,6 +45,36 @@ Please note: We do all of our automated and manual software testing based on Lin
 * We are regularly testing fylr with **Opensearch 3** and **PostgreSQL 18** and recommend them with fylr. Customers with problems and earlier versions may be asked to upgrade first.
 * From 6.36 a fylr with a single server can do without OpenSearch and keep its search index itself, see [Search without OpenSearch](native-search.md).
 
+### Fonts
+
+From fylr **6.36**, the Docker image has no Microsoft fonts. Microsoft's license allows passing them on only inside their original installer, so we cannot ship them in our image. The image has free fonts with the same metrics instead, which take their place when a document asks for a Microsoft font:
+
+| A document asks for | It is rendered with |
+| ------------------- | ------------------- |
+| Arial               | Liberation Sans     |
+| Times New Roman     | Liberation Serif    |
+| Courier New         | Liberation Mono     |
+| Calibri             | Carlito             |
+| Cambria             | Caladea             |
+
+The letters have the same widths, so office documents, PDF Creator templates and SVG files keep their line and page breaks, but the letters look slightly different. Captions on renditions ask for Arial as well and get Liberation Sans.
+
+If you need the original Microsoft fonts, install them in your own environment. By installing them you accept Microsoft's license yourself. With Docker, build your own image on top of ours:
+
+```dockerfile
+FROM docker.fylr.io/fylr/fylr:<version>
+USER root
+# the second line accepts Microsoft's license in your name
+RUN echo "deb http://deb.debian.org/debian $(. /etc/os-release; echo $VERSION_CODENAME) contrib" > /etc/apt/sources.list.d/contrib.list \
+    && echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | debconf-set-selections \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends ttf-mscorefonts-installer \
+    && rm -rf /var/lib/apt/lists/*
+USER fylr:fylr
+```
+
+Office conversion, PDF Creator, SVG files and captions then use the Microsoft fonts. On a host without Docker, install `ttf-mscorefonts-installer` from Debian's `contrib` the same way. Windows has the Microsoft fonts.
+
 ### OpenSearch user per instance
 
 From fylr **6.35.1**, fylr runs with an OpenSearch user whose rights cover only the instance's own indices, so several fylr instances can share one OpenSearch without reaching each other's indices. fylr names every index it creates `<fylr.name>-<uuid>-…`, with `fylr.name` from `fylr.yml` and the UUID of the instance's database. A role for such a user, for the security plugin of OpenSearch, with `EXAMPLE` replaced by the instance's `fylr.name`:
