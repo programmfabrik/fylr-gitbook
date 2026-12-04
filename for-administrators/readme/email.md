@@ -77,3 +77,14 @@ Username string to send to the SMTP server to authenticate, if at all needed.
 #### Password
 
 Password string to send to the SMTP server to authenticate, if at all needed. To remove the password from the base configuration, use "-" and save.
+
+## Checks on saving
+
+From version 6.36.0, saving the base configuration checks the mail settings:
+
+* fylr connects to the **Server Address**, starts TLS and logs in as configured, and asks the server whether it accepts **From** as the sender. A server that cannot be reached, or refuses the login or the sender, is reported with its answer.
+* The settings that send mail need a **Server Address** and a **From** address, and **Email Notifications** must be active: **Allow user registration**, **Show "Forgot password?" on login page**, email as a method of **Two-Factor Authentication**, and the **New User Notification**.
+
+The save shows what it found and offers to save anyway. fylr connects to the mail server again only when the server settings or the sender change; until then, the save reports the last result.
+
+Some servers accept a sender at first and refuse it only when the mail is sent, for example Microsoft 365 when the account may not send as that address. The check cannot see that: after changing the sender, make sure a mail arrives.
