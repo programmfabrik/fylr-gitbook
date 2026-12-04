@@ -212,7 +212,8 @@ Changes in format `full`:
 
 * Empty fields are included (easydb 5 omitted them).
 * `_changelog` contains different fields than in easydb 5: `batch_id`, `schema_version` and `groups` are gone, `latest_version` is new, and `user` is a full user object instead of a bare id. For versions, the changelog is complete (all versions up to the requested one).
-* `base_fields_only` is not supported (in any mode).
+
+`base_fields_only` is supported from fylr 6.35.0 and changes only tags and pool. It needs the group-mode `_id` array and takes no `_mask`; the response is the array of stored records, where easydb 5 answers with an empty body. Plugin `db_pre_save` steps do not run for these saves. See [Base fields only group edits](api/endpoints/base-fields-only.md).
 
 Additional support:
 

@@ -1,13 +1,13 @@
 ---
 description: >-
-  The db_pre_save callback — validate or modify objects on every POST /api/v1/db
-  save, before they are written. Steps, filters, the object payload, the
-  response rules, skip_plugins.
+  The db_pre_save callback — validate or modify objects on POST /api/v1/db
+  saves, before they are written. Steps, filters, the object payload, the
+  response rules, the saves that skip it (skip_plugins, base_fields_only).
 ---
 
 # db\_pre\_save
 
-A `db_pre_save` callback runs for **every** `POST /api/v1/db` request, before the objects are written. It can validate the objects, modify them, or reject the whole save with an error. Typical uses: filling computed fields, enforcing validation rules a datamodel cannot express, or creating additional objects over the API as a side effect of a save.
+A `db_pre_save` callback runs for every `POST /api/v1/db` request, before the objects are written. Two kinds of save skip it: [base fields only](db-pre-save.md#base-fields-only-saves) saves, which change only tags or pool, and saves with [`skip_plugins`](db-pre-save.md#skip_plugins). It can validate the objects, modify them, or reject the whole save with an error. Typical uses: filling computed fields, enforcing validation rules a datamodel cannot express, or creating additional objects over the API as a side effect of a save.
 
 ## When it runs
 
@@ -104,9 +104,17 @@ The rules:
 
 To reject the save, return an [error](contract.md#errors) instead. The API client receives the plugin's error code, parameters and status code verbatim; any other failure (timeout, crash, invalid JSON) surfaces as the generic `DbPreSaveFailed` error naming the plugin. Either way **the whole request is rolled back**.
 
-## Skipping the callbacks
+## Saves without the callbacks
+
+### skip\_plugins
 
 `POST /api/v1/db?skip_plugins=1` saves without running any `db_pre_save` callbacks. This requires the **`system.root`** system right; fylr's own restore uses it to replay backups verbatim.
+
+### Base fields only saves
+
+From **fylr 6.35.0**, a save with `base_fields_only=1` runs **no** `db_pre_save` steps. Such a save changes only the tags or the pool of records and does not load their field values, see [Base fields only group edits](../../api/endpoints/base-fields-only.md). The fylr frontend saves this way, among others, for **Add tags to object** in the object menu and for a group edit that changes only tags or pool. Up to fylr 6.34, fylr ignored the parameter and these saves ran the `db_pre_save` steps like any other save.
+
+Workflow transitions do run for these saves. A plugin that has to react to such tag or pool changes registers a [transition\_db\_pre\_save](transition-db-pre-save.md#base-fields-only-saves) callback and is wired into a workflow; its answer may change tags and the comment, but no field values.
 
 ## Example
 

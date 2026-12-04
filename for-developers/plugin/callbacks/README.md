@@ -10,7 +10,7 @@ description: >-
 
 | Hook                                                   | Registered under (manifest)               | Runs                                                                                      |
 | ------------------------------------------------------ | ----------------------------------------- | ----------------------------------------------------------------------------------------- |
-| [db\_pre\_save](db-pre-save.md)                        | `callbacks.db_pre_save`                   | on every `POST /api/v1/db` save, before objects are written                               |
+| [db\_pre\_save](db-pre-save.md)                        | `callbacks.db_pre_save`                   | on every `POST /api/v1/db` save, before objects are written, except base fields only saves |
 | [transition\_db\_pre\_save](transition-db-pre-save.md) | `callbacks.transition_db_pre_save.<name>` | as an action of a workflow transition, before the save                                    |
 | [Collection upload](collection-upload.md)              | `collection_upload.<name>` (top level)    | when files are uploaded into a collection (hotfolder, WebDAV, `/api/v1/eas?collection=…`) |
 | [export](export.md)                                    | `callbacks.export.<procedure>`            | after an export has produced its files                                                    |
@@ -111,7 +111,7 @@ process.stdin.on("end", () => {
 ## Read next
 
 * [The callback contract](contract.md) — the `info` map, access tokens, `plugin_user`, errors.
-* [db\_pre\_save](db-pre-save.md) — validate or modify objects on every save.
+* [db\_pre\_save](db-pre-save.md) — validate or modify objects before they are saved.
 * [transition\_db\_pre\_save](transition-db-pre-save.md) — hook into workflow transitions.
 * [Workflow Webhooks](../../../for-administrators/readme/workflow-webhooks.md) — the same hooks over plain HTTP, without a plugin.
 * [Collection upload](collection-upload.md) — participate in hotfolder / WebDAV / collection uploads.

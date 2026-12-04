@@ -343,7 +343,7 @@ callbacks:
 
 | Key                             | Meaning                                                                                                                                                          |
 | ------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `db_pre_save.steps`             | The steps run on every save, in order — see [db\_pre\_save](../callbacks/db-pre-save.md).                                                                        |
+| `db_pre_save.steps`             | The steps run on every save except base fields only saves, in order — see [db\_pre\_save](../callbacks/db-pre-save.md).                                                                        |
 | `db_pre_save.steps[].name`      | A label for the step, used in the server's debug log.                                                                                                            |
 | `db_pre_save.steps[].callback`  | The key of the callback in `db_pre_save.callbacks`.                                                                                                              |
 | `db_pre_save.steps[].filter`    | Restricts the step to objects of the objecttypes in `objecttypes`; `objecttype` is the only `type`. Without a filter the step runs for every save.               |

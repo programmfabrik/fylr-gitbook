@@ -108,6 +108,7 @@ For both modes **fylr** posts a JSON object:
 
 * `info` carries the [callback contract](../../for-developers/plugin/callbacks/contract.md) — the API base URL and, **if Include Access Token is enabled**, an access token for calling back into **fylr**.
 * `objects` are the affected records rendered with the `_all_fields` mask. Each carries a `_callback_context.hash` used to match the record on the way back.
+* In a save that changes only tags or pool (`base_fields_only=1`, for example **Add tags to object**), `info.base_fields_only` is `true` and the records carry no field values. A `pre_save` response may then change only `_tags` and `_comment`, see [transition\_db\_pre\_save → base fields only saves](../../for-developers/plugin/callbacks/transition-db-pre-save.md#base-fields-only-saves).
 
 ## Response (`pre_save`)
 
