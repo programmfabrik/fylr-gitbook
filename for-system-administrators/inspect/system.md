@@ -50,8 +50,9 @@ streams over a websocket and updates itself; the same data is served as JSON at
 
 Every box leads with its role — **fylr**, **fylr (other db)** for a fylr of
 another installation that shares an execserver, **execserver**, **balancer /
-proxy** for whatever rewrote the destination on the way (a Kubernetes Service,
-a load balancer, a port-forward) — and one dot in its corner carries the colour
+proxy** for an address that spreads the connections over several execservers
+(a load balancer, or a Kubernetes Service, also with a single pod) — and one
+dot in its corner carries the colour
 the legend in the header explains: white is the fylr serving the page, pink a
 fylr on the same database, purple one on another database; an execserver is
 green, yellow when busy, red when full with jobs waiting, grey when down or
@@ -59,13 +60,16 @@ unreachable. The same dot marks the chips in the server list and the cards.
 Execservers are shown by their hostname, which stays the same across a
 restart; the instance id, fresh with every process, stays next to
 the address. An address nothing answers on is drawn as its own box, with the
-error on its card.
+error on its card. From version 6.36, an execserver behind a Docker port
+mapping or another port-forward outside Kubernetes has no balancer box: it is
+drawn as reached directly, and its card names the address fylr reaches it
+through.
 
 
 It is the page to open when the installation has more than one moving part:
 
 * **Is every execserver actually connected?** An execserver that fylr cannot reach receives no work at all in 6.35 — there is no polling fallback that would eventually pick the job up.
-* **Does a load-balanced address reach the whole fleet?** An address that fronts several instances is recognised as such from the connection itself, so a Kubernetes Service is shown as a Service even while only one pod is behind it.
+* **Does a load-balanced address reach the whole fleet?** An address that several instances answer is shown as a balancer. A Kubernetes Service is shown as one even while only one pod is behind it, as the execserver tells fylr that it runs in Kubernetes.
 * **Will the callbacks come back to the right process?** Every fylr registers the callback base it announces, and the execserver checks at connect time that the server answering it is the one that registered. A callback address pointing at a load balancer in front of several fylr replicas is reported here, at connect time, instead of failing later inside a job. The line between a fylr and an execserver is dashed while that check has no clean answer: grey as long as the execserver is still retrying — it waits out a fylr that is booting for up to ten minutes — and red once the check has failed. The reason is on the line's tooltip and on the fylr's card.
 
 ## See also
