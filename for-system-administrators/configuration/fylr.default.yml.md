@@ -215,6 +215,9 @@ fylr:
         network: any
         # these get "none": the tools get their files from the execserver
         networkNone: [xslt, convert, ocr, ffmpeg, inkscape, soffice, pdf2pages, iiif, dot, metadata]
+        # these run LibreOffice, which binds its socket in /tmp: they may
+        # create sockets and remove files there
+        tmpSocket: [soffice, pdf2pages, ocr]
         connectPorts: []
         allowRead: []
         allowWrite: []

@@ -1380,8 +1380,8 @@ fylr:
       # --user, ~/.local) stay importable. Java gets the temp dir through
       # JAVA_TOOL_OPTIONS, which every JVM reports on stderr. ImageMagick
       # follows TMPDIR unless its policy.xml sets temporary-path: the
-      # execserver warns about that at its start. Every key but ifUnavailable
-      # and networkNone can be set for a service too, under
+      # execserver warns about that at its start. Every key but ifUnavailable,
+      # networkNone and tmpSocket can be set for a service too, under
       # services.<name>.sandbox, and replaces the value here for that service.
       sandbox:
         enabled: true
@@ -1402,6 +1402,16 @@ fylr:
         # they set a network of their own: the converters as shipped, which
         # get their files from the execserver.
         networkNone: [xslt, convert, ocr, ffmpeg, inkscape, soffice, pdf2pages, iiif, dot, metadata]
+        # The services that run LibreOffice. soffice binds its single-instance
+        # socket in /tmp whatever TMPDIR says, and without it does not start.
+        # Landlock allows that only together with removing any file of the
+        # user beneath /tmp, so only these services get it. Keep fylr.tempDir
+        # and the tempDir of the execserver out of /tmp, or a command of these
+        # can delete the files of other jobs: the execserver warns at its
+        # start. The Docker image sets TMPDIR to /fylr/tmp. A plugin service
+        # that converts office files with "fylr convert" needs to be added,
+        # with tmpSocket+: [exec].
+        tmpSocket: [soffice, pdf2pages, ocr]
         # What "ports" connects to, it does not start without any: a port or
         # a range per entry, from 1 to 65535.
         #
