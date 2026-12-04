@@ -345,9 +345,10 @@ callbacks:
 
 | Key                             | Meaning                                                                                                                                                                                |
 | ------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `db_pre_save.steps`             | The steps run on every save, in order — see [db\_pre\_save](../callbacks/db-pre-save.md).                                                                                              |
+| `db_pre_save.steps`             | The steps run on every save, in order — see [db\_pre\_save](../callbacks/db-pre-save.md). In base fields only saves only the steps with `base_fields_only: true` run.               |
 | `db_pre_save.steps[].name`      | A label for the step, used in the server's debug log.                                                                                                                                  |
 | `db_pre_save.steps[].callback`  | The key of the callback in `db_pre_save.callbacks`.                                                                                                                                    |
+| `db_pre_save.steps[].base_fields_only` | `true` also runs the step in base fields only saves, which change only tags and pool, with a payload without field values — see [db\_pre\_save](../callbacks/db-pre-save.md#base-fields-only-saves). From fylr 6.36.0. |
 | `db_pre_save.steps[].filter`    | Restricts the step to objects of the objecttypes in `objecttypes`; `objecttype` is the only `type`, any other makes the plugin invalid. Without a filter the step runs for every save. |
 | `db_pre_save.callbacks.<name>`  | A callback a step names.                                                                                                                                                               |
 | `transition_db_pre_save.<name>` | Runs as a workflow transition action of type `<plugin>:<name>` — see [transition\_db\_pre\_save](../callbacks/transition-db-pre-save.md).                                              |

@@ -36,7 +36,7 @@ The value of a formula column is **overwritten on every save** with the result o
 
 ## How the snippet runs
 
-The plugin is a **`db_pre_save`** callback: it runs on `/api/db` **before** the object is written to the database, using the `_all_fields` mask so all object data is available. Your snippet is the **body** of an `async` function, so you can use `await`:
+The plugin is a **`db_pre_save`** callback: it runs on `/api/db` **before** the object is written to the database, using the `_all_fields` mask so all object data is available. Saves that change only tags or pool, such as **Add tags to object**, do not run it (from fylr 6.35.0, see [base fields only saves](../../../for-developers/plugin/callbacks/db-pre-save.md#base-fields-only-saves)); a formula that reads `_tags` or `_pool` is recalculated on the next regular save. Your snippet is the **body** of an `async` function, so you can use `await`:
 
 ```javascript
 async function (objNew, objCurr, dataPath, dataPathCurr) {

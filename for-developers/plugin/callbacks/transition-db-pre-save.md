@@ -7,7 +7,7 @@ description: >-
 
 # transition\_db\_pre\_save
 
-A `transition_db_pre_save` callback is a **plugin action of a workflow transition**. While [db\_pre\_save](db-pre-save.md) runs on _every_ save, a transition callback runs only when a save matches a configured transition — a specific objecttype, operation and user set. The administrator decides _where_ the callback runs; the plugin provides _what_ it does.
+A `transition_db_pre_save` callback is a **plugin action of a workflow transition**. While [db\_pre\_save](db-pre-save.md) steps run on every save that does not [skip them](db-pre-save.md#saves-without-the-callbacks), a transition callback runs only when a save matches a configured transition — a specific objecttype, operation and user set. The administrator decides _where_ the callback runs; the plugin provides _what_ it does.
 
 ## Registering callbacks
 
@@ -62,6 +62,16 @@ The payload is **identical to** [**db\_pre\_save**](db-pre-save.md#the-request-p
 * The callback runs **after** the regular `db_pre_save` steps of all plugins, still before the save, inside the same write transaction.
 
 The [response rules](db-pre-save.md#the-response) are the same: echo `_callback_context.hash`, use `_all_fields`, return only changed objects, `{ "objects": [] }` for "no changes".
+
+## Base fields only saves
+
+From **fylr 6.35.0**, transitions also run for saves with `base_fields_only=1`: tag and pool changes made with **Add tags to object** in the fylr frontend or with a group edit that changes only tags or pool. A plugin's own `db_pre_save` steps run there only when they [opt in](db-pre-save.md#base-fields-only-saves). In these saves:
+
+* `info.base_fields_only` is `true`.
+* The objecttype key of each object and of its `_current` holds only `_id`, `_version` and `_pool`. The system data such as `_tags`, `_comment` and `_standard` is present; field values are not loaded and not sent.
+* The answer may change `_tags` and `_comment`. An answer with a field value or a parent rejects the save with `400` `DbPreSaveFailed`, and nothing is stored.
+
+Setting field values in reaction to such a change needs a separate, regular save of the records.
 
 ## Errors
 

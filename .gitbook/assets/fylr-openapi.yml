@@ -27099,14 +27099,14 @@ paths:
                     caller that does not need the rendered objects avoids that load with
                     `format=short`.
 
-                    The plugin callbacks configured for `db_pre_save` are not invoked in
-                    this mode — no field data can change, and the save deliberately does
-                    not load the objects' field values.
+                    Of the `db_pre_save` steps of the plugins only those run that set
+                    `base_fields_only: true` in the plugin manifest; the save does not load
+                    the objects' field values.
 
                     Transitions run normally, including the `db_pre_save` callbacks a
                     transition action triggers (a plugin action, or a webhook action with
-                    the `pre_save` callback). Those receive `"base_fields_only": true` in
-                    their `info`, and are sent only the fields this mode can change
+                    the `pre_save` callback). These steps and callbacks receive
+                    `"base_fields_only": true` in their `info`, and are sent only the fields this mode can change
                     (`_id`, `_version`, `_pool` and the system data of the object) rather
                     than the record. The `_standard` they see, like the one the
                     `OBJECT_UPDATE` event records, is the current version's from the

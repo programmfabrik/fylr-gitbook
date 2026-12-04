@@ -22,6 +22,6 @@ The caller needs write permission on each record. A tag change also needs at lea
 
 The save creates a new record version, retains its ordinary field values and returns the normal array of saved objects. Unchanged values are shared between versions, which reduces database writes for repeated tag and pool edits.
 
-Workflow callbacks still run. They receive `base_fields_only: true` in their info and a payload limited to this mode's fields and system information. A callback response attempting to change a record field or parent is rejected. The callback and update event use the current cached standard; a record not yet cached by indexing has the `#<id>` placeholder.
+Of the [`db_pre_save` steps of plugins](../../plugin/callbacks/db-pre-save.md#base-fields-only-saves) only those run that set `base_fields_only: true` (from fylr 6.36.0). Workflow transitions still run. These steps and the [plugin](../../plugin/callbacks/transition-db-pre-save.md#base-fields-only-saves) and `pre_save` webhook callbacks of transitions receive `base_fields_only: true` in their info and a payload limited to this mode's fields and system information. A callback response attempting to change a record field or parent is rejected. The callback and update event use the current cached standard; a record not yet cached by indexing has the `#<id>` placeholder.
 
 See [/api/v1/db](api-db.md) for the complete parameter reference.
