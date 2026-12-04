@@ -51723,6 +51723,10 @@
             "type": "string",
             "description": "360° projection of a spherical video or panoramic image, e.g.\n`equirectangular`. Compiled from the Spherical Video metadata\n(V1 XML or V2 `sv3d`/Matroska `Projection` via ffprobe) for videos\nand the XMP GPano tags for images. Absent for flat media.\n\nProduced versions keep the marker: the production re-adds the\nSpherical Video V1 box to MP4 renditions and the XMP GPano tags to\nimage renditions (even with `strip`), as long as the conversion\nkeeps the full equirectangular frame (no crop, rotate or mirror).\n"
           },
+          "sample_format": {
+            "type": "string",
+            "description": "How a TIFF stores its samples, as the `SampleFormat` tag says:\n`unsigned`, `signed`, `float`, `undefined`, `complex int` or\n`complex float`. Absent without the tag, which means `unsigned`.\nA TIFF of `float` samples, often a GeoTIFF of measured values, shows\nits values from 0 (black) to 1 (white) in the produced versions.\n"
+          },
           "samples_per_pixel": {
             "type": "number",
             "format": "int",
