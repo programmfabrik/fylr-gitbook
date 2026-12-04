@@ -65,7 +65,7 @@ From a listed peer the client is `x-real-ip`, else the last entry of `x-forwarde
 
 A missing entry has consequences that are easy to miss: users lose the groups an IP-subnet filter grants them (a filter set to *exclude* puts them in the opposite group instead), the failed-login lockout counts every user against the proxy's address, and the audit log records the proxy. When a peer that is not listed sends one of those headers, fylr logs a warning naming the peer, once an hour, so the case shows up in the log.
 
-List only addresses that nothing but the proxy can connect from: a listed peer may *name* the address that IP-filtered group membership, the lockout counter and the audit entries are keyed on.
+List only addresses that nothing but the proxy can connect from: a listed peer may *name* the address that IP-filtered group membership, the lockout counter and the audit entries are keyed on. A CDN whose address ranges its other customers share does not qualify, see [CDN in front of fylr](../../configuration/cdn-in-front-of-fylr.md).
 
 {% hint style="info" %}
 `fylr.trustProxyHeaders: true`, a single switch that development builds of 6.35 read, never shipped in a release and has no effect. `fylr config check` reports it as an unknown key; list the proxy in `fylr.trustedProxies` instead.

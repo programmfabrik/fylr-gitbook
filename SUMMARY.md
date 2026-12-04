@@ -267,6 +267,7 @@
   * [Load Custom Plugins](for-system-administrators/configuration/custom-plugin.md)
   * [HTTP and HTTPS](for-system-administrators/configuration/http-and-https.md)
   * [DNS Domains](for-system-administrators/configuration/dns-domains.md)
+  * [CDN in front of fylr](for-system-administrators/configuration/cdn-in-front-of-fylr.md)
   * [SAML config](for-system-administrators/configuration/saml-config.md)
 * [Backups & Restore](for-system-administrators/backup.md)
 * [The /inspect Backend](for-system-administrators/inspect/README.md)

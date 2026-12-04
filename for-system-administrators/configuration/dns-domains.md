@@ -12,6 +12,7 @@ But keep in mind:
 * The domain in `externalURL` has to be part of your fylr license. Except when testing as the fylr root user or on localhost.
 * If fylr shall react to additional domains besides the one main domain, make sure that these are also present in the certificate that fylr uses.&#x20;
 * If you let fylr retrieve the certificate automatically, you need to configure them as `additionalDomains` in fylr.yml. See [HTTPS](http-and-https.md) for examples and details about using certificates.
+* A CDN in front of fylr has to forward the main domain to fylr in the `Host` header, see [CDN in front of fylr](cdn-in-front-of-fylr.md).
 
 ### **Changes** to the main domain
 

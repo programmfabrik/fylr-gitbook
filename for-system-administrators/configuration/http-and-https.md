@@ -147,6 +147,8 @@ This is the default.
 
 Related topic: [Multiple DNS domains and changing DNS domains](dns-domains.md)
 
+Related topic: [CDN in front of fylr](cdn-in-front-of-fylr.md)
+
 ## Security headers and CORS
 
 From fylr **6.35.0** every response carries `Referrer-Policy: strict-origin-when-cross-origin` (the full URL — file signatures, OAuth codes, one-time page tokens — never leaves the origin) and `X-Content-Type-Options: nosniff` (a browser trusts the `Content-Type` fylr declares). By default fylr also sends `X-Frame-Options: SAMEORIGIN` and the equivalent `Content-Security-Policy: frame-ancestors 'self'`: fylr's own login frames itself, so same-origin framing stays allowed, and no other site may embed it.
