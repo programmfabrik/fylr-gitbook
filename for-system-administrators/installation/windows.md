@@ -528,9 +528,21 @@ fylr.exe server -c fylr.yml --service install
 
 ## Updating from 6.35 to 6.36
 
-**SVG previews need rsvg-convert.** Install it and add it to the `commands` in `fylr.yml`, see [rsvg-convert](windows.md#rsvg-convert): fylr 6.36 draws SVG files with it instead of Inkscape, and without it every version of an SVG fails. Inkscape stays, for WMF and SVG output.
+One new third-party tool is required, `rsvg-convert`; the other tools on this page stay as they were for 6.35. The Windows archive has a new file, `LEGAL.md`: the license of fylr and the notices of the third-party software in it. Keep it next to `fylr.exe` and `LICENSE`. These steps are needed:
 
-The same change for Linux and macOS: [Updating a self-installation to 6.36](README.md#updating-a-self-installation-to-6.36).
+1. **Install rsvg-convert and add it to the `commands` in `fylr.yml`**, see [rsvg-convert](windows.md#rsvg-convert). fylr 6.36 draws the previews of SVG files with it instead of Inkscape, and without it every version of an SVG fails. Inkscape stays, for WMF and SVG output.
+2. **Check the domains of the license before the update.** A domain now covers a host only when it matches the whole host name of `fylr.externalURL`; `*` stands for any characters, as in `*.example.com`. With no matching domain, only **root** can log in after the update. See [License management](../../license-management.md#license).
+3. **Check that PostgreSQL runs transactions at READ COMMITTED**, its default. When `default_transaction_isolation` sets another level for fylr's database or user, fylr does not start and names the setting.
+4. **Allow for the re-index.** The first start of 6.36 runs a full, blocking re-index. Until the new index has switched in, the web frontend and the API answer `503`, apart from the login; `/inspect/` stays available. On a copy with 495,000 records it took 21 minutes.
+5. **Give scripts and monitoring that call the backend port the backend secret.** Every request to `fylr.services.backend.addr` carries it in the header `X-Fylr-Backend-Secret`; only `/`, `/healthz` and `/metrics` answer without it. A check that reads `/inspect` on the backend port reads it through the webapp with a root session or token instead. The execserver needs no change.
+6. **Allow outbound HTTPS to `pfcrm.programmfabrik.de`.** fylr keeps its license current from there every 6 hours. Without internet access, switch off **Update the license automatically** in the license management of the base config, or set `licenseServer: ""` under `fylr+:` in `fylr.yml`. See [Automatic license updates](../../license-management.md#automatic-license-updates).
+7. **Add a reverse proxy on another host to `fylr.trustedProxies`.** After 50 failed logins from one address within 10 minutes, fylr refuses every password login from it (`fylr.loginLimits`). Behind a proxy that is not trusted, every user has the proxy's address, so the failed logins of all of them count together. A proxy on the same server, such as IIS or nginx reaching fylr on `localhost`, is trusted without an entry.
+8. **Map the WebDAV drives of collections again.** Every user has WebDAV and hotfolder URLs of their own, shown under *Filesystem Connect* in the web frontend; the URLs of 6.35 answer `404`.
+9. **Make exports and backups again whose files are fetched through download links.** The update signs file, export and backup download URLs with a new secret, and a URL signed before the update answers `403`. A backup made with 6.35 cannot download its files from this instance when it is restored.
+
+The other changes an update has to allow for, on every platform, are under **Important** in the [release notes of 6.36.0](../../releases/2026/v6.36.0.md#important). The changes for Linux and macOS: [Updating a self-installation to 6.36](README.md#updating-a-self-installation-to-6.36).
+
+New in 6.36 and optional: a fylr on a single server can keep its search index itself instead of in OpenSearch, with a Windows path in `fylr.elastic.addresses`, see [Search without OpenSearch](native-search.md#windows).
 
 ## Updating from 6.34 to 6.35
 
