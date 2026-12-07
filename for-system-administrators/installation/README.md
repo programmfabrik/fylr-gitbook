@@ -36,6 +36,7 @@ Please note: We do all of our automated and manual software testing based on Lin
   * A fylr instance can also be configured to act only [as an execution server](https://github.com/programmfabrik/fylr-helm/tree/main/charts/execserver#as-stand-alone-execserver). In such cases, its fylr.yml does not configure an API/web server, and it does not require a database. fylr servers notify the execution server when they have jobs to process. Horizontal scaling is most beneficial in this configuration.
 * Licensing Notes: You need the fylr edition Organization to run fylr in a kubernetes environment.
 * Monitoring: Every fylr instance shows how many others are currently connected in parallel.
+* Updating to 6.36: stop all fylr pods before the new ones start, see [Updating an instance with several fylr to 6.36](#updating-an-instance-with-several-fylr-to-6.36).
 * Support: We offer no support for this variant, only bug fixes for issues reported to [​support@programmfabrik.de](mailto:support@programmfabrik.de).
 
 ## Topics for all variants
@@ -101,6 +102,29 @@ fylr logs in with `fylr.elastic.username` and `fylr.elastic.password` of its `fy
 ### Download binaries
 
 From fylr **6.34.0**, the downloadable macOS, Windows and Linux binaries are compiled without cgo: they are **statically linked** and use the pure-Go SQLite driver, so they run on any host of their platform without a C toolchain or extra system libraries. The official **Docker image is unchanged** — it keeps cgo and the C-based SQLite driver — and PostgreSQL deployments are unaffected either way.
+
+### Updating an instance with several fylr to 6.36
+
+This is for every installation in which several fylr work with one database, such as replicas in Kubernetes or servers behind a load balancer, whether they run from the Docker image, the Helm chart or the archives.
+
+**Update all fylr of the instance together.** Stop every fylr of the instance, then start them with 6.36. A fylr of 6.36 must not run beside one of an earlier version, as it does in a rolling update. From 6.36 the server-wide locks of fylr are PostgreSQL advisory locks: the locks of the start, which updates the database, and of the purge, of saving the base config, of indexing, re-indexing and the term recalculation, of WebDAV locks, of share links and of plugin updates. A fylr before 6.36 does not see these locks, and a fylr of 6.36 does not see those of the earlier version, so neither waits for the other. The same holds for the rebuild of the re-index dependencies, which the start and a datamodel commit run.
+
+**With the Helm chart**, `helm upgrade` replaces the pods in a rolling update: the chart's default `strategy` is `RollingUpdate`, which starts a new pod before it stops an old one, also with a single replica. For the update to 6.36, set the strategy in your values so that Kubernetes stops all pods first:
+
+```yaml
+strategy:
+  type: Recreate
+  rollingUpdate: null
+```
+
+`rollingUpdate: null` removes the rolling update settings of the chart's defaults, which Kubernetes does not accept together with `Recreate`.
+
+**Starting beside a running fylr.** Every fylr registers in the database when it starts and renews its registration every 5 seconds; a registration that is not renewed for 20 seconds is removed. A fylr that starts while the registration of another one is younger than 20 seconds waits, before it registers itself, until the other one renews it or it expires. From 6.36 this is the next renewal of a running fylr, a few seconds, instead of a fixed 21 seconds. After a fylr was killed or crashed, the next start waits until its registration has expired, at most 21 seconds; a fylr that stops normally removes its registration. The log tells what the start waited for:
+
+```
+1 other backend(s) synced within 20s, waiting up to 21s until each syncs again or goes stale
+waited 4.1s for the other backend(s): "SyzRaj" synced again
+```
 
 ### Updating a self-installation to 6.36
 
@@ -262,3 +286,5 @@ A self-installation has the policy of its ImageMagick package.
 ### Troubleshooting
 
 [fylr log messages that can be ignored](../symptom-and-solution/log-messages-that-can-be-ignored.md)
+
+[Waiting for a database lock](../symptom-and-solution/waiting-for-a-database-lock.md), for a start that does not finish
