@@ -20,7 +20,7 @@ Rebuilds the search index for every object from the database. Reachable as `GET 
 
 ### Purge
 
-`POST /inspect/system/purge` **permanently wipes all data** — objects, datamodel, users, configuration, everything. The button appears only when `fylr.allowpurge` and the base-config purge flag are both set, but the endpoint itself has no auth on the backend port. There is no undo.
+`POST /inspect/system/purge` **permanently wipes all data** — objects, datamodel, users, configuration, everything. The button appears only when `fylr.allowpurge` and the base-config purge flag are both set; otherwise the endpoint answers `PurgeNotAllowed`. Through the webapp port it requires `system.root`. On the backend port it needs the instance's backend secret in the `X-Fylr-Backend-Secret` header from fylr 6.36.0, a request without it is answered `403`; before 6.36.0 it needs nothing there. There is no undo.
 
 ## Status & subpages
 

@@ -28010,7 +28010,7 @@
           {
             "name": "skip_constraints",
             "in": "query",
-            "description": "If set, **fylr** skips constraint checks while saving. This permits\nobjects without a pool, multiple tags from the same tag group, and\n`_uuid` on the nested rows of a *new* object (`_version` `1`), which\nis what restore and import need to keep the nested `_uuid`s of the\nsource system.\n\nUnique keys are not enforced either: instead of failing the save,\n**fylr** marks the affected objects with a `UNIQUE_KEY_VIOLATION`\nsystem tag afterwards. Intended for migrations and bulk imports; use\nwith care.\n\nA nested `_uuid` is never checked for uniqueness, with or without\nthis parameter — see the nested `_uuid` notes on\n`POST /db/{objecttype}`.\n",
+            "description": "`true`, `1` or `yes` saves what the checks of the save would reject\n(restore, import, migration). The first three cases mark the records\nwith a system tag in `_system_tags`:\n\n  * a unique key another record has: both records get\n    `UNIQUE_KEY_VIOLATION`, its `info` `other_system_object_ids`\n    names the other one;\n  * a not null or length check that fails: `CHECK_VIOLATION`;\n  * several tags of a tag group of type `choice`:\n    `TAGS_CHOICE_VIOLATION`;\n  * no `_pool` for a new record of an object type with pools: it is\n    stored in the pool `system:none`, which `_pool` may also name;\n  * `_uuid` in the nested rows of a new record: the rows keep it.\n\nNeeds `system.root`, else `403` `SystemRightRequired`; a false value\nneeds no right. A nested `_uuid` is never checked for uniqueness,\nsee the nested `_uuid` notes on `POST /db/{objecttype}`.\n",
             "schema": {
               "type": "string",
               "format": "boolean"
@@ -41779,7 +41779,7 @@
             "schema": {
               "type": "boolean"
             },
-            "description": "If `true`, all other known event groups (`ADMIN`, `DOWNLOAD`,\n`EXPORT`, `INDEX`, `LOGIN_LOGOUT`, `SYSTEM`, `TASK`, `UPLOAD`)\nmay also be written —\nnot just the FRONTEND/PLUGIN user types — and a top-level `user`\nobject is accepted on the event. Requires `system.root`; a non-root\ncaller that sets it receives a `400 ServerGeneric` error.\n"
+            "description": "If `true`, all other known event groups (`ADMIN`, `DOWNLOAD`,\n`EXPORT`, `INDEX`, `LOGIN_LOGOUT`, `SYSTEM`, `TASK`, `UPLOAD`)\nmay also be written —\nnot just the FRONTEND/PLUGIN user types — and a top-level `user`\nobject is accepted on the event. Only for `system.root`: any other\ncaller gets `403 SystemRightRequired` before the body is read, also\nwith `background`.\n"
           }
         ],
         "requestBody": {
@@ -41804,7 +41804,7 @@
             }
           },
           "400": {
-            "description": "The request could not be processed. Possible `code` values:\n`EventTypeNotAllowed` (the payload's `type` is unknown, or is not a\nFRONTEND/PLUGIN user type and was not unlocked with root +\n`skip_constraints`),\n`ServerGeneric` (invalid JSON body, an unparseable query filter\nsuch as `id`/`sort`, a non-root caller passing `skip_constraints`,\nor an event carrying a `user`/`user_id` without `skip_constraints`),\nor `ReadOnlyMode` (the instance is in read-only mode; affects the\nwrite/delete operations only, not `POST /event`).\n",
+            "description": "The request could not be processed. Possible `code` values:\n`EventTypeNotAllowed` (the payload's `type` is unknown, or is not a\nFRONTEND/PLUGIN user type and was not unlocked with root +\n`skip_constraints`),\n`ServerGeneric` (invalid JSON body, an unparseable query filter\nsuch as `id`/`sort`,\nor an event carrying a `user`/`user_id` without `skip_constraints`),\nor `ReadOnlyMode` (the instance is in read-only mode; affects the\nwrite/delete operations only, not `POST /event`).\n",
             "content": {
               "application/json": {
                 "schema": {
@@ -41829,6 +41829,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/UserRequiredError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`skip_constraints` from a caller without `system.root`, checked\nbefore the body is read.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemRightRequiredError"
                 }
               }
             }
@@ -42273,7 +42283,7 @@
             "schema": {
               "type": "boolean"
             },
-            "description": "If `true`, all other known event groups (`ADMIN`, `DOWNLOAD`,\n`EXPORT`, `INDEX`, `LOGIN_LOGOUT`, `SYSTEM`, `TASK`, `UPLOAD`)\nmay also be written —\nnot just the FRONTEND/PLUGIN user types — and a top-level `user`\nobject is accepted on each event. Requires `system.root`; a non-root\ncaller that sets it receives a `400 ServerGeneric` error.\n"
+            "description": "If `true`, all other known event groups (`ADMIN`, `DOWNLOAD`,\n`EXPORT`, `INDEX`, `LOGIN_LOGOUT`, `SYSTEM`, `TASK`, `UPLOAD`)\nmay also be written —\nnot just the FRONTEND/PLUGIN user types — and a top-level `user`\nobject is accepted on each event. Only for `system.root`: any other\ncaller gets `403 SystemRightRequired` before the body is read, also\nwith `background`.\n"
           }
         ],
         "requestBody": {
@@ -42301,7 +42311,7 @@
             }
           },
           "400": {
-            "description": "The request could not be processed. Possible `code` values:\n`EventTypeNotAllowed` (the payload's `type` is unknown, or is not a\nFRONTEND/PLUGIN user type and was not unlocked with root +\n`skip_constraints`),\n`ServerGeneric` (invalid JSON body, an unparseable query filter\nsuch as `id`/`sort`, a non-root caller passing `skip_constraints`,\nor an event carrying a `user`/`user_id` without `skip_constraints`),\nor `ReadOnlyMode` (the instance is in read-only mode; affects the\nwrite/delete operations only, not `POST /event`).\n",
+            "description": "The request could not be processed. Possible `code` values:\n`EventTypeNotAllowed` (the payload's `type` is unknown, or is not a\nFRONTEND/PLUGIN user type and was not unlocked with root +\n`skip_constraints`),\n`ServerGeneric` (invalid JSON body, an unparseable query filter\nsuch as `id`/`sort`,\nor an event carrying a `user`/`user_id` without `skip_constraints`),\nor `ReadOnlyMode` (the instance is in read-only mode; affects the\nwrite/delete operations only, not `POST /event`).\n",
             "content": {
               "application/json": {
                 "schema": {
@@ -42326,6 +42336,16 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/UserRequiredError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "`skip_constraints` from a caller without `system.root`, checked\nbefore the body is read.\n",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SystemRightRequiredError"
                 }
               }
             }

@@ -117,10 +117,17 @@ fylr announces the delete policy `transient`, which means that a record which on
 
 ### Datestamps and incremental harvesting
 
-The `from` and `until` arguments are matched against the last modification date of a record, which is the creation date of its current version. Deleting a record or changing tags does not create a new version. A record which has just become deleted therefore keeps the last modification date it had before, while the `<datestamp>` in its header shows the time of the deletion.
+The `from` and `until` arguments select the records whose `<datestamp>` lies in that window, both bounds included:
 
-{% hint style="warning" %}
-An incremental harvest using `from` can miss the deleted stubs. Harvesters which need to stay in sync should repeat a full harvest from time to time.
+* A deleted record is selected by the time of its deletion, the `<datestamp>` of its stub.
+* Any other record is selected by its last modification date, which is the creation date of its current version. This includes a record that the tag filter "Tag Filter: Record deleted" shows as deleted: its `<datestamp>` is that date too.
+
+An incremental harvest with `from` set to the time of the previous harvest therefore lists the records deleted since then as deleted stubs, and a window that ends before a record was deleted leaves that record out. `ListSets` with `from` and `until` lists the sets of the records selected the same way.
+
+Before fylr 6.36.0, a deleted record was selected by its last modification date before the deletion, so an incremental harvest could miss its stub.
+
+{% hint style="info" %}
+Records that disappear without a stub (see [Deleted Record Policy](#deleted-record-policy)) are not reported by any harvest. Harvesters which need to stay in sync should repeat a full harvest from time to time.
 {% endhint %}
 
 

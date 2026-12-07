@@ -27208,20 +27208,23 @@ paths:
                 - name: skip_constraints
                   in: query
                   description: |
-                    If set, **fylr** skips constraint checks while saving. This permits
-                    objects without a pool, multiple tags from the same tag group, and
-                    `_uuid` on the nested rows of a *new* object (`_version` `1`), which
-                    is what restore and import need to keep the nested `_uuid`s of the
-                    source system.
+                    `true`, `1` or `yes` saves what the checks of the save would reject
+                    (restore, import, migration). The first three cases mark the records
+                    with a system tag in `_system_tags`:
 
-                    Unique keys are not enforced either: instead of failing the save,
-                    **fylr** marks the affected objects with a `UNIQUE_KEY_VIOLATION`
-                    system tag afterwards. Intended for migrations and bulk imports; use
-                    with care.
+                      * a unique key another record has: both records get
+                        `UNIQUE_KEY_VIOLATION`, its `info` `other_system_object_ids`
+                        names the other one;
+                      * a not null or length check that fails: `CHECK_VIOLATION`;
+                      * several tags of a tag group of type `choice`:
+                        `TAGS_CHOICE_VIOLATION`;
+                      * no `_pool` for a new record of an object type with pools: it is
+                        stored in the pool `system:none`, which `_pool` may also name;
+                      * `_uuid` in the nested rows of a new record: the rows keep it.
 
-                    A nested `_uuid` is never checked for uniqueness, with or without
-                    this parameter — see the nested `_uuid` notes on
-                    `POST /db/{objecttype}`.
+                    Needs `system.root`, else `403` `SystemRightRequired`; a false value
+                    needs no right. A nested `_uuid` is never checked for uniqueness,
+                    see the nested `_uuid` notes on `POST /db/{objecttype}`.
                   schema:
                     type: string
                     format: boolean
@@ -39953,8 +39956,9 @@ paths:
                     `EXPORT`, `INDEX`, `LOGIN_LOGOUT`, `SYSTEM`, `TASK`, `UPLOAD`)
                     may also be written —
                     not just the FRONTEND/PLUGIN user types — and a top-level `user`
-                    object is accepted on the event. Requires `system.root`; a non-root
-                    caller that sets it receives a `400 ServerGeneric` error.
+                    object is accepted on the event. Only for `system.root`: any other
+                    caller gets `403 SystemRightRequired` before the body is read, also
+                    with `background`.
             requestBody:
                 required: true
                 content:
@@ -39977,7 +39981,7 @@ paths:
                         FRONTEND/PLUGIN user type and was not unlocked with root +
                         `skip_constraints`),
                         `ServerGeneric` (invalid JSON body, an unparseable query filter
-                        such as `id`/`sort`, a non-root caller passing `skip_constraints`,
+                        such as `id`/`sort`,
                         or an event carrying a `user`/`user_id` without `skip_constraints`),
                         or `ReadOnlyMode` (the instance is in read-only mode; affects the
                         write/delete operations only, not `POST /event`).
@@ -39995,6 +39999,14 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/UserRequiredError'
+                "403":
+                    description: |
+                        `skip_constraints` from a caller without `system.root`, checked
+                        before the body is read.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SystemRightRequiredError'
     /event/poll/{fromEventId}:
         x-path: /event
         description: |
@@ -40401,8 +40413,9 @@ paths:
                     `EXPORT`, `INDEX`, `LOGIN_LOGOUT`, `SYSTEM`, `TASK`, `UPLOAD`)
                     may also be written —
                     not just the FRONTEND/PLUGIN user types — and a top-level `user`
-                    object is accepted on each event. Requires `system.root`; a non-root
-                    caller that sets it receives a `400 ServerGeneric` error.
+                    object is accepted on each event. Only for `system.root`: any other
+                    caller gets `403 SystemRightRequired` before the body is read, also
+                    with `background`.
             requestBody:
                 required: true
                 content:
@@ -40427,7 +40440,7 @@ paths:
                         FRONTEND/PLUGIN user type and was not unlocked with root +
                         `skip_constraints`),
                         `ServerGeneric` (invalid JSON body, an unparseable query filter
-                        such as `id`/`sort`, a non-root caller passing `skip_constraints`,
+                        such as `id`/`sort`,
                         or an event carrying a `user`/`user_id` without `skip_constraints`),
                         or `ReadOnlyMode` (the instance is in read-only mode; affects the
                         write/delete operations only, not `POST /event`).
@@ -40445,6 +40458,14 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/UserRequiredError'
+                "403":
+                    description: |
+                        `skip_constraints` from a caller without `system.root`, checked
+                        before the body is read.
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SystemRightRequiredError'
         delete:
             summary: Bulk-delete events.
             description: |

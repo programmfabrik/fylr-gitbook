@@ -17,7 +17,7 @@ A record has four identifiers, each unique at a different scope.
 - **UUID** — assigned once when the record is created. It is preserved across database renames and re-imports, so it identifies a record when records move between systems.
 - **Global Object ID** — the System Object ID qualified with the database it originated in. It identifies a record when more than one fylr instance is involved. (The interface also labels this Global-System-ID.)
 
-The Object ID and System Object ID are settable while a record is new (version 1) and become fixed once the record has been saved.
+When a record is created without them, fylr assigns the next Object ID and System Object ID. Presetting them on the create (version 1), as restores and migrations do, needs the `system.root` right; for any other user the save is refused with `403` `ObjectPresetIdRequiresRootRight`. A preset UUID needs no extra right. Once the record has been saved, its identifiers are fixed.
 
 ### Version
 
