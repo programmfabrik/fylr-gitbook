@@ -71,9 +71,9 @@ A metadata recipe can take parameters, for example the prompt of an AI recipe of
 
 ### Placeholders
 
-A text value can contain placeholders, which are replaced with the values of the record when the metadata task maps a file onto it and when a file uploaded into a collection creates a record. Surrounding spaces of the result are removed, and a placeholder `%<object type>.…%` without a value is replaced by nothing.
+A text value can contain placeholders, which are replaced with the values of the record when the metadata task maps a file onto it and when a file uploaded into a collection creates a record. Surrounding spaces of the result are removed, and a placeholder `%<object type>.…%` without a value is replaced by nothing. From fylr **6.36.0**, so are an empty standard text and the IDs that the record a collection upload creates does not have yet.
 
-From fylr **6.36.0**, a **?** next to the title **Recipe Parameter Configuration** lists the placeholders of the object type, where the object type is known, for example in a metadata mapping for one object type and in the settings of an object type.
+From fylr **6.36.0**, a **?** next to the title **Recipe Parameter Configuration** lists the placeholders of the object type, where the object type is known, for example in a metadata mapping for one object type and in the settings of an object type. The upload dialog shows none: a file mapped there has no placeholders replaced.
 
 | Placeholder | Value |
 | ----------- | ----- |
