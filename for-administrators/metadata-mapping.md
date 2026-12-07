@@ -65,6 +65,30 @@ An import mapping can address **several columns of the same linked object** — 
 
 Localized values are compared only for the languages both sides have, since exported files fill missing translations with the fallback language. All addressed columns must be part of the linked object type's preferred mask.
 
+## Recipe parameters
+
+A metadata recipe can take parameters, for example the prompt of an AI recipe of a plugin. When one does, a button next to the import mapping opens **Recipe Parameter Configuration**, where their values are set: in the metadata mapping, for the standard import mapping of an [object type](permissions/object-types.md) and of a [pool](permissions/pools.md), in the [upload settings of a collection](../for-users/quick-access/collections-and-presentations.md#upload-settings), in the [metadata task](../for-users/additional-features/background-tasks.md#metadata) and in the upload. The upload, the collection and the task offer only the parameters the recipe marks as user editable. The values are merged per parameter: those of the object type override those of the mapping, those of the pool override both, and those of the collection, the task or the upload override all.
+
+### Placeholders
+
+A text value can contain placeholders, which are replaced with the values of the record when the metadata task maps a file onto it and when a file uploaded into a collection creates a record. Surrounding spaces of the result are removed, and a placeholder `%<object type>.…%` without a value is replaced by nothing.
+
+From fylr **6.36.0**, a **?** next to the title **Recipe Parameter Configuration** lists the placeholders of the object type, where the object type is known, for example in a metadata mapping for one object type and in the settings of an object type.
+
+| Placeholder | Value |
+| ----------- | ----- |
+| `%_system_object_id%` | The system object ID of the record. |
+| `%_global_object_id%` | The global object ID of the record. |
+| `%<object type>._id%` | The object ID of the record. |
+| `%<object type>._version%` | The version of the record. |
+| `%<object type>._pool.name%` | The name of the pool of the record; `%<object type>._pool.name.<language>%` in one frontend language. |
+| `%_standard.1.text%`, `%_standard.2.text%`, `%_standard.3.text%` | The standard texts of the record; with `.<language>` (`%_standard.1.text.de-DE%`) in one database language. |
+| `%<object type>.<field>%` | The value of a field of the record: text, string, number, date, date range, date and time, or boolean (`true` or `false`). Dates and numbers are formatted as in the first database language. A multilingual field gives the value of the first database language that has one, with `.<language>` (`%foto.title.de-DE%`) the value in that language. |
+| `%<object type>.<field>._standard.1.text%` (`2`, `3`) | The standard texts of the record a link field links to; with `.<language>` in one database language. |
+| `%<object type>.<field>._standard%`, `%<object type>.<field>.<sub field>%` | For a field of a custom data type, its standard and each sub field its plugin maps, for example `%foto.rights_link.url%`; localized ones also with `.<language>`. |
+
+Only the fields of the record itself are offered, not those inside nested fields or reverse-nested records.
+
 ## Warnings from a recipe
 
 A metadata recipe's mapping configuration can declare `json_warnings` next to `json_error` (from **6.35.0**): a gjson path to a list of strings in the metadata the recipe produced. Unlike an error, a warning does not fail the mapping — the values apply, and the background task writes one **WARNING** line per warning, naming the recipe. The task log links the event of every recipe run as `event #<id>`, and that event's **Run** section on `/inspect` shows the exact command that was executed, its arguments and its output.

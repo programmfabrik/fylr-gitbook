@@ -1,7 +1,8 @@
 ---
 description: >-
   In this section you can make settings for so-called deep links, IIIF and the
-  OAI/PMH interface or upload XSLT files for exports.
+  OAI/PMH interface, upload XSLT files for exports and set how long signed file
+  URLs stay valid.
 ---
 
 # Export & Deep Links
@@ -345,3 +346,29 @@ Definition of the tag filter.
 ### Administrator Email
 
 This information will be provided by the `Identify` verb as `adminEmail`.
+
+## URL Signature
+
+The file URLs in the answers of the API, such as the URLs of the files of a record, are signed. A signed URL loads its file without a login and without a further check of the permissions until it expires. The settings below give the validity in days, counted from the next full hour. `0` leaves the URLs unsigned.
+
+### Maximum Expiration in Days (Export)
+
+Default: `7`. The most days an API request can ask for with the parameter `file_url_expire` of `/api/v1/db`, the search and `/api/v1/eas`. A request asking for more gets URLs signed for this many days; users with the system right `system.root` get the days they ask for. An export made through the API signs the file URLs of its records for at most this many days (`file_url_expire_days`), also for `system.root`; an export asking for more is not saved.
+
+With `0`, a request that asks for a validity gets unsigned URLs, except for `system.root`, and an export can only have unsigned URLs. This maximum does not cap the [default expiration](#default-expiration-in-days), which applies to the requests that do not ask for a validity.
+
+{% hint style="warning" %}
+The web DVD player needs signed URLs. It uses the URL the record has, signed for the [default expiration](#default-expiration-in-days), or else asks for a URL signed for one day, which this maximum caps. With both settings at `0`, the player cannot show a web DVD to users without the system right `system.root`: it says that the web DVD was not found.
+{% endhint %}
+
+### Default Expiration in Days
+
+Default: `1`. The validity of the file URLs in the answers of `/api/v1/db`, the search and `/api/v1/eas` when the request does not ask for one with `file_url_expire`. These are the URLs the web frontend gets with the records. The [maximum](#maximum-expiration-in-days-export) does not cap it. `0` leaves these URLs unsigned.
+
+### Expiration in Days for File Link over OAI/PMH
+
+Default: `0`. The validity of the file URLs in the records [OAI/PMH](#oai-pmh) delivers. `0` leaves them unsigned.
+
+### Expiration in Days for File Link over /api/objects
+
+Default: `0`. The validity of the file URLs in the records a [deep link](#deep-link-settings) delivers. `0` leaves them unsigned.
