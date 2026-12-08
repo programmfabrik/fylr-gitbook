@@ -81444,7 +81444,18 @@ components:
                         Fields this element queries, for `text`, `match` and `in`; a match in
                         one of them is enough. Which fields a domain offers is listed under
                         `SearchRequest.type`. A `text` element without `fields` searches
-                        `_fulltext`.
+                        `_fulltext`. A record scores its best match, however many of the
+                        fields and languages match.
+
+                        When the hits are ordered by `_score` (no `sort`, or `_score` among
+                        its criteria), a `text` element on `_fulltext`, except with `query`
+                        `token`, ranks a record whose own standard texts (`_standard.1.text`
+                        to `_standard.3.text`) match `string` above the records that match
+                        only elsewhere in their `_fulltext`, such as through the standard of
+                        their parent or of a linked record. With `query` `text` and a `*` at
+                        the start or end of `string`, a record whose standard has the words
+                        as whole words ranks first. The element finds the same records
+                        either way.
 
                         The name of a link field itself (`object.lk_place`) stands for the
                         linked object. For `in` its first value decides: a number or `null`

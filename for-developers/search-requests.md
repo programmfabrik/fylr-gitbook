@@ -92,6 +92,8 @@ The word-based kinds ignore case. `match` and `match_phrase` take no wildcards, 
 
 From fylr 6.36.0, the word-based kinds leave out words that are not indexed, like `->` or `/`, and a `string` of only such words finds nothing. The `comment` of a `changelog_range` element is matched with its `query`, `text` by default; before 6.36.0 the default was `intervals`.
 
+From fylr 6.36.0, a record scores its best match, however many of the `fields` and languages match. When the hits are ordered by `_score`, a `text` element on `_fulltext` (except with `query` `token`) ranks the records whose own standard texts (`_standard.1.text` to `_standard.3.text`) match `string` above those that match only elsewhere in their `_fulltext`, such as through the standard of their parent or of a linked record; with `query` `text` and a `*` at the start or end of `string`, a standard with the words as whole words ranks first. The element finds the same records either way. The link fields of the editor search this way.
+
 ### Empty fields: `null`
 
 `in: [null]` matches the records whose field has no value, and with `bool: "must_not"` the records that have one. A multilingual field is empty when it has no value in any language. From fylr 6.36.0, an element with its own `languages`, or inside a `complex` or `nested` element with `languages`, looks only at these: the field is empty when none of them has a value, so this finds the records without a German title:
