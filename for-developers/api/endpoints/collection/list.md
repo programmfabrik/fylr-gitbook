@@ -1,6 +1,6 @@
 # /list
 
-List and create collections. `GET` returns every collection the user has `BAG_READ` for, as a flat array (not nested into a tree); `PUT` creates new collections from an array payload.
+List and save collections. `GET` returns every collection the user may read, as a flat array (not nested into a tree); `PUT` creates and updates collections from an array payload.
 
 ### `GET /collection/list` — Retrieve a list of collections.
 

@@ -1,6 +1,6 @@
 # /api/v1/right
 
-Access the ACL definitions and the per-context **right presets** used elsewhere in the API (collections, objects, pools, ...).
+Access the ACL definitions and the **right presets** of the contexts `object` and `collection`.
 
 ### `GET /right` — List all right definitions known to this fylr instance.
 

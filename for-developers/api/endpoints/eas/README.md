@@ -1,6 +1,25 @@
 # /api/v1/eas
 
-Fetch the [file](https://docs.fylr.io/for-developers/system-data-types/file) renderings for several files at once. The file `ids` are passed as a JSON array in the query; the response is a map keyed by file `ID`. A file is shown if the user holds `RIGHT_ASSET_SHOW` or `RIGHT_ASSET_DOWNLOAD` on the original or on at least one of its versions. There is no blanket login gate: an unauthenticated request is served via the `deep_link` system user if deep linking is enabled. Use `GET /eas/{fileId}` to address a single file.
+Fetch the [file](https://docs.fylr.io/for-developers/system-data-types/file) renderings for several files at once. The file `ids` are passed as a JSON array in the query; the response is a map keyed by file `_id`. Use `GET /eas/{fileId}` to address a single file.
+
+A file is shown to a user with `system.root`, to its uploader, and to a caller who holds `asset_show` or `asset_download` on the original or on at least one of its versions through a record that uses the file and that the caller may read in a mask showing the file column. A version without rights management (the image version `small` in the default produce settings) counts for every such reader. One file the caller may not see fails the whole request with `403`.
+
+A system file, one that a base config value, the `custom_data` or the `watermark` image of a pool, the `custom_data` of an objecttype, the `frontend_prefs` of a group, or the `custom_data`, `frontend_prefs` or `picture` of a user names, is shown with all its versions to these callers, in addition to `system.root` and its uploader. A file that several of them name is shown to the callers of each.
+
+| file named by | shown to |
+|---|---|
+| a base config value in a section visible without login (`appearance`: logo, favicon, login background) | everybody, also a request without a token |
+| a base config value of such a section in a parameter not shown without login (`unauthenticated_visible: false` in `GET /config/list`; `languages`: the synonyms file of a database language's analyzer) | every user |
+| a base config value in another section without a required system right (`export`: XSLT) | every user |
+| a base config value in a section that requires `system.config` (`publish`: collector logo) | users with `system.config` |
+| the `custom_data` or the `watermark` image of a pool | users with `bag_read` on the pool |
+| the `custom_data` of an objecttype | every user |
+| the `frontend_prefs` of a group | users who may read the group (`bag_read`, which its members have) |
+| the `custom_data`, `frontend_prefs` or `picture` of a user | that user (a version as `picture`: that version only) |
+
+Without a signature, the download (`/eas/download`), the IIIF service (`/eas/iiif`) and the zoom tiles (`/eas/zoom`) follow these rules, with the asset right of the requested version.
+
+There is no login gate: a request without a token, or with an invalid one, is anonymous. It gets the system files visible without login. For any other file it is served as the system user `deep_link`, with that user's rights, if `system.deep_link_access.enabled` is set, and rejected with `403` otherwise; `deep_link` counts as a user for the system files shown to every user. The endpoint answers in read-only mode.
 
 Differs from easydb 5: easydb 5 requires an authenticated user on `GET /eas` ("The user must be authenticated."); **fylr** has no login gate here — a missing token is served as the anonymous `deep_link` user, and a denied request is `403` (`InsufficientRights`), never `401`.
 

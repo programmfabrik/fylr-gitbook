@@ -1,6 +1,8 @@
 # /api/v1/settings
 
-Unauthenticated endpoint reporting brief information about the running fylr instance: `version`, `instance` name, build details, Elastic `index_names` and license-derived `capabilities`. The current system status is returned in the `x-fylr-status` response header, which makes this path usable as a liveness/status probe.
+What a client needs to know about the running **fylr** before it logs in: version and build, the instance and its search index names, and the effective `capabilities`.
+
+The endpoint needs no authentication and ignores any token sent with the request, valid or not: every caller gets the same body, and a rejected token is not answered with `401` here. The `x-fylr-status` response header carries the system status, so the endpoint also serves as a status probe: `200` while **fylr** is `ready` or runs a blocking `reindex`, `503` `ServerUnavailable` while it starts up, purges or is `busy`.
 
 ### `GET /settings` — Get all settings
 

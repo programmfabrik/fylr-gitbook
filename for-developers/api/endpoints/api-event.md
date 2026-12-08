@@ -1,6 +1,6 @@
 # /api/v1/event
 
-Read, write and subscribe to **events**. fylr writes events for many server-side mutations (object insert/update, collection changes, file deletes, email sends, ...). This endpoint exposes the event log.
+Read, write and subscribe to **events**. **fylr** writes events for many server-side mutations (object insert/update, collection changes, file deletes, email sends, ...). This endpoint exposes the event log.
 
 ### `POST /event` — Write a single user event.
 

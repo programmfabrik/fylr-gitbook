@@ -1,6 +1,10 @@
 # /api/v1/user
 
-Manage user accounts. The required rights differ per operation: listing and reading users need only an authenticated session (reading the password hash via `include_password` requires `system.root`); creating or updating users is governed by a per-user save-right check (a user may save their own record, but changing a protected field of it — email, `_acl`, `_system_rights`, `_password`, … — still requires the corresponding right); deleting a user requires the `system.user` system right (or `system.root`); and changing the password requires the `system.user.change_password` system right (or `system.root`). Some properties additionally require `system.root`.
+Manage user accounts. The required rights differ per operation: listing and reading users need no system right, but a requester sees only the users the rules of **Visibility** in `GET /user` allow (reading the password hash via `include_password` requires `system.root`); deleting a user requires the `system.user` system right (or `system.root`); changing the password requires the `system.user.change_password` system right (or `system.root`).
+
+Saving users (`POST`, `PUT`) is checked per user of the payload; the **Rights** of the `POST` operation list the rules.
+
+A method without a route here (`PATCH /user`, `DELETE /user`, `POST`, `PUT` or `PATCH /user/{id}`, `POST /user/session`, `GET /user/change_password`) is answered with `400` `UnknownEndpointMethod`, not `405`.
 
 ### `GET /user` — List all users visible to the authenticated user.
 

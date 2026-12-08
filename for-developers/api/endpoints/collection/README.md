@@ -14,20 +14,20 @@ Collections can store links to objects. It is possible to link other objects fro
 [fylr-openapi.yml](../../../../.gitbook/assets/fylr-openapi.yml)
 {% endopenapi %}
 
-### `GET /collection/{collection_id}` — Retrieve a collection.
+### `GET /collection/{collectionId}` — Retrieve a collection.
 
-{% openapi src="../../../../.gitbook/assets/fylr-openapi.yml" path="/collection/{collection_id}" method="get" %}
+{% openapi src="../../../../.gitbook/assets/fylr-openapi.yml" path="/collection/{collectionId}" method="get" %}
 [fylr-openapi.yml](../../../../.gitbook/assets/fylr-openapi.yml)
 {% endopenapi %}
 
-### `POST /collection/{collection_id}` — Update collection.
+### `POST /collection/{collectionId}` — Update collection.
 
-{% openapi src="../../../../.gitbook/assets/fylr-openapi.yml" path="/collection/{collection_id}" method="post" %}
+{% openapi src="../../../../.gitbook/assets/fylr-openapi.yml" path="/collection/{collectionId}" method="post" %}
 [fylr-openapi.yml](../../../../.gitbook/assets/fylr-openapi.yml)
 {% endopenapi %}
 
-### `DELETE /collection/{collection_id}` — Delete collection. All child collections will be deleted too.
+### `DELETE /collection/{collectionId}` — Delete collection. All child collections will be deleted too.
 
-{% openapi src="../../../../.gitbook/assets/fylr-openapi.yml" path="/collection/{collection_id}" method="delete" %}
+{% openapi src="../../../../.gitbook/assets/fylr-openapi.yml" path="/collection/{collectionId}" method="delete" %}
 [fylr-openapi.yml](../../../../.gitbook/assets/fylr-openapi.yml)
 {% endopenapi %}

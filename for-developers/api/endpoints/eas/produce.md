@@ -1,10 +1,16 @@
 # /produce
 
-This endpoint is used to produce a new version of the file. It allows to crop and rotate images, and to trim, crop, rotate, scale, mute and color-correct videos. The new file gets a new id. The `produce_version` setting from the parent is inherited.
+Produce a new original from an original file: crop, rotate, mirror and scale images, and trim, crop, rotate, scale, mute and color-correct videos. The new file gets a new id, `eas_parent_id` set to the parent, `is_original` `true` and the name `<parent base name>-produced.<format>`. It produces its own versions, also when the parent was uploaded with `produce_versions` false.
 
-The file is produced asynchronously: the response returns the new file in `pending` state, poll its status until it reaches `done` (or `failed`). Values the request accepts but the conversion cannot apply — a video rotation that is not a multiple of 90 degrees, a color value outside its range — fail there, not on the request.
+With `custom`, or a `custom_version_preset` naming one, the new file is the image a download of that custom version gets from the parent, as `/export` delivers it: crop and rotation, format, size, quality, DPI, color space and profile, background and, with `watermark`, the watermark and caption of the `obj_uuid` record. The file keeps these options: a resync that produces it anew (`resync_force_metadata`) makes the same image, with the watermark and caption the record has then.
 
-Differs from easydb 5: easydb 5 accepts a `description` field (optional l10n) in the produce body; **fylr** ignores it — the request only reads `eas_parent_id`, `format`, `transform`, `trim`, `mute`, `color`, `height`, `colorspace`, `colorprofile`, `background`, `custom` and `custom_version_preset`.
+Checked in this order: read-only mode (`ReadOnlyMode`), the body (`RequestParseError`), `eas_parent_id` (`EasNoParentID`), the custom version (see `custom`), `eas_parent_id` again (an id that matches no file `404` `ResourceNotFound`, a version `ProduceOriginalOnly`), the parent's class and extension (`ProduceExtensionNotSupported`, before the rights), the rights, the `obj_uuid` record of a watermark (`ServerGeneric`), `format` (`ProduceFormatNotSupported`), `colorspace` and `colorprofile` (`RecipeParamUnsupportedValue`), `background` (`RecipeParamRegexMatch`, `RecipeParamUnsupportedValue` for a video parent).
+
+The caller must see the parent's original and may produce from it if it uploaded the parent, has `system.root` (also for a parent no record uses) or holds `write` plus `asset_upload` with `allow_update_and_remove` on a record using it, as for `POST /eas/{fileId}`. There is no `401`: a missing or invalid token is an anonymous request (served as `deep_link` if deep linking is enabled) and is rejected with `403`.
+
+The file is produced asynchronously: the response returns the new file in `processing` state, poll `GET /eas/{fileId}` until its `status` is `done` or `failed`. The transformation itself is checked by that job: an invalid one (see `transform`, `trim`, `color`, and a `colorprofile` for another color space than `colorspace`) is answered with `200`, and the file ends `failed`.
+
+Differs from easydb 5: easydb 5 accepts a `description` field (optional l10n) in the produce body; **fylr** ignores it — the request only reads `eas_parent_id`, `format`, `transform`, `trim`, `mute`, `color`, `height`, `colorspace`, `colorprofile`, `background`, `custom` and `custom_version_preset` (the last five are fylr-only).
 
 ### Image and video parents
 

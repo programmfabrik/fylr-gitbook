@@ -69,17 +69,44 @@ stay on a private network). For the console itself
 [fylr-openapi.yml](../../../.gitbook/assets/fylr-openapi.yml)
 {% endopenapi %}
 
-### `GET /inspect/objects/list/` — Objects indexed by read table.
+### `GET /inspect/objects/{objecttype}/` — Stored versions of one objecttype.
 
-{% openapi src="../../../.gitbook/assets/fylr-openapi.yml" path="/inspect/objects/list/" method="get" %}
+{% openapi src="../../../.gitbook/assets/fylr-openapi.yml" path="/inspect/objects/{objecttype}/" method="get" %}
 [fylr-openapi.yml](../../../.gitbook/assets/fylr-openapi.yml)
 {% endopenapi %}
 
-### `GET /inspect/objects/{systemObjectId}/` — Render one object against a datamodel version.
+### `GET /inspect/objects/sid:{systemObjectId}/` — One object.
 
-{% openapi src="../../../.gitbook/assets/fylr-openapi.yml" path="/inspect/objects/{systemObjectId}/" method="get" %}
-[fylr-openapi.yml](../../../.gitbook/assets/fylr-openapi.yml)
-{% endopenapi %}
+The API panel cannot show this path, as `sid:` and the parameter share a segment. Its parameters:
+
+| Parameter | In | Description |
+| --- | --- | --- |
+| `Accept` | header | Exactly `application/json`, without parameters, selects the JSON projection; any other value, or none, the HTML page. |
+| `accept` | query | `application/json` selects the JSON projection, whatever `Accept` says. Any other value is answered with `400`. |
+| `pretty` | query | `1` or `true` indents the JSON by four spaces. |
+| `systemObjectId` | path | The system object id; the page shows its latest version. |
+| `datamodel` | query | The id of the datamodel version to render against, also one not committed yet. An id that is no datamodel, or a datamodel without the object's objecttype, renders against the current one and sets `Warning`; `0` or a value that is not a number is the current one. |
+| `latest_linked` | query | Whether linked objects are rendered in their latest version (`true`, `1` or `yes`, any case) or in the version stored with the object (any other value). Without it, or empty, `true` when rendering against the current datamodel, else `false`. |
+| `reindex` | query | Queues the object for indexing; the JSON does not show it. The parameter counts whatever its value, also empty or `0`. |
+| `mask` | query | HTML only: the mask to render with; `_all_fields:<mask>` loads all fields and renders with `<mask>`. Without it, or for a mask the objecttype lacks, the preferred mask. On the `searchindex` page it selects the index document. |
+| `format` | query | HTML only, the output format of the record; the `render` page ignores it. Any other value is answered with `400`. |
+| `merge_linked_objects` | query | HTML only: which linked objects the record embeds, the values of `merge_linked_objects` of the deep-link exports (see `/objects`). Any other value is answered with `400`. |
+| `merge_max_depth` | query | HTML only, the link levels to embed. |
+| `include_parents` | query | HTML only, `true`, `1` or `yes` adds the parents' values. |
+| `LangData` | query | HTML only, the first data language of the record, a language tag such as `de-DE`. A tag that is not well-formed, names no known language (`xx`), or names one that is no database language and has no locale data in CLDR (`zxx`) is answered with `400`. |
+| `exportFormat` | query | HTML only, `csv` or `xml` adds the record in that format. |
+
+### `GET /inspect/objects/sid:{systemObjectId}/searchindex/` — The index document of one object.
+
+The API panel cannot show this path, as `sid:` and the parameter share a segment. Its parameters:
+
+| Parameter | In | Description |
+| --- | --- | --- |
+| `Accept` | header | Exactly `application/json`, without parameters, selects the JSON projection; any other value, or none, the HTML page. |
+| `accept` | query | `application/json` selects the JSON projection, whatever `Accept` says. Any other value is answered with `400`. |
+| `pretty` | query | `1` or `true` indents the JSON by four spaces. |
+| `systemObjectId` | path | The system object id. |
+| `mask` | query | The mask of the document, also as `_all_fields:<mask>`; without it, or for a mask the objecttype lacks, the preferred mask. The system mask `_all_fields` has no index document. |
 
 ### `GET /inspect/collections/` — Paged, searchable collection tree.
 
@@ -122,6 +149,12 @@ stay on a private network). For the console itself
 ### `GET /inspect/recalcterms/` — Term-recalculation status.
 
 {% openapi src="../../../.gitbook/assets/fylr-openapi.yml" path="/inspect/recalcterms/" method="get" %}
+[fylr-openapi.yml](../../../.gitbook/assets/fylr-openapi.yml)
+{% endopenapi %}
+
+### `POST /inspect/recalcterms` — Start a term recalculation.
+
+{% openapi src="../../../.gitbook/assets/fylr-openapi.yml" path="/inspect/recalcterms" method="post" %}
 [fylr-openapi.yml](../../../.gitbook/assets/fylr-openapi.yml)
 {% endopenapi %}
 

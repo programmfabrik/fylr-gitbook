@@ -1,6 +1,6 @@
 # /download
 
-The download endpoint is used to deliver binary file data. It delivers data for original files as well as renditions. These URL to the files should be taken from the responses of `/api/db` or `/api/search`.
+Deliver the bytes of a file, an original or one of its versions, by its file id. Take the url from the file rendering of `/api/db`, `/api/search` or `/api/eas` (`versions.<name>.url`). Signed, it carries the signature in the path, in front of the version (see `GET /eas/download/{fileId}/{hash}/{x-fylr-signature}/{version}`), and from `/api/db` and `/api/search` also `filename` and `obj_uuid`, for example `/api/v1/eas/download/1/0a8d…b8a/0a8d…b8a..2026-11-20T11-00-23..5f3c…/original.jpg?filename=mona-lisa-1.jpg&obj_uuid=…`.
 
 ### `GET /eas/download/{fileId}/{hash}/{version}`
 
@@ -23,6 +23,30 @@ The download endpoint is used to deliver binary file data. It delivers data for 
 ### `HEAD /eas/download/{fileId}/{hash}/{version}/{zippath}`
 
 {% openapi src="../../../../.gitbook/assets/fylr-openapi.yml" path="/eas/download/{fileId}/{hash}/{version}/{zippath}" method="head" %}
+[fylr-openapi.yml](../../../../.gitbook/assets/fylr-openapi.yml)
+{% endopenapi %}
+
+### `GET /eas/download/{fileId}/{hash}/{x-fylr-signature}/{version}` — Download a file by its signed url
+
+{% openapi src="../../../../.gitbook/assets/fylr-openapi.yml" path="/eas/download/{fileId}/{hash}/{x-fylr-signature}/{version}" method="get" %}
+[fylr-openapi.yml](../../../../.gitbook/assets/fylr-openapi.yml)
+{% endopenapi %}
+
+### `HEAD /eas/download/{fileId}/{hash}/{x-fylr-signature}/{version}` — Check a file download by its signed url
+
+{% openapi src="../../../../.gitbook/assets/fylr-openapi.yml" path="/eas/download/{fileId}/{hash}/{x-fylr-signature}/{version}" method="head" %}
+[fylr-openapi.yml](../../../../.gitbook/assets/fylr-openapi.yml)
+{% endopenapi %}
+
+### `GET /eas/download/{fileId}/{hash}/{x-fylr-signature}/{version}/{zippath}` — Read a path inside a ZIP, signed in the path
+
+{% openapi src="../../../../.gitbook/assets/fylr-openapi.yml" path="/eas/download/{fileId}/{hash}/{x-fylr-signature}/{version}/{zippath}" method="get" %}
+[fylr-openapi.yml](../../../../.gitbook/assets/fylr-openapi.yml)
+{% endopenapi %}
+
+### `HEAD /eas/download/{fileId}/{hash}/{x-fylr-signature}/{version}/{zippath}` — Check a path inside a ZIP, signed in the path
+
+{% openapi src="../../../../.gitbook/assets/fylr-openapi.yml" path="/eas/download/{fileId}/{hash}/{x-fylr-signature}/{version}/{zippath}" method="head" %}
 [fylr-openapi.yml](../../../../.gitbook/assets/fylr-openapi.yml)
 {% endopenapi %}
 
