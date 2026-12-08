@@ -41384,6 +41384,15 @@ paths:
                         (`ApiObjectPath`), or deep-link access is disabled
                         (`DeepLinkAccessByIdDisabled`, `DeepLinkAccessByColumnDisabled`).
                         All carry package `export`.
+                        A data file answers `ServerGeneric` when the XSLT of
+                        `xslt_xml_post_processing` fails (`Error exporting objects: XSLT exec
+                        failed: …`), even after it wrote output, none of which is sent, and
+                        when its records cannot be loaded, for example because the mask they
+                        were exported in was removed from the datamodel after the run
+                        (`Error exporting objects: Export: Not found mask with id: <id>`).
+                        An error after the file has started drops the connection instead, so
+                        the download ends cut off rather than complete; an XML file whose
+                        mapping writes a path outside the `xml_base` ends the same way.
                     content:
                         application/json:
                             schema:
@@ -41500,6 +41509,15 @@ paths:
                         (`ApiObjectPath`), or deep-link access is disabled
                         (`DeepLinkAccessByIdDisabled`, `DeepLinkAccessByColumnDisabled`).
                         All carry package `export`.
+                        A data file answers `ServerGeneric` when the XSLT of
+                        `xslt_xml_post_processing` fails (`Error exporting objects: XSLT exec
+                        failed: …`), even after it wrote output, none of which is sent, and
+                        when its records cannot be loaded, for example because the mask they
+                        were exported in was removed from the datamodel after the run
+                        (`Error exporting objects: Export: Not found mask with id: <id>`).
+                        An error after the file has started drops the connection instead, so
+                        the download ends cut off rather than complete; an XML file whose
+                        mapping writes a path outside the `xml_base` ends the same way.
                     content:
                         application/json:
                             schema:
