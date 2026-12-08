@@ -883,7 +883,10 @@ fylr:
     # the limit is reached. A new password, set by the user or an
     # administrator, ends the lock: wrong passwords before it no longer count,
     # for this limit, the lock-out per client address and twoFactor
-    # maxWrongCodesPerUser. 0 = no limit.
+    # maxWrongCodesPerUser. Wrong LDAP passwords count for users that have
+    # logged in to fylr before, for the other LDAP accounts only
+    # maxFailedPerAddress applies; a new password in the LDAP directory does
+    # not end the lock. 0 = no limit.
     # Defaults to 20.
     maxFailedPerUser: 20
     # failedPerUserMinutes is the window of maxFailedPerUser, in minutes.

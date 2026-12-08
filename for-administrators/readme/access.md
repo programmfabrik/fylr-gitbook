@@ -59,6 +59,8 @@ From fylr 6.36.0 two more limits apply, over all IP addresses, set in `fylr.yml`
 
 A new password, set by the user or an administrator, ends the blocks of a user: wrong passwords from before it no longer count.
 
+From fylr 6.36.0 wrong LDAP passwords count for all these blocks too, once the user has logged in to fylr before; for LDAP accounts that never did, only the limit per IP address applies. A new password in the LDAP directory does not end the blocks.
+
 ## Two-Factor Authentication
 
 Require a second factor at login for local accounts (user types _easydb_ and _self-registered_). Available from fylr **6.34.0**; requires a license that includes the two-factor capability.
