@@ -16,8 +16,8 @@ If you want to learn how to set up an upload collection, please read "[Setting U
 
 * **right click** on the desired **collection**
 * "**Settings**"
-* go to the tab "**Hotfolder & File System Connect**"
-* **copy** the desired **URL** (either "Hotfolder URL" or "File System Connect URL")
+* go to the tab "**Upload Settings**"
+* **copy** the desired **URL** (either "Hotfolder URL" or "Filesystem Connect URL")
 
 
 
