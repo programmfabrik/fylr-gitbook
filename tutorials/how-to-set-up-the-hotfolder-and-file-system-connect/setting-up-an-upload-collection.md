@@ -30,6 +30,6 @@ Then you have to **choose** the **object type** you want to create records with,
 
 With the **mode**, you decide whether only **new records** should be **created** for the uploaded files or if **existing records** should be **updated** with the uploaded files. For a **detailed description** of these options, please continue [**here**](../../for-users/quick-access/collections-and-presentations.md#upload-settings).
 
-Once you're **done**, click "**Activate**" to **save** the changes and then **copy** either the **Hotfolder URL** or **File System Connect URL**.
+Once you're **done**, click "**Activate**" to **save** the changes and then **copy** either your **own** **Hotfolder URL** or **File System Connect URL**. Switching the upload **off** or **on** later gives every user **new URLs**.
 
 You then can **close** the **dialogue** and **continue** with [**importing the files**](importing-files.md).

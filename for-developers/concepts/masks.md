@@ -35,6 +35,23 @@ A pool can list the **standard masks** of an objecttype — the masks under whic
 
 A mask right that names an excluded mask does not bring it back: the pool decides whether the record is findable under that mask at all. Because the standard masks and the mask filters are evaluated while indexing, changing the list re-indexes the records of the pool — and of its sub-pools — which is why saving a pool or an objecttype with a changed list asks for confirmation first, from 6.35.1 only when the change affects records (see [Pools](pools.md#in-the-api)). Reordering the masks changes nothing: the order picks the best mask per search request and is not stored in the index.
 
+## Mask filters decide which version a mask shows
+
+An objecttype can give a mask a **mask filter**: a [tag filter](tags-and-transitions.md#tag-filters), set on the *[Input and output](../../for-administrators/permissions/object-types.md#input-and-output)* tab of the objecttype. Without one, a mask shows the latest version of a record. With one, it shows the newest version whose tags match: the tags of type *Individual* set on that version, together with the tags of type *All Versions* on the latest version. This lets a mask for guests keep showing the version tagged "published" while editors work on newer versions in another mask, and an *All Versions* tag on the latest version can take the record out of the mask altogether.
+
+From **6.36.0** every read through the mask shows the same version:
+
+- The search finds that version in the mask.
+- `GET /db/{objecttype}/{mask}/{objectId}` returns it, and the list returns each record at that version.
+- `version` and `all_versions` return only versions whose tags match; any other version answers `200` with `[]`.
+- A [deep link](../api/endpoints/api-objects.md) in the mask, named in the path or chosen as the best mask, delivers that version and its files.
+
+A record with no matching version is not in the mask: the search does not find it there, `GET /db` answers `200` with `[]`, the list leaves it out and does not count it for `offset`, and a deep link answers `404` `ObjectNotFound`. Before 6.36.0 only the search followed the mask filter; `GET /db`, its list and deep links returned the latest version.
+
+The mask filter applies after the read check, so a user without read permission gets `403` whether or not the mask shows a version. A record cannot be saved through a mask with a mask filter (`400` `MaskHasTagfilter`). The all-fields view has no mask filter and shows the latest version. Changing the mask filters re-indexes the records of the objecttype, and the save asks for confirmation first.
+
+The rights on every version of a record come from its latest version: its owner, pool, `_acl` and tags, also for the tag filter of a grant, decide who may read an older version. From **6.36.0** this holds for the owner too — a user who owned only an older version no longer reads it as its owner, and the owner of the latest version reads every version — and for the search in a mask with a mask filter, which before granted an older version by the owner, pool and `_acl` it had.
+
 ## Reaching past the objecttype
 
 A mask is anchored to one objecttype, but the fields it shows are not limited to that objecttype's own columns. Where the objecttype has a [nested or reverse-nested table](nested-and-reverse-nested.md), the mask can include it, and the rows of that table are shown and edited inline within the mask.
@@ -45,6 +62,7 @@ This is how one view reaches past a single objecttype. A mask on an object can p
 
 - Every [`/db`](../api/endpoints/api-db.md) read names the mask in the URL — `/db/{objecttype}/{mask}/{objectId}` — and the object's `_mask` field carries the same name.
 - The all-fields view is the mask named `_all_fields`.
+- Mask filters are the `_maskfilters` of the objecttype at [`/objecttype`](../api/endpoints/api-objecttype.md), keyed by mask id.
 - Mask definitions are read per datamodel version at [`/mask/{version}`](../api/endpoints/api-mask.md) (`HEAD`, `CURRENT` or a number).
 
 ## See also

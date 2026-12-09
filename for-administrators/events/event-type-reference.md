@@ -372,6 +372,7 @@ Created when a [collection](../../for-users/quick-access/collections-and-present
 * `displayname` — the collection's display name
 * `shortname` — the collection's shortname (if set)
 * `reference` — the collection's reference (if set)
+* `_id_parent` — the ID of the parent collection; from fylr **6.36.0**, in `COLLECTION_INSERT` and `COLLECTION_UPDATE`
 
 ### COLLECTION_UPLOAD
 
@@ -749,6 +750,16 @@ Created when a file upload fails (size limit, interrupted transfer, storage erro
 
 * `error` — the error message
 * `file` — the (possibly partial) file object
+
+### HOTFOLDER_UPLOAD
+
+Created from fylr **6.36.0** when a user puts a file into the directory of a collection through their [hotfolder URL](../../for-developers/webdav.md#urls) (`PUT`), with the address of the request; not for names the import skips (names that start with `.`, `IMPORTING-`, `ERROR-` or `DONE-`). The collection's ID and version are stored on the event (basetype `collection`). The import runs later and creates `COLLECTION_UPLOAD` events. _User-logged._
+
+`info`:
+
+* `path` — the path of the file below the collection's hotfolder directory
+* `file` — the file name
+* `filesize` — the file size, human readable (e.g. `19.2 kB`)
 
 ## DOWNLOAD
 

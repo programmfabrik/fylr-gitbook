@@ -96,4 +96,4 @@ The same folding as **Remove Diacritics** of a data language, for the fields wit
 
 For text that is part of a record's standard info, the full-text search also matches through the data languages, so there **Remove Diacritics** of a data language already ignores diacritics. For all other text in these fields, in the full-text search and in a search in the field, this switch is needed.
 
-A change applies to existing records only after a full [re-index](../../for-system-administrators/inspect/system.md#re-index).
+A change applies to existing records only after a full [re-index](../../for-system-administrators/inspect/system.md#re-index). From fylr 6.36.0, saving a changed switch asks for the re-index, as a change of the languages does.

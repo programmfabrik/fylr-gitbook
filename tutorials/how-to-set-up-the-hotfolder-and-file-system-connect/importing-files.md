@@ -19,6 +19,12 @@ If you want to learn how to set up an upload collection, please read "[Setting U
 * go to the tab "**Upload Settings**"
 * **copy** the desired **URL** (either "Hotfolder URL" or "Filesystem Connect URL")
 
+{% hint style="warning" %}
+From fylr **6.36.0**, these **URLs** are your **own**: they work **without** a **login** and act with **your permissions**, so do **not pass** them **on**. Every user has URLs of their own, and the files you drop into the **Hotfolder** are imported as **you**. The connected **folder** is named after the collection, your login and the kind of connection, for example "Uploads (jdoe - Hotfolder)", or "Uploads (jdoe - WebDAV)" for the File System Connect.
+
+The **URLs change** when the collection gets a new **owner** or its **upload** is switched **off** or **on**; the URLs of **earlier versions** of fylr no longer work either. In these cases, **copy** the **new URL** and **connect again**.
+{% endhint %}
+
 
 
 ## As a Mac User

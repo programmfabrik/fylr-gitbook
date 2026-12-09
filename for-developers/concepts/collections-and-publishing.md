@@ -47,10 +47,10 @@ A **deep link** is a public URL that returns a single record's data directly, us
 
 A collection can be exposed as a **WebDAV folder** — a network drive an operating system can mount, with the collection's records and files appearing as files. Two kinds are available per collection:
 
-- **Read-and-write** — the collection is a mountable folder; files can be copied out, copied in, edited and renamed, and fylr keeps the records in sync.
-- **Hotfolder** — write-only; files dropped in create new records in the collection, but existing contents are not exposed back. Used as an upload drop zone.
+- **Read-and-write** (File System Connect) — the collection is a mountable folder; files can be copied out, copied in, edited, renamed, moved and copied, and fylr keeps the records in sync.
+- **Hotfolder** — an upload drop zone; files dropped in create new records in the collection and are removed once imported. The records already in the collection are not listed.
 
-WebDAV is gated by the collection's permissions, and the URL is per user; sharing the URL does not share access.
+From fylr 6.36.0, every user has URLs of their own, which the collection's permissions decide. A URL works without login and acts as its user, so passing it on passes on that user's access; logging out everywhere ends it. See [WebDAV](../webdav.md#urls).
 
 ## IIIF
 
@@ -61,7 +61,7 @@ For image files, fylr serves **IIIF** — the International Image Interoperabili
 - Collections are managed through the [`/collection` endpoint](../api/endpoints/collection/README.md); memberships through [`/collection/objects`](../api/endpoints/collection/objects.md), [`/collection/push`](../api/endpoints/collection/push.md) and [`/collection/remove`](../api/endpoints/collection/remove.md).
 - Publications are listed, created and removed through [`/publish`](../api/endpoints/api-publish.md).
 - A deep link is served by the [`/objects` endpoint](../api/endpoints/api-objects.md): `/objects/{path}` resolves a record selector when deep links are enabled for the instance.
-- WebDAV mounts live at `/WebDAV/{collection uuid}/…`, hotfolders at `/hotfolder/{collection uuid}/…` — see the [WebDAV reference](../api/endpoints/api-webdav.md).
+- WebDAV mounts live at `/WebDAV/{collection uuid}/{credential}/{collection name}/…`, hotfolders at `/hotfolder/{collection uuid}/{credential}/{collection name}/…` — see the [WebDAV reference](../api/endpoints/api-webdav.md).
 - IIIF URLs are served under [`/eas/iiif/…`](../api/endpoints/eas/iiif.md).
 
 ## See also

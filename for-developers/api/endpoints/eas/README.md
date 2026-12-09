@@ -23,7 +23,9 @@ There is no login gate: a request without a token, or with an invalid one, is an
 
 Differs from easydb 5: easydb 5 requires an authenticated user on `GET /eas` ("The user must be authenticated."); **fylr** has no login gate here — a missing token is served as the anonymous `deep_link` user, and a denied request is `403` (`InsufficientRights`), never `401`.
 
-Since fylr 6.35, the file URLs in the responses of `GET /eas`, `PUT`/`POST /eas/put`, `POST /eas/{fileId}`, `/eas/rput` and `/eas/produce` are signed like those of `/db` and search (`?x-fylr-signature=…`), so they load without an access token. `file_url_expire` sets the validity in days, `0` returns unsigned URLs. To reach into a zip, put the path in front of the query: `…/original.zip/index.html?x-fylr-signature=…`.
+Since fylr 6.35, the file URLs in the responses of `GET /eas`, `PUT`/`POST /eas/put`, `POST /eas/{fileId}`, `/eas/rput` and `/eas/produce` are signed like those of `/db` and search, so they load without an access token. `file_url_expire` sets the validity in days, `0` returns unsigned URLs. Since fylr 6.36, the signature is a path segment in front of the version (`/eas/download/<id>/<hash>/<signature>/<version>`) and a signed URL from `/eas` has no query; a parameter appended to it starts with `?`. To reach into a zip, append the path: `…/<signature>/original.zip/index.html`; relative links between the files of the zip keep the signature. The query parameter `x-fylr-signature` is still accepted.
+
+Since fylr 6.36, `/eas/download` delivers every file in a Content-Security-Policy `sandbox`: a browser that opens an uploaded file as a page runs it in an origin of its own, without scripts. A file of a zip loaded into a frame of a fylr page, such as a page of a web DVD in its player, may run scripts, still in an origin of its own and without the user's session.
 
 ### `GET /eas/{fileId}` — Get information about a file. The file is shown if the caller holds `RIGHT_ASSET_SHOW` or `RIGHT_ASSET_DOWNLOAD` on the original or any version.
 

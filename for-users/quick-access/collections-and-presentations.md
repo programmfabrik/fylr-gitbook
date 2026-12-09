@@ -105,7 +105,9 @@ From fylr **6.35.0**:
 * With the collection permission **Create Records Directly in Collection**, a user creates records in the collection **on behalf of its owner**. This needs complete upload settings — object type and mask, and a pool for an object type with pool management — a record that matches them, and an owner who may create such records. The user needs neither a create permission of their own nor **Add Records to Collection**.
 * Everyone else needs the create permission for the record and **Add Records to Collection**.
 * A record that does not match the upload settings is refused (`CollectionUploadMismatch`), and so is an upload into a collection without complete upload settings (`CollectionUploadNotConfigured`).
-* The **Upload** (hotfolder) URL is shown to the owner, to users with `system.root` and to holders of **Create Records Directly in Collection**, provided the owner may create records with the upload settings. The read & write **File System Connect** (WebDAV) URL is shown to the owner and to users with `system.root` only.
+* From fylr **6.36.0**, every user has URLs of their own, shown in the **Upload Settings** of the collection. They work without login and act with that user's permissions, so do not pass them on.
+* The **Upload** (hotfolder) URL goes to the owner, to users with `system.root`, to holders of **Create Records Directly in Collection**, provided the owner may create records with the upload settings, and to holders of **Add Records to Collection** who may create such records themselves.
+* The read & write **File System Connect** (WebDAV) URL goes to the owner, to users with `system.root` and to users with **View Collection**.
 
 ## Presentation Settings
 

@@ -253,6 +253,8 @@ For **Step 3**, add to the body:
 
 fylr checks that the **Code Verifier** matches the **Code Challenge** from Step 1.
 
+A client can **require PKCE**: `requirePKCE: true` for a client in `fylr.yml`, *Require PKCE* for a client in the base configuration. The token endpoint then answers `invalid_grant` to a code requested without `code_challenge`. From fylr 6.36.0, the client `fylr-web-frontend` that fylr ships requires PKCE, so an app that logs in as `fylr-web-frontend` with this flow sends a `code_challenge`; the other clients in `fylr.yml` do not require it unless configured. A client added to the base configuration requires PKCE unless *Require PKCE* is switched off; the clients stored before 6.36.0 keep it off.
+
 ### Password Grant
 
 {% hint style="info" %}

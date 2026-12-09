@@ -114,7 +114,7 @@ The file worker chain (formerly the easydb asset server) has been redesigned —
 * Frontend plugins are compatible with easydb 5. Server plugins must be adapted — see [Plugin](plugin.md).
 * All plugin callbacks run through the execserver, so plugins can be written in any programming language. Server-side callbacks receive a token to call back into the API: browser-bound session tokens are replaced by short-lived unbound tokens that are revoked after the callback; tokens of regular API clients are passed through — see [the callback contract](plugin/callbacks/contract.md). Hybrid plugins that serve easydb 5 and fylr from one codebase with shared Python code are possible (two manifests over the same sources).
 * Plugins can be enabled and disabled in the base config, and can be installed directly from the frontend.
-* Some plugins have moved into the core: OAI-PMH, the hotfolder, and LDAP authentication. [WebDAV](webdav.md) — in easydb 5 an Apache `mod_dav` share used only to drop files into the hotfolder — is now served by fylr directly and supports both read and write; `COPY` is not supported and returns 405.
+* Some plugins have moved into the core: OAI-PMH, the hotfolder, and LDAP authentication. [WebDAV](webdav.md) — in easydb 5 an Apache `mod_dav` share used only to drop files into the hotfolder — is now served by fylr directly and supports both read and write; from fylr 6.36.0 also `COPY`, `MOVE` and locks as RFC 4918 defines them. Before, `COPY` answered `405`.
 
 ### Authentication
 

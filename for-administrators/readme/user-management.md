@@ -53,6 +53,7 @@ Add pairs of Client IDs and Secrets for the [OAuth2 Authentication](../../for-de
 * **Name**: Name of the Client (used as Client ID)
 * **Secret**: Client Secret, must be entered as a [Bcrypt Hash](https://bcrypt-generator.com/)
 * **Redirect URIs**: List of callback URLs to the local client, needed for some OAuth2 Authentication flows
+* **Require PKCE**: The client must send a PKCE code challenge when it logs in with the authorization code grant, otherwise its authorization code is refused (from 6.36.0). On for a new client; turn it off only for a client that cannot send PKCE. See [PKCE](../../for-developers/api/oauth2.md#authorization-code-grant-with-pkce-code-challenge).
 * **Expiration Time: Access Token**: Time after which the Access Token expires and needs to be refreshed, default: 24 hours
 * **Expiration Time: Refresh Token**: Time after which the Refresh Token expires, default: 720 hours
 

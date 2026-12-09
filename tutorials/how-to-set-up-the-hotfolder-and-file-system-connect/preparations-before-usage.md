@@ -30,6 +30,10 @@ Typically, the path is mapped to the outside of the container to the server file
 
 In contrast to `Hotfolder`, the method `File System Connect` **does not need preparation** by the **system administrator** and can be **set up** and **used directly**. It uses no real file system directory but relies only on **WebDAV**.
 
+{% hint style="warning" %}
+From fylr **6.36.0**, every **user** has a **File System Connect URL** and a **Hotfolder URL** of their **own** for each collection. The URLs of **earlier versions** answer `404`: whoever mounted a collection or points a client at a hotfolder **connects again** with the URL in the collection's **Upload Settings** (see [Importing Files](importing-files.md)). A file is imported as the user who put it there.
+{% endhint %}
+
 ## Activate Services
 
 **Additionally** the **upload** needs to be **enabled**: Go to **Base Configuration** > **Services** and enable "**Activate Hotfolder**" and / or "**Activate File System Connect**".
@@ -40,6 +44,11 @@ In contrast to `Hotfolder`, the method `File System Connect` **does not need pre
 
 In order for **users** to be **able** to use the **Hotfolder** or **File System Connect**, a few **permissions** still need to be **assigned**.
 
-The **users** (or user groups) **need** the **system rights** "**Access Search**" with "**Create Collections**" or "**Access Quick Access Only (No Search)**" as well as "**Frontend Features > Show File System Connect URL**" (for the File System Connect). For more details please refer to the [permissions](../../for-administrators/permissions/).
+The **users** (or user groups) **need** the **system rights** "**Access Search**" with "**Create Collections**" or "**Access Quick Access Only (No Search)**". For more details please refer to the [permissions](../../for-administrators/permissions/).
 
-**Additionally** the users (or user groups) also **need** the permission to **create new records**, **upload files** and **read permissions** to at least one **pool**. This can be defined under "**Pools**". For more details please refer to [permissions](../../for-administrators/permissions/).
+The **permissions** on the **collection** decide which **URLs** a user gets:
+
+* **File System Connect URL**: the owner of the collection, users with `system.root` and users with "**View Collection**". Through it, users see and change the collection with their own permissions.
+* **Hotfolder URL**: if the collection has complete upload settings, the owner, users with `system.root` and users with "**Create Records Directly in Collection**", provided the owner may create records with the upload settings, and users with "**Add Records to Collection**" who may create such records themselves.
+
+**Additionally** users who add records with "**Add Records to Collection**" also **need** the permission to **create new records**, **upload files** and **read permissions** in the **pool** of the upload settings. This can be defined under "**Pools**". With "**Create Records Directly in Collection**", the records are created on behalf of the collection's owner, who needs these permissions instead. For more details please refer to [permissions](../../for-administrators/permissions/) and [Who can upload](../../for-users/quick-access/collections-and-presentations.md#who-can-upload).
