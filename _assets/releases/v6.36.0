@@ -1,0 +1,8 @@
+fylr-release 1
+tag v6.36.0
+version v6.36.0
+serial 20261209111105
+maintain-required 1
+maintain-current 2
+image docker.fylr.io/fylr/fylr@sha256:d7f751e787267a41ea16861c479f7154a0ed38b53393b1b29e456fca27ad8500
+image docker.fylr.io/fylr/fylr-server@sha256:8028cd299f71877948984057984547e653574f5d01cef7781a128c8f6e0b3926

@@ -7,7 +7,7 @@ description: >-
 # SBOM
 
 {% hint style="info" %}
-Compiled from fylr **[v6.36.0](../releases/2026/v6.36.0.md)**, the newest release. Each release replaces this page with its own.
+Compiled from fylr **[v6.36.0](../releases/2026/v6.36.0.md)**, published 2026-12-09, the newest release. Each release replaces this page with its own.
 {% endhint %}
 
 A release lists what it is made of, fylr and the third-party software in it, as a Software Bill of Materials (SBOM) in CycloneDX 1.6 (JSON), which security scanners such as Trivy or Grype read. The ones of v6.36.0:
