@@ -251,6 +251,7 @@
 ## FOR SYSTEM ADMINISTRATORS
 
 * [Architecture](for-system-administrators/architecture.md)
+* [Network Access](for-system-administrators/network-access.md)
 * [Installation](for-system-administrators/installation/README.md)
   * [Linux](for-system-administrators/installation/linux-docker-compose/README.md)
     * [multiple fylrs in one Linux](for-system-administrators/installation/linux-docker-compose/multiple-fylrs-in-one-linux.md)
