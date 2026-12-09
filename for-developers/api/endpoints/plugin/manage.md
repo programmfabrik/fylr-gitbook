@@ -1,6 +1,8 @@
 # /manage
 
-Management API for installed plugins. Every operation requires the system right `system.root` or `system.plugin`; a request lacking both (including an unauthenticated request) is rejected with `code: SystemRightRequired` (403).
+Management API for installed plugins. Every operation requires the system right `system.root` or `system.plugin`; a request lacking both is rejected with `code: SystemRightRequired` (403), also one without an access token or with a token the server does not know — never with 401.
+
+In read-only mode `PUT`, `POST` and `DELETE` answer `code: ReadOnlyMode` (400) before the system right is checked, so also without a token. `GET` is not affected.
 
 ### `GET /plugin/manage` — List all installed plugins.
 

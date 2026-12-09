@@ -1,14 +1,15 @@
 ---
 description: >-
   In this section you can make settings for so-called deep links, IIIF and the
-  OAI/PMH interface or upload XSLT files for exports.
+  OAI/PMH interface, upload XSLT files for exports and set how long signed file
+  URLs stay valid.
 ---
 
 # Export & Deep Links
 
 ## Use system object ID (instead of UUID)
 
-If enabled the URL of the detail view uses the system object ID instead of the UUID.
+If enabled the URL of the detail view uses the system object ID instead of the UUID. From fylr 6.36.0, the links of [workflow emails](../permissions/tags-and-workflows.md#action) to the detail view follow it too.
 
 ## Deep Link Settings
 
@@ -61,7 +62,15 @@ From fylr 6.35.0, label and value may contain [placeholders](#iiif-placeholders)
 
 ### IIIF RIGHTS (URL)
 
-From fylr 6.35.0. The URL of a license or rights statement, for example `https://creativecommons.org/licenses/by/4.0/` or `http://rightsstatements.org/vocab/InC/1.0/`. It becomes the manifest's [`rights`](https://iiif.io/api/presentation/3.0/#rights) property. The Presentation API allows only a URI there, so a value that does not start with `http://` or `https://` once its placeholders are replaced is left out. The value may contain [placeholders](#iiif-placeholders); a localized field resolves in the first database language.
+From fylr 6.35.0. The URL of a license or rights statement, for example `https://creativecommons.org/licenses/by/4.0/` or `http://rightsstatements.org/vocab/InC/1.0/`. It becomes the manifest's [`rights`](https://iiif.io/api/presentation/3.0/#rights) property. The value may contain [placeholders](#iiif-placeholders); a localized field resolves in the first database language.
+
+The Presentation API allows only a URI there. From fylr 6.36.0, the value has to result in exactly one `http` or `https` URL once its placeholders are replaced:
+
+* The base configuration marks a value that can never do so, such as text next to the URL, and refuses to save it. A value stored earlier stays until it is changed.
+* A record for which the value results in anything else shows `http://invalid/?error=rights+is+not+a+single+url&value=<value>` as the rights of its manifest, with the value it got. The standard of a weblink is its link text when one is entered, so use `%foto.rights_link.url%` for its URL.
+* Text for the viewer, such as the name of the license, belongs in the [required statement](#iiif-required-statement).
+
+Up to fylr 6.35, a value that does not start with `http://` or `https://` is left out.
 
 ### IIIF MASK
 
@@ -76,6 +85,8 @@ From fylr 6.35.0, the required statement and the rights may contain placeholders
 * When the record's own fields leave the required statement or the rights empty and every canvas resolves it to the same value, the manifest takes that value. A canvas carries its own required statement or rights only where it differs from the manifest's.
 * A placeholder resolves only for fields the manifest's mask shows; for an embedded object type that is the mask set for the embedding field.
 * A placeholder that does not resolve is removed. Each language of the required statement is filled with the values of that database language.
+* From fylr 6.36.0, a value in which no placeholder resolves counts as empty, also when it has text between its placeholders, such as `%foto.rights%, %foto.license._standard%`: the manifest then takes the value its canvases share instead of showing only `,`, and a rights URL around an empty placeholder is left out.
+* From fylr 6.36.0, a field of a custom data type offers its standard as `%<object type>.<field>._standard%` and each sub field its plugin maps as `%<object type>.<field>.<sub field>%`. For a weblink, `%foto.rights_link.url%` is its URL, also when a link text is entered (the link text becomes the weblink's standard). A localized standard or sub field resolves in each language of the required statement; `%foto.rights_link._standard.de-DE%` names one language. The field alone, `%foto.rights_link%`, names no value.
 
 ## XSL Transformations
 
@@ -93,11 +104,13 @@ From version 6.35.0, the stylesheet works on the exported XML alone: it loads no
 
 ### Name
 
-Technical name.
+Technical name. Use letters, digits, `-` and `_`.
 
 In the Deep-Link interface, this XSLT can be applied by using `format/xslt/<xslt-name>`.
 
-In the OAI/PMH interface, this is used as a metadata format (`metadataPrefix=xslt-<name>`).
+In the OAI/PMH interface, this is used as a metadata format (`metadataPrefix=xslt-<name>`). A row without a name is offered as just `xslt-`.
+
+From fylr 6.36.0, the field is shown when deep links or OAI/PMH are switched on. Up to fylr 6.35, it is shown only when OAI/PMH is switched on.
 
 ### Display Name
 
@@ -282,7 +295,7 @@ However:
 
 The Open Archives Initiative Protocol for Metadata Harvesting (OAI-PMH) is a protocol developed for harvesting metadata descriptions of records in an archive so that services can be built using metadata from many archives. An implementation of OAI-PMH must support representing metadata in Dublin Core, but may also support additional representations.
 
-Enable OAI/PMH to let others harvest your data that's stored in FYLR.
+Enable OAI/PMH to let others harvest your data that's stored in FYLR. Harvesters get the records the system user `oai_pmh` may see, see [Rights Management](../oai.md#rights-management). The tutorial [Setting up OAI/PMH](../../help/tutorials/for-administrators/setting-up-oai-pmh.md) goes through the whole setup.
 
 More information about the standard can be found here: [http://www.openarchives.org/](http://www.openarchives.org/).
 
@@ -318,7 +331,7 @@ When linked records are loaded and merged, this depth defines how many levels of
 
 Tag filters can be used to specify more sets for OAI/PMH. Each tag filter specifies a set. If a tag filter set is requested, all records are returned where the tag filter matches.
 
-Tag filter sets have the prefix `tagfilter:`, for example `<setSpec>tagfilter:sample_tagfilter</setSpec>` for all records that match the tag filter `sample_tagfilter`.
+Tag filter sets have the prefix `tagset:`, for example `<setSpec>tagset:sample_tagfilter</setSpec>` for all records that match the tag filter `sample_tagfilter`. Harvesters request the set with the prefix, `set=tagset:sample_tagfilter`.
 
 To get a list of all available sets, use the verb `listSets` (see [http://www.openarchives.org/OAI/openarchivesprotocol.html#ListSets](http://www.openarchives.org/OAI/openarchivesprotocol.html#ListSets)).
 
@@ -333,3 +346,29 @@ Definition of the tag filter.
 ### Administrator Email
 
 This information will be provided by the `Identify` verb as `adminEmail`.
+
+## URL Signature
+
+The file URLs in the answers of the API, such as the URLs of the files of a record, are signed. A signed URL loads its file without a login and without a further check of the permissions until it expires. The settings below give the validity in days, counted from the next full hour. `0` leaves the URLs unsigned.
+
+### Maximum Expiration in Days (Export)
+
+Default: `7`. The most days an API request can ask for with the parameter `file_url_expire` of `/api/v1/db`, the search and `/api/v1/eas`. A request asking for more gets URLs signed for this many days; users with the system right `system.root` get the days they ask for. An export made through the API signs the file URLs of its records for at most this many days (`file_url_expire_days`), also for `system.root`; an export asking for more is not saved.
+
+With `0`, a request that asks for a validity gets unsigned URLs, except for `system.root`, and an export can only have unsigned URLs. This maximum does not cap the [default expiration](#default-expiration-in-days), which applies to the requests that do not ask for a validity.
+
+{% hint style="warning" %}
+The web DVD player needs signed URLs. It uses the URL the record has, signed for the [default expiration](#default-expiration-in-days), or else asks for a URL signed for one day, which this maximum caps. With both settings at `0`, the player cannot show a web DVD to users without the system right `system.root`: it says that the web DVD was not found.
+{% endhint %}
+
+### Default Expiration in Days
+
+Default: `1`. The validity of the file URLs in the answers of `/api/v1/db`, the search and `/api/v1/eas` when the request does not ask for one with `file_url_expire`. These are the URLs the web frontend gets with the records. The [maximum](#maximum-expiration-in-days-export) does not cap it. `0` leaves these URLs unsigned.
+
+### Expiration in Days for File Link over OAI/PMH
+
+Default: `0`. The validity of the file URLs in the records [OAI/PMH](#oai-pmh) delivers. `0` leaves them unsigned.
+
+### Expiration in Days for File Link over /api/objects
+
+Default: `0`. The validity of the file URLs in the records a [deep link](#deep-link-settings) delivers. `0` leaves them unsigned.

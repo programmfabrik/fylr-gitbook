@@ -26,6 +26,17 @@ Each rule targets a metadata tag. Standard XMP, IPTC and EXIF tags can be picked
 
 Only XMP is extensible — custom EXIF or IPTC tags cannot be created. Custom tags typed starting with a lower-case letter are matched case-insensitively on import, so a round-trip mapping reads back what it wrote (ExifTool stores every tag with its first letter capitalized).
 
+### Digital Source Type
+
+The tag `XMP-iptcExt:DigitalSourceType` says how a file was made, for example that an image was created or edited with generative AI. From fylr **6.36.0**, the profiles **EXPORT (replace)**, **EXPORT (merge)** and **IMPORT** offer it as **Digital Source Type** in the **Rights** tab, under **Origin**. In earlier versions, add the tag as a custom field of the mapping: click **+** below the mapping and pick the tag.
+
+The fylr field has to hold the full term of the [IPTC vocabulary](https://cv.iptc.org/newscodes/digitalsourcetype/), for example:
+
+| Term                                                                                  | Meaning                     |
+| ------------------------------------------------------------------------------------- | --------------------------- |
+| `http://cv.iptc.org/newscodes/digitalsourcetype/trainedAlgorithmicMedia`              | Created using Generative AI |
+| `http://cv.iptc.org/newscodes/digitalsourcetype/compositeWithTrainedAlgorithmicMedia` | Edited using Generative AI  |
+
 ## Value shape — the _Typ_ selector
 
 A tag can hold a single value, a list of values, or values localized per language. The mapping editor's **Typ** selector picks how a field's value is written:
@@ -53,6 +64,30 @@ An import mapping can address **several columns of the same linked object** — 
 * when several existing objects share the key name, the further columns pick the one the file agrees with.
 
 Localized values are compared only for the languages both sides have, since exported files fill missing translations with the fallback language. All addressed columns must be part of the linked object type's preferred mask.
+
+## Recipe parameters
+
+A metadata recipe can take parameters, for example the prompt of an AI recipe of a plugin. When one does, a button next to the import mapping opens **Recipe Parameter Configuration**, where their values are set: in the metadata mapping, for the standard import mapping of an [object type](permissions/object-types.md) and of a [pool](permissions/pools.md), in the [upload settings of a collection](../for-users/quick-access/collections-and-presentations.md#upload-settings), in the [metadata task](../for-users/additional-features/background-tasks.md#metadata) and in the upload. The upload, the collection and the task offer only the parameters the recipe marks as user editable. The values are merged per parameter: those of the object type override those of the mapping, those of the pool override both, and those of the collection, the task or the upload override all.
+
+### Placeholders
+
+A text value can contain placeholders, which are replaced with the values of the record when the metadata task maps a file onto it and when a file uploaded into a collection creates a record. Surrounding spaces of the result are removed, and a placeholder `%<object type>.…%` without a value is replaced by nothing. From fylr **6.36.0**, so are an empty standard text and the IDs that the record a collection upload creates does not have yet.
+
+From fylr **6.36.0**, a **?** next to the title **Recipe Parameter Configuration** lists the placeholders of the object type, where the object type is known, for example in a metadata mapping for one object type and in the settings of an object type. The upload dialog shows none: a file mapped there has no placeholders replaced.
+
+| Placeholder | Value |
+| ----------- | ----- |
+| `%_system_object_id%` | The system object ID of the record. |
+| `%_global_object_id%` | The global object ID of the record. |
+| `%<object type>._id%` | The object ID of the record. |
+| `%<object type>._version%` | The version of the record. |
+| `%<object type>._pool.name%` | The name of the pool of the record; `%<object type>._pool.name.<language>%` in one frontend language. |
+| `%_standard.1.text%`, `%_standard.2.text%`, `%_standard.3.text%` | The standard texts of the record; with `.<language>` (`%_standard.1.text.de-DE%`) in one database language. |
+| `%<object type>.<field>%` | The value of a field of the record: text, string, number, date, date range, date and time, or boolean (`true` or `false`). Dates and numbers are formatted as in the first database language. A multilingual field gives the value of the first database language that has one, with `.<language>` (`%foto.title.de-DE%`) the value in that language. |
+| `%<object type>.<field>._standard.1.text%` (`2`, `3`) | The standard texts of the record a link field links to; with `.<language>` in one database language. |
+| `%<object type>.<field>._standard%`, `%<object type>.<field>.<sub field>%` | For a field of a custom data type, its standard and each sub field its plugin maps, for example `%foto.rights_link.url%`; localized ones also with `.<language>`. |
+
+Only the fields of the record itself are offered, not those inside nested fields or reverse-nested records.
 
 ## Warnings from a recipe
 

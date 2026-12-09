@@ -10,7 +10,7 @@ description: >-
 
 | Hook                                                   | Registered under (manifest)               | Runs                                                                                      |
 | ------------------------------------------------------ | ----------------------------------------- | ----------------------------------------------------------------------------------------- |
-| [db\_pre\_save](db-pre-save.md)                        | `callbacks.db_pre_save`                   | on every `POST /api/v1/db` save, before objects are written, except base fields only saves |
+| [db\_pre\_save](db-pre-save.md)                        | `callbacks.db_pre_save`                   | on every `POST /api/v1/db` save, before objects are written; in base fields only saves only steps that opt in |
 | [transition\_db\_pre\_save](transition-db-pre-save.md) | `callbacks.transition_db_pre_save.<name>` | as an action of a workflow transition, before the save                                    |
 | [Collection upload](collection-upload.md)              | `collection_upload.<name>` (top level)    | when files are uploaded into a collection (hotfolder, WebDAV, `/api/v1/eas?collection=…`) |
 | [export](export.md)                                    | `callbacks.export.<procedure>`            | after an export has produced its files                                                    |

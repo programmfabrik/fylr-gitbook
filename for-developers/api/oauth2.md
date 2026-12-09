@@ -59,15 +59,15 @@ Two different `401`s exist, and the `code` tells them apart:
 | `code` | what happened | what the client should do |
 | --- | --- | --- |
 | `UserRequired` | the request carried no access token at all | authenticate, then retry |
-| `InvalidToken` | the token the request carried was rejected | the session is over: discard the token and log in again |
+| `InvalidToken` | the token the request carried was rejected | discard the token; refresh once if the client holds a refresh token, else log in again |
 
-`GET /api/v1/user/session` and `/api/oauth2/userinfo` answer `InvalidToken` also to a request without a token.
+`/api/oauth2/userinfo` answers `InvalidToken` also to a request without a token. `GET /api/v1/user/session` did so in 6.35; from **fylr 6.36.0** on it answers a request without a token `401` `UserRequired`, like the other endpoints.
 
-An `InvalidToken` does not become valid by being sent again, and refreshing it does not help — a refresh whose token is rejected is itself answered `401` `InvalidToken`. A client that answers this error with a retry or another refresh produces nothing but load.
+An `InvalidToken` does not become valid by being sent again, and the answer does not say why the token was rejected. A client holding a refresh token refreshes once ([Refresh Token Grant](#refresh-token-grant)): that replaces an access token that has only expired. If the refresh is refused too — `/api/oauth2/token` answers `400` `invalid_grant`, the web frontend's `POST /oauth2/refresh` `401` `InvalidToken` — the client has to log in again. A client that answers this with a retry or another refresh produces nothing but load.
 
-Before 6.35.0 the answer depended on the endpoint: `400` `InvalidToken` from `/api/v1/user/session`, `/api/oauth2/userinfo` and `/oauth2/refresh`, `401` `UserRequired` from most others. A client that has to work against both versions should treat status `401` **or** code `InvalidToken` as the end of the session.
+Before 6.35.0 the answer depended on the endpoint: `400` `InvalidToken` from `/api/v1/user/session`, `/api/oauth2/userinfo` and `/oauth2/refresh`, `401` `UserRequired` from most others. A client that has to work against both versions should treat status `401` **or** code `InvalidToken` on a request that carried a token as a rejected token.
 
-Endpoints that also serve callers without a user answer a request carrying a rejected token as if it carried none: deep links under `/api/v1/objects` and signed asset downloads under `/api/v1/eas/download` exactly as they always did, and endpoints that check rights instead of requiring a user with what an anonymous caller gets, such as `403` from `GET /api/v1/eas` or an empty list from `GET /api/v1/group`.
+Endpoints that also serve callers without a user answer a request carrying a rejected token as if it carried none: deep links under `/api/v1/objects` and signed asset downloads under `/api/v1/eas/download` exactly as they always did, and endpoints that check rights instead of requiring a user with what an anonymous caller gets, such as `403` from `GET /api/v1/eas`.
 
 ## Configuring Client ID and Secret
 

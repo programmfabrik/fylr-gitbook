@@ -2,12 +2,12 @@
 description: >-
   The db_pre_save callback — validate or modify objects on POST /api/v1/db
   saves, before they are written. Steps, filters, the object payload, the
-  response rules, the saves that skip it (skip_plugins, base_fields_only).
+  response rules, skip_plugins, base fields only saves.
 ---
 
 # db\_pre\_save
 
-A `db_pre_save` callback runs for every `POST /api/v1/db` request, before the objects are written. Two kinds of save skip it: [base fields only](db-pre-save.md#base-fields-only-saves) saves, which change only tags or pool, and saves with [`skip_plugins`](db-pre-save.md#skip_plugins). It can validate the objects, modify them, or reject the whole save with an error. Typical uses: filling computed fields, enforcing validation rules a datamodel cannot express, or creating additional objects over the API as a side effect of a save.
+A `db_pre_save` callback runs for every `POST /api/v1/db` request, before the objects are written. Saves with [`skip_plugins`](db-pre-save.md#skip_plugins) skip it, and [base fields only](db-pre-save.md#base-fields-only-saves) saves, which change only tags or pool, run only the steps made for them. It can validate the objects, modify them, or reject the whole save with an error. Typical uses: filling computed fields, enforcing validation rules a datamodel cannot express, or creating additional objects over the API as a side effect of a save.
 
 ## When it runs
 
@@ -54,6 +54,7 @@ callbacks:
         exec: { … }
 ```
 
+* **`base_fields_only`**: from fylr 6.36.0, `base_fields_only: true` also runs the step in [base fields only saves](db-pre-save.md#base-fields-only-saves).
 * **Filter**: the only filter type is `objecttype` — the step runs when at least one object of the save matches `objecttypes`, and the callback receives **only the matching objects**. A step without a `filter` runs for every save.
 * **Order**: a plugin's steps run in manifest order. Steps of different plugins run plugin by plugin; a plugin that others depend on runs first. There is no numeric priority.
 * A step is **silently skipped** when its plugin is disabled, when its `callback` name is not found, or when no object matches its filter.
@@ -112,9 +113,50 @@ To reject the save, return an [error](contract.md#errors) instead. The API clien
 
 ### Base fields only saves
 
-From **fylr 6.35.0**, a save with `base_fields_only=1` runs **no** `db_pre_save` steps. Such a save changes only the tags or the pool of records and does not load their field values, see [Base fields only group edits](../../api/endpoints/base-fields-only.md). The fylr frontend saves this way, among others, for **Add tags to object** in the object menu and for a group edit that changes only tags or pool. Up to fylr 6.34, fylr ignored the parameter and these saves ran the `db_pre_save` steps like any other save.
+A save with `base_fields_only=1` changes only the tags or the pool of records and does not load their field values, see [Base fields only group edits](../../api/endpoints/base-fields-only.md). The fylr frontend saves this way, among others, for **Add tags to object** in the object menu and for a group edit that changes only tags or pool. Up to fylr 6.34, fylr ignored the parameter and these saves ran the `db_pre_save` steps like any other save. From fylr 6.35.0 they run no `db_pre_save` steps.
 
-Workflow transitions do run for these saves. A plugin that has to react to such tag or pool changes registers a [transition\_db\_pre\_save](transition-db-pre-save.md#base-fields-only-saves) callback and is wired into a workflow; its answer may change tags and the comment, but no field values.
+From **fylr 6.36.0**, a step also runs in these saves when it sets `base_fields_only: true`:
+
+```yaml
+callbacks:
+  db_pre_save:
+    steps:
+      - name: "react to tag changes"
+        callback: tag_changes
+        base_fields_only: true
+```
+
+In a base fields only save, such a step:
+
+* gets `"base_fields_only": true` in `info`;
+* gets only `_id`, `_version` and `_pool` in the objecttype key of each object and of its `_current`. The system data such as `_tags`, `_comment` and `_standard` is there, field values are not;
+* may answer with changed `_tags` and `_comment`. An answer with a field value or a parent rejects the save with `400` `DbPreSaveFailed`, and nothing is stored.
+
+In every other save the step runs as usual, without `base_fields_only` in `info`. A step that sets field values therefore checks `info.base_fields_only` and leaves the fields alone when it is `true`: it answers `{ "objects": [] }` or changes only `_tags` and `_comment`. Setting field values in reaction to a tag change needs a separate, regular save of the records.
+
+The `tags_to_field` step of the [fylr example plugin](https://github.com/programmfabrik/fylr-plugin-example) keeps a field `tags_text` in step with the tags of a record. In a base fields only save it notes the tags in the comment instead, and `tags_text` follows with the next regular save:
+
+```javascript
+const baseFieldsOnly = payload.info.base_fields_only === true
+
+const objects = []
+for (const obj of payload.objects) {
+  const ot = obj._objecttype
+  const tagIds = (obj._tags || []).map((tag) => tag._id).sort((a, b) => a - b).join(",")
+  if (baseFieldsOnly) {
+    obj._comment = `base fields only save, tags: ${tagIds}` // storable here
+  } else if (obj[ot].tags_text !== tagIds) {
+    obj[ot].tags_text = tagIds // a field: only in a regular save
+  } else {
+    continue // nothing to change
+  }
+  delete obj._current
+  objects.push(obj)
+}
+console.log(JSON.stringify({ objects }))
+```
+
+The [transition callbacks](transition-db-pre-save.md#base-fields-only-saves) of workflows always run in these saves, with the same payload and rules.
 
 ## Example
 

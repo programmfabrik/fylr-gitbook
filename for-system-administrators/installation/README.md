@@ -36,6 +36,7 @@ Please note: We do all of our automated and manual software testing based on Lin
   * A fylr instance can also be configured to act only [as an execution server](https://github.com/programmfabrik/fylr-helm/tree/main/charts/execserver#as-stand-alone-execserver). In such cases, its fylr.yml does not configure an API/web server, and it does not require a database. fylr servers notify the execution server when they have jobs to process. Horizontal scaling is most beneficial in this configuration.
 * Licensing Notes: You need the fylr edition Organization to run fylr in a kubernetes environment.
 * Monitoring: Every fylr instance shows how many others are currently connected in parallel.
+* Updating to 6.36: stop all fylr pods before the new ones start, see [Updating an instance with several fylr to 6.36](#updating-an-instance-with-several-fylr-to-6.36).
 * Support: We offer no support for this variant, only bug fixes for issues reported to [​support@programmfabrik.de](mailto:support@programmfabrik.de).
 
 ## Topics for all variants
@@ -43,6 +44,37 @@ Please note: We do all of our automated and manual software testing based on Lin
 ### Software Versions
 
 * We are regularly testing fylr with **Opensearch 3** and **PostgreSQL 18** and recommend them with fylr. Customers with problems and earlier versions may be asked to upgrade first.
+* From 6.36 a fylr with a single server can do without OpenSearch and keep its search index itself, see [Search without OpenSearch](native-search.md).
+
+### Fonts
+
+From fylr **6.36**, the Docker image has no Microsoft fonts. Microsoft's license allows passing them on only inside their original installer, so we cannot ship them in our image. The image has free fonts with the same metrics instead, which take their place when a document asks for a Microsoft font:
+
+| A document asks for | It is rendered with |
+| ------------------- | ------------------- |
+| Arial               | Liberation Sans     |
+| Times New Roman     | Liberation Serif    |
+| Courier New         | Liberation Mono     |
+| Calibri             | Carlito             |
+| Cambria             | Caladea             |
+
+The letters have the same widths, so office documents, PDF Creator templates and SVG files keep their line and page breaks, but the letters look slightly different. Captions on renditions ask for Arial as well and get Liberation Sans.
+
+If you need the original Microsoft fonts, install them in your own environment. By installing them you accept Microsoft's license yourself. With Docker, build your own image on top of ours:
+
+```dockerfile
+FROM docker.fylr.io/fylr/fylr:<version>
+USER root
+# the second line accepts Microsoft's license in your name
+RUN echo "deb http://deb.debian.org/debian $(. /etc/os-release; echo $VERSION_CODENAME) contrib" > /etc/apt/sources.list.d/contrib.list \
+    && echo "ttf-mscorefonts-installer msttcorefonts/accepted-mscorefonts-eula select true" | debconf-set-selections \
+    && apt-get update \
+    && apt-get install -y --no-install-recommends ttf-mscorefonts-installer \
+    && rm -rf /var/lib/apt/lists/*
+USER fylr:fylr
+```
+
+Office conversion, PDF Creator, SVG files and captions then use the Microsoft fonts. On a host without Docker, install `ttf-mscorefonts-installer` from Debian's `contrib` the same way. Windows has the Microsoft fonts.
 
 ### OpenSearch user per instance
 
@@ -70,6 +102,35 @@ fylr logs in with `fylr.elastic.username` and `fylr.elastic.password` of its `fy
 ### Download binaries
 
 From fylr **6.34.0**, the downloadable macOS, Windows and Linux binaries are compiled without cgo: they are **statically linked** and use the pure-Go SQLite driver, so they run on any host of their platform without a C toolchain or extra system libraries. The official **Docker image is unchanged** — it keeps cgo and the C-based SQLite driver — and PostgreSQL deployments are unaffected either way.
+
+### Updating an instance with several fylr to 6.36
+
+This is for every installation in which several fylr work with one database, such as replicas in Kubernetes or servers behind a load balancer, whether they run from the Docker image, the Helm chart or the archives.
+
+**Update all fylr of the instance together.** Stop every fylr of the instance, then start them with 6.36. A fylr of 6.36 must not run beside one of an earlier version, as it does in a rolling update. From 6.36 the server-wide locks of fylr are PostgreSQL advisory locks: the locks of the start, which updates the database, and of the purge, of saving the base config, of indexing, re-indexing and the term recalculation, of WebDAV locks, of share links and of plugin updates. A fylr before 6.36 does not see these locks, and a fylr of 6.36 does not see those of the earlier version, so neither waits for the other. The same holds for the rebuild of the re-index dependencies, which the start and a datamodel commit run.
+
+**With the Helm chart**, `helm upgrade` replaces the pods in a rolling update: the chart's default `strategy` is `RollingUpdate`, which starts a new pod before it stops an old one, also with a single replica. For the update to 6.36, set the strategy in your values so that Kubernetes stops all pods first:
+
+```yaml
+strategy:
+  type: Recreate
+  rollingUpdate: null
+```
+
+`rollingUpdate: null` removes the rolling update settings of the chart's defaults, which Kubernetes does not accept together with `Recreate`.
+
+**Starting beside a running fylr.** Every fylr registers in the database when it starts and renews its registration every 5 seconds; a registration that is not renewed for 20 seconds is removed. A fylr that starts while the registration of another one is younger than 20 seconds waits, before it registers itself, until the other one renews it or it expires. From 6.36 this is the next renewal of a running fylr, a few seconds, instead of a fixed 21 seconds. After a fylr was killed or crashed, the next start waits until its registration has expired, at most 21 seconds; a fylr that stops normally removes its registration. The log tells what the start waited for:
+
+```
+1 other backend(s) synced within 20s, waiting up to 21s until each syncs again or goes stale
+waited 4.1s for the other backend(s): "SyzRaj" synced again
+```
+
+### Updating a self-installation to 6.36
+
+This is for fylr run from the downloadable archives or [built from source](from-source.md), with the third-party tools installed by you. The Docker image and the Helm chart bring this change with them.
+
+**rsvg-convert renders SVG.** From 6.36 fylr renders the versions of SVG files with `rsvg-convert`, in a fraction of the memory Inkscape needed; Inkscape is left with WMF and with SVG output. An SVG that `rsvg-convert` cannot read gets failed versions, Inkscape does not take over. `rsvg-convert` is one of the execserver's `commands` in `fylr.default.yml`, so the execserver checks for it at startup and does not start without it. On Linux install the `librsvg2-bin` package, on macOS `brew install librsvg`. A `fylr.yml` that lists the `commands` itself, without `+`, as the [Windows](windows.md) one does, replaces the defaults: there `rsvg-convert` must be added, or every version of an SVG fails, see [rsvg-convert](windows.md#rsvg-convert) for Windows.
 
 ### Updating a self-installation to 6.35
 
@@ -205,6 +266,25 @@ fylr+:
 
 On Windows, `-cp` takes the place of `-jar` and the class path separator is `;`: `"-cp", "C:\\fylr\\utils\\saxon\\saxon-he-12.5.jar;C:\\fylr\\utils\\xslt", "net.sf.saxon.Transform"`.
 
+### ImageMagick policy
+
+From fylr 6.36.0, `fylr convert`, `fylr metadata` and `fylr iiif` run ImageMagick under a policy that is built into fylr. It holds for `magick` and for `vips` where it reads a file through ImageMagick, it is the same on every installation, and the `policy.xml` of the system does not change it:
+
+* ImageMagick starts no other program and loads no filter modules.
+* It opens no URL, and reads no script and no text file as an image. File names that begin with `@` or `|` are refused.
+* PostScript, PDF and XPS are written but not read: fylr reads them with Ghostscript and MuPDF itself.
+* An image is at most 1,000,000 pixels wide and high. What does not fit into the memory of the conversion, see [Execution limits](../../for-developers/execserver.md#execution-limits), is kept in files on disk, up to 32 GiB, in ImageMagick's temporary path.
+
+A recipe of your own that calls `magick` directly goes by the policy ImageMagick finds itself, the one `magick -list policy` shows. In the Docker image that is `/etc/ImageMagick-7/policy.xml`, which holds the first three rules as well. Where such a recipe needs more, mount a `policy.xml` of your own over it, in the `volumes` of the fylr container:
+
+```yaml
+- "/srv/fylr/config/fylr/imagemagick-policy.xml:/etc/ImageMagick-7/policy.xml:ro"
+```
+
+A self-installation has the policy of its ImageMagick package.
+
 ### Troubleshooting
 
 [fylr log messages that can be ignored](../symptom-and-solution/log-messages-that-can-be-ignored.md)
+
+[Waiting for a database lock](../symptom-and-solution/waiting-for-a-database-lock.md), for a start that does not finish

@@ -88,6 +88,8 @@ The checkbox field allows you to select or deselect an option. This field is typ
 
 A simple link field allows you to choose records from a list (such as persons, locations and keywords) to link to the record. You can either enter the text directly and wait for the suggestions to choose from, or you can open the whole list by clicking on the 3-dot-menu on the right of the field to access the search. There you can use the fulltext and expert search and all other search options to navigate the list and choose the record(s) you want to add by selecting it and clicking "Select".
 
+**From version 6.36.0** the suggestions list the records whose own name matches your input first (for example the keyword `Technique`), whole words before parts of words, then the records that match only through the name of an entry above them or of a record they link (for example the keywords below `Not technique`), by name.
+
 Once a record was selected, you can change or remove this record by clicking on the 3-dot-menu again and either click on "Search" to link another record or click on "Remove" to remove the record from the field (the record will not be deleted from the list).
 
 Depending on your permissions, you can add, modify or delete records from the list.

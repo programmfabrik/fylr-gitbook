@@ -10,6 +10,12 @@ Since fylr 6.35, a backup downloads without a session: `GET /system/backup/list`
 [fylr-openapi.yml](../../../../.gitbook/assets/fylr-openapi.yml)
 {% endopenapi %}
 
+### `GET /system/legal` — Get the license and the third-party attribution
+
+{% openapi src="../../../../.gitbook/assets/fylr-openapi.yml" path="/system/legal" method="get" %}
+[fylr-openapi.yml](../../../../.gitbook/assets/fylr-openapi.yml)
+{% endopenapi %}
+
 ### `GET /system/errortest` — Trigger a test error (for error-handling validation).
 
 {% openapi src="../../../../.gitbook/assets/fylr-openapi.yml" path="/system/errortest" method="get" %}

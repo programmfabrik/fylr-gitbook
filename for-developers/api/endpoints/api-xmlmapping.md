@@ -1,6 +1,6 @@
 # /api/v1/xmlmapping
 
-Manage XML import/export **mappings** — transformations between fylr objects and external XML formats (METS/MODS, LIDO, custom profiles, ...). A mapping pairs an XML profile with field-level bindings; profiles describe the structure of the external XML.
+XML **profiles** and the **mappings** built from them. A profile is a template shipped with **fylr** (Dublin Core, TYPO3 metadata, exiftool metadata export and import); a mapping binds the fields of one profile to fields of the datamodel.
 
 ### `GET /xmlmapping/list` — List all profiles with the mappings built from each.
 

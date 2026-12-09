@@ -6,6 +6,8 @@ When typing a word into the search field, you get suggestions where you can pick
 
 <table><thead><tr><th width="218.359375">OPTION</th><th>EXPLANATION</th></tr></thead><tbody><tr><td>Fulltext</td><td>Automatically adds wildcards left and right. Example: <code>*turm*</code></td></tr><tr><td>Exact Match</td><td>A case-sensitive search that only finds records where the whole value of a field match. Example: <code>`Fernsehturm`</code></td></tr><tr><td>Word Suggestions</td><td>Shows words from the index and searches without wildcards. Example: <code>'Berlin'</code></td></tr><tr><td>Lists</td><td>Shows entries from lists, vocabularies and thesauri.</td></tr></tbody></table>
 
+**From version 6.36.0** the lists share the places for their entries: a list with many matching entries no longer fills them all, and the places one list cannot fill go to the others. Entries whose own name contains the typed text come before entries which match only through an entry above them or a record they link, e.g. the keyword `Technique` before the keywords below `Not technique` when typing `technique`. Within both, entries which contain the typed text as a whole word come first, e.g. `Halle (Saale)` before `Hallesche Straße` when typing `halle`. An entry of a hierarchical list is also offered when records are linked only to entries below it; picking it finds those records.
+
 ### Searching for a Specific Word
 
 #### Case Sensitivity
@@ -24,6 +26,8 @@ A case-sensitive search is only possible with the exact search (see below).
 The **word search** allows you to search for **exact word matches** across all searchable fields. The search is **not case-sensitive** and finds records where the specified word appears **anywhere within a text**, as long as it matches the complete word.
 
 You can select a word directly from the **autocomplete suggestions**, or you can manually enter a word by enclosing it in **single quotes**, for example `'automobile'`. Using single quotes ensures that the term is treated as a whole word rather than part of a longer string.
+
+**From version 6.36.0** a record also has the words of the records it links, as far as its full-text search finds them: the name a linked record is shown with, and the names of the entries above it in a hierarchical list. The word suggestions offer these words for the record, e.g. `mainz` for an object linked to the place Mainz, and picking one finds the records linking it.
 
 #### Exact Search
 
@@ -184,7 +188,8 @@ When you type in the search field, the suggestion drop-down also offers entries 
 * **Main search:** only linked object types that are _not themselves part of the main search_ are suggested. Object types that are in the main search are not offered as list suggestions there; you reach their records through the normal search results.
 * **In "Lists":** every linked object type is suggested, except the object type you are searching in itself.
 * The suggestions have a limited number of slots, **shared across all linked object types**, so a single list with very many values no longer fills every slot.
-* **Whole-word matches rank first:** a value that matches your input as a whole word (for example `Halle`) is offered before one where it only appears inside a longer value (for example `Hallesche Straße`).
+* **Own names rank first:** an entry whose own name matches your input (for example the keyword `Technique`) is offered before entries that match only through the name of an entry above them or of a record they link (for example the keywords below `Not technique`).
+* **Whole-word matches rank next**, within both of these: a value that matches your input as a whole word (for example `Halle`) is offered before one where it only appears inside a longer value (for example `Hallesche Straße`).
 
 ## Others
 

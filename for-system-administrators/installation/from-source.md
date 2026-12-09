@@ -126,11 +126,15 @@ default-jre-headless                       # java (Tika, Saxon-HE 12 from Maven 
 graphviz chromium                          # dot; HTML->PDF (PDF Creator plugin)
 nodejs python3                             # plugin runtimes
 postgresql-client-18                       # pg_dump / psql (backup & restore)
-ttf-mscorefonts-installer fontconfig       # rendering fonts
+fontconfig fonts-liberation               # rendering fonts (Debian 12: fonts-liberation2),
+fonts-crosextra-carlito                    #   see Fonts below
+fonts-crosextra-caladea
 ca-certificates tzdata-legacy
 ```
 
-Extra Python modules used by some plugins (`python3-requests`, `python3-requests-oauthlib`, `python3-opencv`, `python3-cssselect`, `python3-tinycss2`, …) are installed with `pip3`.
+Fonts: the image has no Microsoft fonts. It has free fonts with the same metrics instead, which fontconfig puts in for the Microsoft ones: Liberation (Liberation 2) for Arial, Times New Roman and Courier New, Carlito for Calibri, Caladea for Cambria. See [Fonts](./#fonts).
+
+Extra Python modules used by some plugins (`python3-requests`, `python3-requests-oauthlib`, `python3-numpy`, `python3-opencv`, `python3-cssselect`, `python3-tinycss2`, …) are installed with `pip3`.
 
 mutool has to be built with ICC color management, or CMYK PDFs render with oversaturated colors. Debian's and Ubuntu's `mupdf-tools` are built without it, so the Docker image builds mutool from source, and so does this:
 

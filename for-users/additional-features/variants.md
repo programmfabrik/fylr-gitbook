@@ -66,6 +66,8 @@ To add, remove or reorder the variants of a file field:
 Saving a record does not re-upload files that were already there; only the
 variants you added or replaced are processed.
 
+From fylr **6.36.0** you can also save a cropped or resized image as a variant straight from the download dialog, see [Saving a rendition as a file variant](custom-renditions-and-crop-tool.md#saving-a-rendition-as-a-file-variant).
+
 ## Matching files by name during upload
 
 When you upload several files at once, fylr can decide **on its own** whether a
@@ -123,6 +125,17 @@ in the player's CC menu (here `en` and `de`).
 The manual route in the [section above](#add-the-subtitle-to-an-existing-video)
 works with any filename; only the automatic on-upload matching depends on the
 `--<label>.vtt` naming.
+
+### Subtitles in IIIF viewers
+
+**From version 6.36.0** the IIIF manifest of the record lists the subtitle
+tracks of its video, so a IIIF viewer such as Clover offers them too, with the
+same track label as the player. A label that is a language code (`de`, `en`,
+`deu`) also tells the viewer the track's language. A IIIF viewer reads the
+manifest through a deep link, so it gets a subtitle only when the deep link
+rights include the original of sidecar files (*View Versions* → *Sidecar* →
+*Original*, `sidecar.original`), the file class of a `.vtt`. This right opens
+the subtitles and no other files.
 
 ## Feature overview
 

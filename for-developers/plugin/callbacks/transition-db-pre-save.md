@@ -65,7 +65,7 @@ The [response rules](db-pre-save.md#the-response) are the same: echo `_callback_
 
 ## Base fields only saves
 
-From **fylr 6.35.0**, transitions also run for saves with `base_fields_only=1`, which [skip the `db_pre_save` steps](db-pre-save.md#base-fields-only-saves). A transition callback is therefore the plugin hook for tag and pool changes made with **Add tags to object** in the fylr frontend or with a group edit that changes only tags or pool. In these saves:
+From **fylr 6.35.0**, transitions also run for saves with `base_fields_only=1`: tag and pool changes made with **Add tags to object** in the fylr frontend or with a group edit that changes only tags or pool. A plugin's own `db_pre_save` steps run there only when they [opt in](db-pre-save.md#base-fields-only-saves). In these saves:
 
 * `info.base_fields_only` is `true`.
 * The objecttype key of each object and of its `_current` holds only `_id`, `_version` and `_pool`. The system data such as `_tags`, `_comment` and `_standard` is present; field values are not loaded and not sent.
@@ -76,6 +76,8 @@ Setting field values in reaction to such a change needs a separate, regular save
 ## Errors
 
 An [error returned by the callback](contract.md#errors) **rejects the save** — the transition acts as a gate. A plugin-authored API error (code, parameters, statuscode) is passed to the client verbatim, so the frontend can show a localized message explaining _why_ the workflow rejected the object; any other failure surfaces as the generic `DbPreSaveFailed` error naming the plugin.
+
+A matching transition whose action cannot run although its plugin is enabled in the plugin manager rejects the save too, with `TransitionActionUnavailable`: the license does not permit the plugin, its files have not arrived, or it no longer has the callback. The action of a plugin that the admin switched off in the plugin manager, or removed, is skipped and logged.
 
 ## Example
 
