@@ -224,7 +224,8 @@ LEGAL_PAGES = [
 ]
 LEGAL_SBOM_PAGE = 'sbom.md'
 LEGAL_SBOMS = [
-    ('sbom_image.cdx.json', 'the container image: fylr, the programs it runs and the packages of its operating system'),
+    ('sbom_image.cdx.json', 'the container image fylr/fylr: fylr, the programs it runs and the packages of its operating system'),
+    ('sbom_image_fylr-server.cdx.json', 'the container image fylr/fylr-server: fylr and the packages of its operating system, without the programs of fylr/fylr'),
     ('sbom_binary.cdx.json', 'the downloads: the fylr binary with what it links, and the web frontend inside it'),
 ]
 
@@ -307,7 +308,7 @@ def put_legal(tag, published, release_page, texts, downloads):
             'in CycloneDX 1.6 (JSON), which security scanners such as Trivy or Grype read. The ones of {}:\n\n').format(tag)
         for name, url, what in downloads:
             md += '* [{}]({}): {}.\n'.format(name, url, what)
-        md += '\nReleases before fylr 6.36 have no SBOM. From 6.36 on, the page of each release under [Releases](../releases/README.md) lists its two SBOMs among its downloads.\n'
+        md += '\nReleases before fylr 6.36 have no SBOM. From 6.36 on, the page of each release under [Releases](../releases/README.md) lists its SBOMs among its downloads.\n'
         pages.append((LEGAL_SBOM_PAGE, md))
     for page, md in pages:
         with open(os.path.join(LEGAL_DIR, page), 'w') as f:
