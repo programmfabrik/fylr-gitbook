@@ -15,6 +15,8 @@ In the search result you can also use the **right click** on single records or o
 
 When dragging records from one collection to another, you can choose if the records should be **copied** to the other collection (and remain in the opened collection) or **moved** to the other collection (and be removed from the collection you're currently viewing).
 
+To gather records with a single key while you go through a search result, the detail or the fullscreen, use the [**Quick Collection**](quick-collection.md) (from fylr 6.36.0).
+
 To view the content of a **collection** side by side with the **search result**, open the collection and then click on the **little icon** on the upper right next to the "X". Click the same icon again, to close the split view. Click on the "**X**" or the name of the collection in the quick access to **close** the collection.
 
 

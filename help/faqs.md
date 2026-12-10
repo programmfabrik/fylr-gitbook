@@ -28,6 +28,8 @@ Action keys:
 
 The user account needs the permissions to execute the underlying function.
 
+The shortcuts of the Quick Collection (**B**, **Shift + B**, **Alt + B**, **Ctrl + Alt + B**) are listed on its [page](../for-users/quick-access/quick-collection.md#keyboard-shortcuts).
+
 </details>
 
 ## Upload
