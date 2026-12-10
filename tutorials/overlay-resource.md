@@ -4,11 +4,15 @@ description: How to overwrite files that are compiled into fylr
 
 # Overlay Resource
 
+{% hint style="warning" %}
+An overlaid file replaces the compiled-in file as a whole, and it stays as it is when fylr is updated. After every update, make your change again in the file of the new version, see [After every update of fylr](#after-every-update-of-fylr). An outdated copy of a cookbook can keep fylr from starting.
+{% endhint %}
+
 ## Example 1: resource filesystem
 
-Assume that you want to increase the timeout for re-sizing video assets form one hour to two hours.
+Assume that you want to change the cookbook of the video recipes, the compiled-in file `baseconfig/fas/cookbooks/video.yml`.
 
-This is done in the compiled-in file `baseconfig/fas/cookbooks/video.yml`.
+Check first whether a recipe option does it: options are set per version in the [Recipe Configuration](../for-administrators/readme/file-worker/preview-configuration.md#recipe-configuration) of the file worker and need no overlay. The time limits of the video recipes, for example, are the option `timeout` (`12h` for `resize`, `10m` for `thumbnail`, `1h` for `pages`), so a longer time limit for videos needs no overlay of `video.yml`.
 
 ### Extract original file
 
@@ -22,7 +26,7 @@ This command will extract the compiled-in file `video.yml` even if that is alrea
 
 ### Prepare replacement
 
-Find `timeoutSec: 3600` in the extracted file `video.yml` and and change it to `7200`.
+Make your change in the extracted file `video.yml`.
 
 Create the directory structure: (in `/srv/fylr`, taken from the [recommended Linux installation](../for-system-administrators/installation/linux-docker-compose/))
 
@@ -58,8 +62,8 @@ docker compose exec fylr /fylr/bin/fylr resources -c /fylr/config/fylr.yml --fs=
 |                       PATH                       |   SIZE   |        SOURCE        |
 +--------------------------------------------------+----------+----------------------+
 ...
-| baseconfig/fas/cookbooks/video.yml               |   4.4 kB |              overlay |
-| baseconfig/fas/cookbooks/audio.yml               |   3.0 kB |                embed |
+| baseconfig/fas/cookbooks/video.yml               |  30.4 kB |              overlay |
+| baseconfig/fas/cookbooks/audio.yml               |  21.2 kB |                embed |
 ...
 ```
 
@@ -74,6 +78,22 @@ docker exec fylr /fylr/bin/fylr resources -c /fylr/config/fylr.yml --fs=fylr.res
 ```
 
 (... with this example command, the file contents is shown as output, due to `--copy=-`, and not saved anywhere)
+
+### After every update of fylr
+
+The overlaid `video.yml` stays the copy of the version it was extracted from, while the compiled-in `video.yml` changes with fylr. After every update:
+
+1. Extract the compiled-in file of the new version, with the command of [Extract original file](#extract-original-file). Without `-c`, it ignores the overlay.
+2. Make your change in it again. Do not copy the old file back.
+3. Replace the overlaid file with it and restart fylr.
+
+If you no longer need the change, remove the file from the overlay directory instead, or the line `resources:` from `fylr.yml` if the directory holds nothing else.
+
+A cookbook copied from an older version can lack a recipe that the produce configuration of the new version uses. A `video.yml` extracted before fylr 6.35.0 lacks the recipe `videoconverter:pages`, which the default produce configuration uses for videos from 6.35.0 on. With such a copy, fylr 6.36.0 can fail to start on an instance that runs the default produce configuration, and its log shows:
+
+```
+Produce config for class "video" and version "pages" uses an unknown recipe "videoconverter:pages"
+```
 
 ## Example 2: web filesystem
 
