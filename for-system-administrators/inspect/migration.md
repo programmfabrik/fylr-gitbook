@@ -47,7 +47,7 @@ See also: [Backup Parameters](../migration/backup.md#parameters)
 
 * Select the batch size for GET requests
 * Choose between: `10`, `25`, `50`, `100`, `500`, `1000`
-* This sets `--chunk`
+* This sets `--chunk-size`
 
 #### Include object history
 
@@ -120,16 +120,32 @@ Only use this option if you can trust the remote server!
   * A previous backup process is continued
   * This sets `--continue`
 
+#### Email
+
+* Comma separated list of email addresses
+* After the backup has finished, an email is sent to these addresses, with the status (done or the error), the command that was run and a link to the status page of the backup
+* The field is disabled if no email server is configured in the base config
+* This is not a parameter of `fylr backup`, the email is sent by the **fylr** server that runs the command
+
+#### Max Parallel
+
+* Number of parallel workers for the backup
+* Choose between: _All CPUs_ (the default), `1`, `2`, `4`, `8`, `12`, `16`, `24`, `32`, `48`
+  * _All CPUs_ uses as many workers as the server that runs **fylr** has CPUs; the form shows this number in brackets
+* More workers put more load on the source instance. Use half or less of the available CPUs, so that the source instance stays usable during the backup
+* This sets [`--max-parallel`](../migration/backup.md#max-parallel), _All CPUs_ sets `--max-parallel 0`
+
+{% hint style="info" %}
+The form preselects _All CPUs_. The command line `fylr backup` uses `--max-parallel 1` if the parameter is not given.
+{% endhint %}
+
 ### Fixed parameters
 
 The following parameters are set in the background:
 
 ```
-  --size 1000                \
-  --limit 0                  \
   --compression 9            \
-  --log 'example/backup.log' \
-  --purge
+  --log 'example/backup.log'
 ```
 
 ### Progress
@@ -228,7 +244,7 @@ This sets `--file-url-expire-days <days>`
 
 * Select the batch size for POST requests
 * Choose between: `10`, `25`, `50`, `100`, `500`, `1000`
-* This sets `--chunk`
+* This sets `--chunk-size`
 
 #### Include Password
 
@@ -279,6 +295,25 @@ This parameter is available in fylr from version **v6.14.0**.
 Only use this option if you can trust the remote server!
 {% endhint %}
 
+#### Email
+
+* Comma separated list of email addresses
+* After the restore has finished, an email is sent to these addresses, with the status (done or the error), the command that was run and a link to the status page of the backup
+* The field is disabled if no email server is configured in the base config
+* This is not a parameter of `fylr restore`, the email is sent by the **fylr** server that runs the command
+
+#### Max Parallel
+
+* Number of parallel workers for the restore
+* Choose between: _All CPUs_ (the default), `1`, `2`, `4`, `8`, `12`, `16`, `24`, `32`, `48`
+  * _All CPUs_ uses as many workers as the server that runs **fylr** has CPUs; the form shows this number in brackets
+* More workers put more load on the target instance. Use fewer workers than the target has CPUs
+* This sets [`--max-parallel`](../migration/restore.md#max-parallel), _All CPUs_ sets `--max-parallel 0`
+
+{% hint style="info" %}
+The form preselects _All CPUs_. The command line `fylr restore` uses `--max-parallel 1` if the parameter is not given.
+{% endhint %}
+
 #### Purge or Continue
 
 * **Purge**
@@ -302,20 +337,18 @@ See also: [Best Practice > Restoring with and without purge](../migration/best-p
 The following parameters are set in the background:
 
 ```
-  --chunk 1000                      \
-  --limit 0                         \
-  --skip-constraints                \
-  --max-parallel-upload-files 4     \
-  --upload-ignore-files-with-errors \
-  --timeout-min 15                  \
-  --log 'example/restore.log'       \
-  --purge
+  --skip-constraints              \
+  --max-parallel-upload-files 1   \
+  --timeout-min 15                \
+  --log 'example/restore.log'
 ```
+
+`--upload-ignore-files-with-errors` depends on the _File Mode_: it is set to `true` for `put`, and to `false` for all other modes.
 
 ### Progress
 
 Click on **Restore** to start the restoring process in the background.
 
-Confirm the message _This will destroy all data on "http://target.fylr.xyz"!_. Be sure you want to **delete all data and the complete datamodel** on the target instance. The restore process is always performed with `--purge`.
+If _Purge or Continue_ is set to **Purge**, confirm the message _This will destroy all data on "http://target.fylr.xyz"!_. Be sure you want to **delete all data and the complete datamodel** on the target instance. With **Continue** or **No Purge** there is no confirmation, and the target instance is not purged.
 
 The progress of the restore is the shown in a new page where you can see the log. You also access this page directly under `<fylr url>/inspect/migration/<backup name>`, so in this example under `<fylr url>/inspect/migration/example`.
