@@ -181,6 +181,7 @@
   * [Exporting](for-users/download-and-export/exporting.md)
 * [Quick Access](for-users/quick-access/README.md)
   * [Collections (& Presentations)](for-users/quick-access/collections-and-presentations.md)
+  * [Quick Collection](for-users/quick-access/quick-collection.md)
   * [Saved Searches (& Lists)](for-users/quick-access/saved-searches-and-lists.md)
 * [Lists](for-users/lists.md)
 * [Additional Features](for-users/additional-features/README.md)

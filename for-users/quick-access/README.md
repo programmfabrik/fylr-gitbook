@@ -9,11 +9,11 @@ description: >-
 
 ## Access
 
-The quick access is available for every user with the system right "**Access to collections only**" or "**Access to search**". To be able to create collections the user needs the system right "**Manage own collections**" and to be able to save search requests the system right "**Saved Searches**".
+The quick access is available for every user with the system right "**Access Quick Access Only (No Search)**" or "**Access Search**". To be able to create collections the user needs the option "**Create Collections**" of "**Access Search**" and to be able to save search requests the option "**Saved Searches**" of "**Frontend features**".
 
 ## Structure
 
-The quick access is divided into "[**Collections**](collections-and-presentations.md)" (which includes "**My Collections**" and "**Shared Collections**") and "[**Searches**](saved-searches-and-lists.md)" (which includes "**Saved Searches**" and **lists** that were enabled for the quick access).
+The quick access is divided into "[**Collections**](collections-and-presentations.md)" (which includes the "[**Quick Collection**](quick-collection.md)", "**My Collections**" and "**Shared Collections**") and "[**Searches**](saved-searches-and-lists.md)" (which includes "**Saved Searches**" and **lists** that were enabled for the quick access).
 
 ## Filter
 
