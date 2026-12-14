@@ -122,8 +122,10 @@ Stop outputting log messages with `Ctrl`-`c` if seen enough
       - "/srv/fylr/postgres:/var/lib/postgresql/data"
       - "/srv/fylr/sqlbackups:/mnt"
     command: >
+      -c shared_buffers=2GB
+      -c effective_cache_size=6GB
       -c work_mem=64MB
-      -c maintenance_work_mem=32MB
+      -c maintenance_work_mem=256MB
       -c max_wal_size=512MB
       -c max_connections=100
     networks:

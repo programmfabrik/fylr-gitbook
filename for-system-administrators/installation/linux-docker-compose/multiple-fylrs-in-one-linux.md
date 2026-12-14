@@ -51,6 +51,8 @@ curl https://raw.githubusercontent.com/programmfabrik/fylr-gitbook/main/_assets/
 
 Replace all strings that have `EXAMPLE` in it. E.g. with vim: `vim docker-compose.yml`
 
+The file starts the one PostgreSQL that all fylrs share with memory settings for a host with 16 GB of RAM. With more RAM, raise them as described in [PostgreSQL memory settings](./#postgresql-memory-settings).
+
 Download all software and start the indexer and SQL database service:
 
 ```

@@ -14,7 +14,7 @@ How to install fylr on a linux server via docker compose
 
 ### Hardware
 
-* 16 GB of RAM to get going. Add memory if you need to answer more than a few simultaneous requests, or to generate more than a few preview images simultaneously.
+* 16 GB of RAM to get going. Add memory if you need to answer more than a few simultaneous requests, or to generate more than a few preview images simultaneously. With more than 16 GB, also raise the [memory settings of PostgreSQL](#postgresql-memory-settings).
 * Start with 4 CPU cores and then adjust to your use case.
 * amd64 Architecture, for this method.
 *   **Storage**
@@ -174,6 +174,68 @@ When `maintain` cannot get the release record, the tag has none, or the registry
 * To go back to an older release on purpose: `MAINTAIN_ALLOW_DOWNGRADE=1 /srv/fylr/maintain update`.
 
 The script does not update itself. A release can need a newer `maintain` than the one you have. Then the script stops updating fylr and says in the mail of the cron job, and at every call, that it is deprecated. Download the current script as shown above; your settings in `/etc/default/fylr` stay.
+
+## PostgreSQL memory settings
+
+The `docker-compose.yml` above starts PostgreSQL with memory settings for a host with 16 GB of RAM, on which PostgreSQL shares the memory with OpenSearch and fylr:
+
+```
+-c shared_buffers=2GB
+-c effective_cache_size=6GB
+-c work_mem=64MB
+-c maintenance_work_mem=256MB
+```
+
+PostgreSQL does not adapt these values to the host. If the `command` of the `postgresql` service in your `docker-compose.yml` has no line for `shared_buffers`, PostgreSQL runs with 128 MB, whatever the size of the host and of the database. Add the lines above then.
+
+### Values for a larger host
+
+| Setting                | Meaning                                                                                                                                                                              | Value                                                                                                                                         |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `shared_buffers`       | The memory PostgreSQL reserves as its own cache of tables and indexes.                                                                                                               | About 1/8 of the RAM, as long as PostgreSQL shares the host with OpenSearch and fylr. On a host that runs PostgreSQL only: 1/4 of the RAM.    |
+| `effective_cache_size` | The size of the cache the query planner assumes for a query: `shared_buffers` plus the file cache of the operating system. It reserves no memory.                                    | About three times `shared_buffers`.                                                                                                           |
+| `maintenance_work_mem` | The most memory one maintenance operation uses, such as `VACUUM`, `CREATE INDEX` or the restore of a dump. Each of the up to three autovacuum workers may use as much.               | 256 MB with 16 GB of RAM, 512 MB with 32 GB, 1 GB from 64 GB.                                                                                  |
+| `work_mem`             | The most memory one sort or hash step of a query uses before it writes temporary files. One query can have several such steps, and every connection runs queries of its own.         | Stays at 64 MB.                                                                                                                               |
+
+For example:
+
+| RAM of the host | `shared_buffers` | `effective_cache_size` | `maintenance_work_mem` |
+| --------------- | ---------------- | ---------------------- | ---------------------- |
+| 16 GB           | `2GB`            | `6GB`                  | `256MB`                |
+| 32 GB           | `4GB`            | `12GB`                 | `512MB`                |
+| 64 GB           | `8GB`            | `24GB`                 | `1GB`                  |
+
+`docker-compose.yml` does not set `random_page_cost`, because the right value depends on the storage. PostgreSQL's default is 4, which fits hard disks. If the database is on SSD or NVMe storage, add `-c random_page_cost=1.1`: the query planner then uses an index more often.
+
+### Change the values
+
+Edit the lines in the `command` of the `postgresql` service in `docker-compose.yml`. PostgreSQL reads them when it starts, and `shared_buffers` cannot be changed while PostgreSQL runs. Stop fylr, let docker compose create the PostgreSQL container again with the new values, and start fylr:
+
+```bash
+docker compose stop fylr
+docker compose up -d postgresql
+docker compose start fylr
+```
+
+A value in `docker-compose.yml` wins over the same setting in `postgresql.conf` and over `ALTER SYSTEM`, so change these settings here and not in the database.
+
+### Check the active values
+
+```bash
+docker exec postgresql psql -U fylr -c "SELECT name, current_setting(name) AS value, source FROM pg_settings WHERE name IN ('shared_buffers', 'effective_cache_size', 'maintenance_work_mem', 'work_mem', 'random_page_cost') ORDER BY name"
+```
+
+```
+         name         | value |    source
+----------------------+-------+--------------
+ effective_cache_size | 6GB   | command line
+ maintenance_work_mem | 256MB | command line
+ random_page_cost     | 4     | default
+ shared_buffers       | 2GB   | command line
+ work_mem             | 64MB  | command line
+```
+
+`source` is `command line` for a value that comes from `docker-compose.yml`.
 
 ## Keep log messages
 

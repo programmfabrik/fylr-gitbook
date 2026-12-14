@@ -36,9 +36,13 @@ services:
     volumes:
       - "/srv/fylr/postgres:/var/lib/postgresql/data"
       - "/srv/fylr/sqlbackups:/mnt"
+    # Memory settings for a host with 16 GB of RAM. With more RAM, raise them:
+    # https://docs.fylr.io/for-system-administrators/installation/linux-docker-compose#postgresql-memory-settings
     command: >
+      -c shared_buffers=2GB
+      -c effective_cache_size=6GB
       -c work_mem=64MB
-      -c maintenance_work_mem=32MB
+      -c maintenance_work_mem=256MB
       -c max_wal_size=512MB
       -c max_connections=100
     networks:
