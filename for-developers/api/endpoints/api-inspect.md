@@ -140,7 +140,7 @@ The API panel cannot show this path, as `sid:` and the parameter share a segment
 [fylr-openapi.yml](../../../.gitbook/assets/fylr-openapi.yml)
 {% endopenapi %}
 
-### `GET /inspect/sqlquery/` — Run an SQL query (debug builds only).
+### `GET /inspect/sqlquery/` — Run a read-only SQL query (only when enabled).
 
 {% openapi src="../../../.gitbook/assets/fylr-openapi.yml" path="/inspect/sqlquery/" method="get" %}
 [fylr-openapi.yml](../../../.gitbook/assets/fylr-openapi.yml)

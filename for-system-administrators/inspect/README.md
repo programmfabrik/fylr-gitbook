@@ -76,14 +76,14 @@ Each tool is a page under `/inspect/<tool>/`. The ones with settings or actions 
 | `system`      | reindex, purge, janitor, queues, execserver, topology, backups, locations, console, status | [System](system.md)                         |
 | `migration`   | backup & restore in the browser                                                  | [Migration](migration.md)                   |
 | `recalcterms` | rebuild the suggestion term list                                                 | [Term Recalculation](term-recalculation.md) |
-| `sqlquery`    | an arbitrary-SQL console (only when enabled)                                     | [SQL Query](sql-query.md)                   |
+| `sqlquery`    | a read-only SQL console (only when enabled)                                      | [SQL Query](sql-query.md)                   |
 | `license`     | license info and the expiration-mail simulator                                   | [License](license.md)                       |
 | `pages`       | render page / email templates                                                    | [Pages](pages.md)                           |
 | `apidocs`     | the rendered API docs and the OpenAPI spec                                       | [API Documentation](api-documentation.md)   |
 
 ## Read-only vs mutating
 
-Most /inspect routes are **read-only** dumps. The ones that change state are the System actions (`purge`, `reindex`), Term Recalculation, Migration (backup / restore), the email test send, and the SQL Query console; each is called out on its page. Before fylr 6.36.0 the backend port serves them without authentication, which is why it has to stay private there.
+Most /inspect routes are **read-only** dumps. The ones that change state are the System actions (`purge`, `reindex`), Term Recalculation, Migration (backup / restore) and the email test send; each is called out on its page. Before fylr 6.36.0 the backend port serves them without authentication, which is why it has to stay private there. The SQL Query console runs its queries in a read-only transaction, but reads all of fylr's data.
 
 ## See also
 

@@ -225,11 +225,16 @@ fylr:
     # The indices visible there are not limited to those associated
     # to the fylr instance.
     inspectEnableElasticIndices: false
-    # Enables the /inspect/sqlquery/ utility that lets an inspect-authenticated
-    # user run arbitrary read-only SELECT queries against the configured
-    # database. Powerful but unrestricted within the DB user's privileges, so
-    # it's off by default. Only enable on developer / debug instances and make
-    # sure the fylr DB user is not a Postgres superuser.
+    # Enables the SQL console /inspect/sqlquery/: users with system.root (and
+    # whoever has the backend secret, on the backend port) run any query that
+    # fits into a read-only transaction. It runs as the database user of
+    # db.dsn and reads everything that user may read: all of fylr's data, and
+    # for a PostgreSQL superuser more, such as files on the database server.
+    # Enable it only to diagnose a problem and switch it off afterwards, with a
+    # database user that is not a superuser; to check the user:
+    #   SELECT rolsuper FROM pg_roles WHERE rolname = '<user of db.dsn>';
+    # The PostgreSQL container of the docker-compose installation creates its
+    # POSTGRES_USER as a superuser.
     inspectEnableSqlQuery: false
     # Show environment on /inspect/ home page.
     inspectShowEnvironment: false
