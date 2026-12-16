@@ -16,11 +16,11 @@ Permissions in a **fylr instance**
 * to enable plugins (required system right: _"Access plugin manager"_)
 * to download the images you want to use in TYPO3 (required during [#usage](typo3-plugin.md#usage "mention"))
 
-The TYPO3 plugin is shipped by default with each fylr instance, the plugin must be enabled before usage.
+Since fylr **6.35.0** the TYPO3 plugin no longer ships with fylr. It is a **licensed** plugin (`fylr-plugin-typo3`) in the [marketplace](../../for-administrators/plugin-manager/#plugin-marketplace): install it in the plugin manager with the **plus** button. Your fylr license has to grant it before it can be enabled, see [License management](../../license-management.md).
 
 #### fylr setup
 
-1. In the plugin manager of fylr, find the TYPO3 plugin, `enable` the plugin and `Save`.\
+1. In the plugin manager of fylr, install the TYPO3 plugin from the marketplace, `enable` it and `Save`.\
    ![](<../../.gitbook/assets/image (9).png>)
 2. In the plugin configuration, enable `Activate API` and click `Save`.\
    The configuration can be found in the plugin manager and the base config plugin section.\
