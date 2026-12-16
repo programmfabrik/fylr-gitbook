@@ -16,7 +16,7 @@ Permissions in a **fylr instance**
 * to enable plugins (required system right: _"Access plugin manager"_)
 * to download the images you want to use in TYPO3 (required during [#usage](typo3-plugin.md#usage "mention"))
 
-Since fylr **6.35.0** the TYPO3 plugin no longer ships with fylr. It is a **licensed** plugin (`fylr-plugin-typo3`) in the [marketplace](../../for-administrators/plugin-manager/#plugin-marketplace): install it in the plugin manager with the **plus** button. Your fylr license has to grant it before it can be enabled, see [License management](../../license-management.md).
+Since fylr **6.34.0** the TYPO3 plugin no longer ships with fylr. It is a **licensed** plugin (`fylr-plugin-typo3`) in the [marketplace](../../for-administrators/plugin-manager/#plugin-marketplace): install it in the plugin manager with the **plus** button. From fylr **6.35.0** it runs only where your fylr license grants it, see [License management](../../license-management.md).
 
 #### fylr setup
 
