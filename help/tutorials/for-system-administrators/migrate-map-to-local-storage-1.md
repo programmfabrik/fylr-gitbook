@@ -211,6 +211,18 @@ https://easydb.example.com/eas/partitions-inline/1/ (for Originals)
 
 <summary>5.b Configure the locations</summary>
 
+Since fylr 6.36.0, a file location can only be created in a directory listed in `fylr.locations.allowedDirs`, or below one. Add the directories of the volumes from step 1.b to the `fylr+:` block of `/srv/fylr/config/fylr/fylr.yml` and restart fylr with `docker compose restart fylr` in `/srv/fylr`:
+
+```yaml
+fylr+:
+  locations+:
+    allowedDirs:
+      - "/mnt/orig_early"
+      - "/mnt/dest_early"
+```
+
+Add one entry per further easydb partition. Without it, saving the location fails with: *the directory "/mnt/orig_early" is not inside one of the directories listed in fylr.locations.allowedDirs.*
+
 Surf to **https://**&#x66;ylr.example.co&#x6D;**/locationmanager** (log in as root)
 
 Create the following two:
