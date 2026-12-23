@@ -12,7 +12,9 @@ Through your firewalls you probably sooner or later need access to:
 
 * https://docker.fylr.io (fylr core)
 * https://artifacts.opensearch.org (Analysis ICU plugin for OpenSearch)
-* https://github.io and https://github.com (fylr plugins)
+* https://github.com, \*.githubusercontent.com and https://programmfabrik.github.io (fylr plugins)
+* https://docs.google.com and \*.googleusercontent.com (plugin marketplace catalog)
+* https://pfcrm.programmfabrik.de (license updates)
 * https://auth.docker.io (indexer and PostgreSQL)
 * https://registry-1.docker.io (indexer and PostgreSQL)
 * https://index.docker.io (indexer and PostgreSQL)
@@ -21,3 +23,5 @@ Through your firewalls you probably sooner or later need access to:
 
 \
 ... and of course the **package sources** of the Linux distribution used on your server; for security updates, tools and operating system upgrades.
+
+What each host is used for: [Network Access](../network-access.md).

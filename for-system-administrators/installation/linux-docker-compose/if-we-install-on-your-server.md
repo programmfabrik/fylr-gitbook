@@ -35,7 +35,9 @@ If these criteria below are _not_ possible, we still have at least two alternati
     https://download.docker.com,\
     https://artifacts.opensearch.org and https://artifacts.elastic.co (indexer plugin),\
     https://raw.githubusercontent.com (tools and configuration templates),\
-    https://github.io and https://github.com (fylr plugins),\
+    https://github.com, \*.githubusercontent.com and https://programmfabrik.github.io (fylr plugins),\
+    https://docs.google.com and \*.googleusercontent.com (plugin marketplace catalog),\
+    https://pfcrm.programmfabrik.de (license updates),\
     for indexer and PostgreSQL:\
     https://auth.docker.io,\
     https://registry-1.docker.io,\
@@ -45,6 +47,7 @@ If these criteria below are _not_ possible, we still have at least two alternati
 
     \
     ... and of course the **package sources** of the Linux distribution used on your server; for security updates, tools and operating system upgrades.\
+    What each host is used for: [Network Access](../../network-access.md).\
     \
     **Optional**: Use of a proxy for these is possible, but will take longer to configure. Not tested for download of fylr plugins yet.
 

@@ -45,7 +45,7 @@ The migration runs once, when an instance on fylr 6.34 or older is upgraded to 6
 {% endhint %}
 
 {% hint style="warning" %}
-The downloads need **outbound HTTPS** to `github.com`, `*.githubusercontent.com` and `programmfabrik.github.io`. The plugin **marketplace** additionally reads its catalog from `docs.google.com` — see [Network access in restricted setups](../for-administrators/plugin-manager/#network-access-in-restricted-setups). If your instance cannot reach these hosts, see [Installations without internet access](disk-to-url-migration.md#installations-without-internet-access).
+The downloads need **outbound HTTPS** to `github.com`, `*.githubusercontent.com` and `programmfabrik.github.io`. The plugin **marketplace** additionally reads its catalog from `docs.google.com`, which redirects to `*.googleusercontent.com` — see [Network access in restricted setups](../for-administrators/plugin-manager/#network-access-in-restricted-setups). If your instance cannot reach these hosts, see [Installations without internet access](disk-to-url-migration.md#installations-without-internet-access).
 {% endhint %}
 
 {% hint style="info" %}
