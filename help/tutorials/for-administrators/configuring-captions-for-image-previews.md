@@ -8,10 +8,10 @@ In **fylr**, you can render dynamic captions directly onto **preview images**. C
 
 ## Preconditions
 
-Captions are applied to **watermarked renditions**. By default, every fylr instance includes a watermarked rendition, which can be found in the **Base Configuration > Fileworker**. Additional watermark versions can be added through the Fileworker, but it is important to ensure that any new versions are correctly marked as "**watermarked"** in the rendition configuration to enable captions.
+Captions are applied to **watermarked formats**. By default, every fylr instance includes a watermarked format, which can be found in the **Base Configuration > Fileworker**. Additional watermark formats can be added through the Fileworker, but it is important to ensure that any new formats are correctly marked as "**watermarked"** in the format configuration to enable captions.
 
 {% hint style="info" %}
-Since preview renditions must be generated, it is recommended to first test the settings using a small pool. This ensures that rendering is quick and avoids placing excessive load on the server while creating new renditions.
+Since preview formats must be generated, it is recommended to first test the settings using a small pool. This ensures that rendering is quick and avoids placing excessive load on the server while creating new formats.
 {% endhint %}
 
 ## Caption Configuration
@@ -36,7 +36,7 @@ You can also customize the appearance of captions using the following options:
 * **Overlay** – Determines whether the caption is rendered **on top of the image** or appended **below** it.
 
 {% hint style="warning" %}
-When you save a caption configuration, the system prompts you to **resync all affected records** (in the pool or object type) to create or update the renditions. It is **recommended to perform this immediately**. Resync can also be triggered later via **/inspect/files**.&#x20;
+When you save a caption configuration, the system prompts you to **resync all affected records** (in the pool or object type) to create or update the formats. It is **recommended to perform this immediately**. Resync can also be triggered later via **/inspect/files**.&#x20;
 {% endhint %}
 
 {% hint style="info" %}

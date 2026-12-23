@@ -20,9 +20,9 @@ When exporting CSV, Excel or XML files, you may want to include urls to the file
 
 For the original file you can choose from the following:
 
-<table><thead><tr><th width="251.4453125">OPTION</th><th>DESCRIPTION</th></tr></thead><tbody><tr><td>No</td><td>No URL will be exported.</td></tr><tr><td>Original</td><td>The URL of the original file will be exported.</td></tr><tr><td>Current Original</td><td>The URL of the preferred visible version of the file will be exported. For example, if you have rotated or cropped an image, this edited version is referred to as the "Current Original", while the unmodified file is referred to as the "Original". For files that have not been edited in fylr, the current original and the original are identical.</td></tr><tr><td>Original + Current Original</td><td>The URL of both the original file and the current original will be exported.</td></tr></tbody></table>
+<table><thead><tr><th width="251.4453125">OPTION</th><th>DESCRIPTION</th></tr></thead><tbody><tr><td>No</td><td>No URL will be exported.</td></tr><tr><td>Original</td><td>The URL of the original file will be exported.</td></tr><tr><td>Current Original</td><td>The URL of the file as it is currently shown will be exported. For example, if you have rotated or cropped an image, this edited image is referred to as the "Current Original", while the unmodified file is referred to as the "Original". For files that have not been edited in fylr, the current original and the original are identical.</td></tr><tr><td>Original + Current Original</td><td>The URL of both the original file and the current original will be exported.</td></tr></tbody></table>
 
-The groups "Small", "Medium" and "Huge" can contain no, one or multiple renditions. Please refer to your file worker settings to see which group contains which renditions.
+The groups "Small", "Medium" and "Huge" can contain no, one or multiple formats. Please refer to your file worker settings to see which group contains which formats.
 
 {% hint style="info" %}
 Please note that the **Deep Link User** must have the required permissions to access the referenced content. If the user lacks the necessary permissions, the deep link cannot be resolved and the server will return an **HTTP 403 (Forbidden)** response.

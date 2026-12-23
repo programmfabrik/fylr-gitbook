@@ -10,7 +10,7 @@ description: Other topics worth mentioning
 From fylr **6.35.0**.
 {% endhint %}
 
-A **spherical video or panoramic image** — one the server recognised as 360° media — opens in a built-in 360° viewer instead of the flat player: drag to look around (dragging left shows more of the right, as on the map), wheel to zoom, click a video to play or pause. Videos get the usual controls bar, and a select switches between the original and the produced renditions that keep the 360° marker; switching keeps the view and, for videos, the playback position.
+A **spherical video or panoramic image** — one the server recognised as 360° media — opens in a built-in 360° viewer instead of the flat player: drag to look around (dragging left shows more of the right, as on the map), wheel to zoom, click a video to play or pause. Videos get the usual controls bar, and a select switches between the original and the produced formats that keep the 360° marker; switching keeps the view and, for videos, the playback position.
 
 <figure><img src="../../.gitbook/assets/v6.35-viewer-360.jpg" alt="A panoramic image in the 360° viewer"><figcaption>A panoramic image in the 360° viewer</figcaption></figure>
 

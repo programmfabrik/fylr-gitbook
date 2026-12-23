@@ -181,7 +181,7 @@ C:\fylr\utils> .\magick.exe -list format | findstr /i heic
      HEIC  r--   High Efficiency Image Format (1.23.0)
 ```
 
-* **Writing** HEIC (a custom rendition, crop-tool file variant or produce request with `format=heic`, available since fylr 6.34.2) additionally needs a libheif with an HEVC encoder (x265). The official fylr docker image ships the `libheif-plugin-x265` package. The ImageMagick and libvips builds for Windows have no HEVC encoder: their libheif decodes HEIC, but encodes only AV1 (AVIF). The mode column of the HEIC line above tells: `rw+` writes HEIC, `r--` only reads it. fylr writes HEIC with [libvips](windows.md#libvips) first, which answers `heifsave: Unsupported compression`, and then with magick, which answers ``no encode delegate for this image format `HEIC'``. So fylr on Windows reads HEIC but does not write it.
+* **Writing** HEIC (a custom format, crop-tool file variant or produce request with `format=heic`, available since fylr 6.34.2) additionally needs a libheif with an HEVC encoder (x265). The official fylr docker image ships the `libheif-plugin-x265` package. The ImageMagick and libvips builds for Windows have no HEVC encoder: their libheif decodes HEIC, but encodes only AV1 (AVIF). The mode column of the HEIC line above tells: `rw+` writes HEIC, `r--` only reads it. fylr writes HEIC with [libvips](windows.md#libvips) first, which answers `heifsave: Unsupported compression`, and then with magick, which answers ``no encode delegate for this image format `HEIC'``. So fylr on Windows reads HEIC but does not write it.
 
 Hint from the [download page](https://imagemagick.org/script/download.php#windows):
 

@@ -17,19 +17,19 @@ Rough equivalences, each explained on its page:
 | Asset (file + metadata) | [Record](records-and-objecttypes.md) with a file field |
 | Related assets with duplicated metadata (front/back, detail shots) | One record holding several files ([variants or nested rows](files-and-assets.md)) |
 | Asset type, metadata schema | [Objecttype](records-and-objecttypes.md) in the [datamodel](the-datamodel.md) |
-| Derivatives, proxies, previews | [Renditions](files-and-assets.md) of an original |
+| Derivatives, proxies, previews | [Formats](files-and-assets.md) of an original |
 | Workspace, archive | [Pool](pools.md) tree — the permission container a record lives in |
 | Folder tree, category tree, taxonomy | [Hierarchical objecttype](hierarchies-and-polyhierarchies.md) the record links to |
 | Lightbox, basket, share set | [Collection](collections-and-publishing.md) |
 | Metadata form, view | [Mask](masks.md) |
 | Keywords, labels, flags | [Tags](tags-and-transitions.md) |
 
-One term is a known trap: in fylr, a **version** is a record's metadata version, not a file derivative. The derived files are renditions — see [Files and assets](files-and-assets.md).
+One term is a known trap: in fylr, a **version** is a record's metadata version, not a file derivative. The derived files are formats — see [Files and assets](files-and-assets.md).
 
 ## Read in this order
 
 1. **[Records and objecttypes](records-and-objecttypes.md)** — start here. What is a record? What is an objecttype? How do they relate?
-2. **[Files and assets](files-and-assets.md)** — files versus records; a file field holds variants; originals and renditions.
+2. **[Files and assets](files-and-assets.md)** — files versus records; a file field holds variants; originals and formats.
 3. **[The datamodel](the-datamodel.md)** — the schema for all your objecttypes. Versions, HEAD vs CURRENT, how changes are committed.
 4. **[Hierarchies and polyhierarchies](hierarchies-and-polyhierarchies.md)** — when objecttypes form trees; single-parent vs multiple-parent.
 5. **[Nested and reverse-nested tables](nested-and-reverse-nested.md)** — rows that live inside another record instead of standing on their own.

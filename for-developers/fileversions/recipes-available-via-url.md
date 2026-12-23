@@ -86,7 +86,7 @@ GET /api/v1/eas/download/{fileId}/{hash}/{version}&access_token={access_token}&r
 
 
 * `/inspect/files/{fileID}` lists the required fields
-* for `version` use a named rendition, like `original.mp3`
+* for `version` use a named format, like `original.mp3`
 * alternatively, download the record in the frontend and copy the according download URL in the browsers dev tools
 * use `&recipe=audioconverter:snippet` to use the recipe
 * and pass the `recipe_params` as URL encoded JSON (depending on request context this might not be required)

@@ -81,8 +81,8 @@ This parameter is available in fylr from version **6.34.0**.
 
 * A selector controlling how file bytes are stored in the backup:
   * _URLs only (do not pack)_ — only the file **URLs** are stored; the bytes are fetched from the source during the restore, so the source must stay reachable
-  * _Originals_ — pack each file's **original** bytes into the backup directory (`files/<id>/…`), making the backup self-contained and byte-for-byte; renditions are regenerated on the target during the restore
-  * _Originals + versions_ — also pack the renditions, so that a restore with _Copy file preview versions_ uploads them from the backup byte-identical instead of regenerating them
+  * _Originals_ — pack each file's **original** bytes into the backup directory (`files/<id>/…`), making the backup self-contained and byte-for-byte; formats are regenerated on the target during the restore
+  * _Originals + versions_ — also pack the formats, so that a restore with _Copy file preview versions_ uploads them from the backup byte-identical instead of regenerating them
 * Files kept on the remote (_leave_) are never packed; their real upstream URL is preserved instead
 * This sets [`--include-files`](../migration/backup.md#include-files)
 
@@ -211,7 +211,7 @@ See also: [Restore Parameters](../migration/restore.md#parameters)
 * This sets `--upload-versions`
 
 {% hint style="info" %}
-When you restore a backup that was made with **Include Files**, the packed original bytes are uploaded from the local backup directory automatically. Renditions still follow _Copy file preview versions_: enable it to upload them (from the backup if it was made with _Originals + versions_, otherwise from the source), leave it off to have the target regenerate them. For an _Originals_-only backup _Copy file preview versions_ cannot be used — the renditions are not packed.
+When you restore a backup that was made with **Include Files**, the packed original bytes are uploaded from the local backup directory automatically. Formats still follow _Copy file preview versions_: enable it to upload them (from the backup if it was made with _Originals + versions_, otherwise from the source), leave it off to have the target regenerate them. For an _Originals_-only backup _Copy file preview versions_ cannot be used — the formats are not packed.
 {% endhint %}
 
 #### Rename Versions
@@ -220,13 +220,13 @@ When you restore a backup that was made with **Include Files**, the packed origi
 This parameter is available in fylr from version **6.33.0**.
 {% endhint %}
 
-* Rename file versions (renditions) as objects are uploaded into the target instance — useful when the source uses different version names than the target (e.g. `video.1920p` → `1080p`)
+* Rename file versions (formats) as objects are uploaded into the target instance — useful when the source uses different version names than the target (e.g. `video.1920p` → `1080p`)
 * The form shows a table with three columns: _File class_, _Source version_, _Target version_; a new empty row is appended automatically as soon as the last one is filled
 * Leave _Target version_ empty to remove the version on the target
 * When a backup is selected, the table is pre-populated from the restore parameters used on the previous run
 * On submit, the rows are serialized into `--rename-versions <cls>.<version>:<new version>,...`
 
-See: [renaming renditions during migration](../migration/renaming-renditions-during-migration.md)
+See: [renaming formats during migration](../migration/renaming-renditions-during-migration.md)
 
 #### File URL Validity (days)
 

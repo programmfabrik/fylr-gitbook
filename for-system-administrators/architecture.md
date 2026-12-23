@@ -30,7 +30,7 @@ flowchart TD
 
 * **PostgreSQL** — the system of record for every object, the datamodel, users, rights and configuration. From version 6.36.0 it can be [CockroachDB](cockroachdb.md) instead.
 * **OpenSearch** (or Elasticsearch) — the search and aggregation index, kept in sync from PostgreSQL.
-* **Storage** — original files and their produced renditions, in a local `file` directory, S3 or Azure.
+* **Storage** — original files and their produced formats, in a local `file` directory, S3 or Azure.
 
 **Media tools** — libvips, ImageMagick, FFmpeg, LibreOffice, ExifTool, tesseract, mutool and more, invoked by the execserver to produce previews and extract metadata. The full list is on [Install from source](installation/from-source.md).
 

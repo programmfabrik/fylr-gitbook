@@ -15,9 +15,9 @@ result grid, the preview on the detail page, the poster of a video player. When
 a field holds only one file, that file is the preferred variant automatically.
 
 Each variant is a full file in its own right: an uploaded **original** together
-with the renditions fylr derives from it (thumbnail, preview, poster frame, and
+with the formats fylr produces from it (thumbnail, preview, poster frame, and
 so on). Variants are not smaller copies of one file — for that, see
-[Custom Renditions & Crop Tool](custom-renditions-and-crop-tool.md). Variants
+[Custom Formats & Crop Tool](custom-renditions-and-crop-tool.md). Variants
 are *different files* kept together in the same field.
 
 ## Contents
@@ -66,7 +66,7 @@ To add, remove or reorder the variants of a file field:
 Saving a record does not re-upload files that were already there; only the
 variants you added or replaced are processed.
 
-From fylr **6.36.0** you can also save a cropped or resized image as a variant straight from the download dialog, see [Saving a rendition as a file variant](custom-renditions-and-crop-tool.md#saving-a-rendition-as-a-file-variant).
+From fylr **6.36.0** you can also save a cropped or resized image as a variant straight from the download dialog, see [Saving a format as a file variant](custom-renditions-and-crop-tool.md#saving-a-format-as-a-file-variant).
 
 ## Matching files by name during upload
 
@@ -78,15 +78,15 @@ have related files land together as variants. Three relations are recognised:
 | Relation | What fylr does | Example |
 | --- | --- | --- |
 | **Same file** | Same filename — treated as the same file. | `photo.jpg` uploaded twice |
-| **Version** | Same name, different extension — added as another **variant** of the same field. | `scan.tif` and `scan.jpg` |
+| **Variant** | Same name, different extension — added as another **variant** of the same field. | `scan.tif` and `scan.jpg` |
 | **Series** | Same base name followed by a separator and a number — distributed as a numbered series. | `page_01.jpg`, `page_02.jpg`, … |
 
 For the **series** relation the trailing counter must be separated by a space,
 `_` or `-` and end the filename before the extension (`name_01.jpg`,
 `name 2.png`, `name-003.tif`).
 
-Version and series recognition are optional and controlled by the **"recognize
-version"** and **"recognize series"** options in the upload dialog. If both are
+Variant and series recognition are optional and controlled by the **"Detect
+variants"** and **"Detect series"** options in the upload dialog. If both are
 off, every file becomes its own record.
 
 ## Displaying subtitles with videos
@@ -133,7 +133,7 @@ tracks of its video, so a IIIF viewer such as Clover offers them too, with the
 same track label as the player. A label that is a language code (`de`, `en`,
 `deu`) also tells the viewer the track's language. A IIIF viewer reads the
 manifest through a deep link, so it gets a subtitle only when the deep link
-rights include the original of sidecar files (*View Versions* → *Sidecar* →
+rights include the original of sidecar files (*View Formats* → *Sidecar* →
 *Original*, `sidecar.original`), the file class of a `.vtt`. This right opens
 the subtitles and no other files.
 
@@ -144,12 +144,12 @@ the subtitles and no other files.
 | Hold several files in one field | Open the variant editor (Alt + click the field, or its three-dot menu), add files with the plus button. |
 | Choose the representative file | Drag the file to the **top** of the variant list — the top file is the preferred variant. |
 | Attach a subtitle track | Add a `.vtt` file as a variant of the video, keep the video on top. |
-| Auto-group files on upload | Name related files with a shared base (`scan.tif`/`scan.jpg`) or a numbered series (`page_01.jpg`); enable *recognize version* / *recognize series*. |
+| Auto-group files on upload | Name related files with a shared base (`scan.tif`/`scan.jpg`) or a numbered series (`page_01.jpg`); enable *Detect variants* / *Detect series*. |
 | Auto-attach subtitles on upload | Name the subtitle `<video-basename>--<label>.vtt` and upload it together with the video. |
 
 ## See also
 
 - [Files and assets](../../for-developers/concepts/files-and-assets.md)
-  — the concept behind records, files, variants, originals and renditions.
-- [Custom Renditions & Crop Tool](custom-renditions-and-crop-tool.md) — deriving
-  additional sized/cropped versions of a single file.
+  — the concept behind records, files, variants, originals and formats.
+- [Custom Formats & Crop Tool](custom-renditions-and-crop-tool.md) — producing
+  additional sized/cropped formats of a single file.

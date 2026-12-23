@@ -9,7 +9,7 @@ description: >-
 ## Symptoms
 
 * The S3 provider reports that a connection limit for your account or source IP is being reached.
-* Under load — bulk imports, mass rendition production, large exports — uploads, renditions or downloads fail sporadically.
+* Under load — bulk imports, mass format production, large exports — uploads, formats or downloads fail sporadically.
 * Log messages about connection resets, timeouts or `context canceled` against the S3 endpoint.
 
 ## Where the connections come from
@@ -19,8 +19,8 @@ Connections to an S3 storage location are **not** all opened by the fylr process
 | Traffic                                                                          | Opened by                            | Goes to                       |
 | -------------------------------------------------------------------------------- | ------------------------------------ | ----------------------------- |
 | fylr's own reads and writes: file janitor, copies between locations, exports, every upload arriving at fylr and every download | the **fylr** process                 | S3 endpoint                   |
-| Fetching the source file of a rendition job (`%_source.url%`)                      | the **execserver** host              | S3 endpoint (presigned GET)   |
-| Storing a produced rendition (`%_target.url%`)                                     | the **execserver**                   | fylr's backend — **not** S3; fylr writes it to S3 |
+| Fetching the source file of a format job (`%_source.url%`)                      | the **execserver** host              | S3 endpoint (presigned GET)   |
+| Storing a produced format (`%_target.url%`)                                     | the **execserver**                   | fylr's backend — **not** S3; fylr writes it to S3 |
 
 If the execserver runs on a separate machine, counting on the fylr host alone under-reports. Count on both.
 
@@ -78,5 +78,5 @@ On Kubernetes the same works from the node, using the PID of the container proce
 
 ## Reducing the number
 
-* **Run fewer file jobs at once.** Since 6.35 the file dispatcher sizes itself from the slots of the connected execservers and the CPU count: cap it with `fylr.execserver.maxInFlight` (the most file-queue items one fylr works on at once, `0` = automatic), or give the execservers fewer `slots`. Set `fylr.execserver.parallel: 0` on nodes that should not do file work at all (the one value of that key that still has an effect since 6.35). Fewer concurrent rendition jobs means fewer simultaneous fetches from S3.
+* **Run fewer file jobs at once.** Since 6.35 the file dispatcher sizes itself from the slots of the connected execservers and the CPU count: cap it with `fylr.execserver.maxInFlight` (the most file-queue items one fylr works on at once, `0` = automatic), or give the execservers fewer `slots`. Set `fylr.execserver.parallel: 0` on nodes that should not do file work at all (the one value of that key that still has an effect since 6.35). Fewer concurrent format jobs means fewer simultaneous fetches from S3.
 * **Ask what is being counted.** A limit expressed in sockets and a limit expressed in established connections are very different numbers for the same workload.

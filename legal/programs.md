@@ -9,11 +9,11 @@ description: >-
 Compiled from fylr **[v6.36.0](../releases/2026/v6.36.0.md)**, published 2026-12-09, the newest release. Each release replaces this page with its own.
 {% endhint %}
 
-fylr hands much of the work on files to established open source programs: they create the previews and renditions, convert documents, read and write metadata and recognize text. fylr runs each of them as a separate program; none of them is part of the fylr binary. The fylr container image contains all of them.
+fylr hands much of the work on files to established open source programs: they create the previews and other formats, convert documents, read and write metadata and recognize text. fylr runs each of them as a separate program; none of them is part of the fylr binary. The fylr container image contains all of them.
 
 ## Images and vector graphics
 
-[ImageMagick](https://imagemagick.org/) creates the previews, thumbnails and renditions of images, applies watermarks, prepares the tiles of the IIIF image server and converts between color spaces.
+[ImageMagick](https://imagemagick.org/) creates the previews, thumbnails and other formats of images, applies watermarks, prepares the tiles of the IIIF image server and converts between color spaces.
 
 [libvips](https://www.libvips.org/) processes very large images with a fraction of the memory ImageMagick would need, and takes over from it where that matters.
 

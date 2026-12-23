@@ -15,11 +15,11 @@ Activating IIIF
 
 Refer to the documentation on [export-and-deep-links.md](../../../for-administrators/readme/export-and-deep-links.md "mention") for further explanation on the individual options.
 
-### Activate Rights-Management for versions in the File Worker
+### Activate Rights-Management for formats in the File Worker
 
-When an asset is uploaded to fylr, the [File Worker](../../../for-administrators/readme/file-worker/) creates different versions (renditions) defined in the Base Configuration.&#x20;
+When an asset is uploaded to fylr, the [File Worker](../../../for-administrators/readme/file-worker/) creates different formats defined in the Base Configuration.&#x20;
 
-Inside the renditions table of the File Worker, choose the appropriate class (audio, image, office, video) and inside the configuration for a given rendition check the "rights management" checkbox to allow sharing of that version via Deep Links.
+Inside the formats table of the File Worker, choose the appropriate class (audio, image, office, video) and inside the configuration for a given format check the "rights management" checkbox to allow sharing of that format via Deep Links.
 
 Make sure to save and reload the instance to apply your changes.&#x20;
 
@@ -39,11 +39,11 @@ The required Permissions are:
   * select the Object Types you want to share with the deep\_link user
 * Allowed Masks
   * for those Object Types, select the Masks you want the deep\_link user to have access to
-* View Versions
-  * the versions the deep\_link user is allowed to see
-  * Only versions with checked rights management checkbox are listed here: see [file-worker](../../../for-administrators/readme/file-worker/ "mention") ( Base Configuration > File Worker > renditions tables "rights management" checkbox)
-* Download Versions
-  * mark the versions the deep\_link user should be able to download (required for deep linking versions)
+* View Formats
+  * the formats the deep\_link user is allowed to see
+  * Only formats with checked rights management checkbox are listed here: see [file-worker](../../../for-administrators/readme/file-worker/ "mention") ( Base Configuration > File Worker > formats tables "rights management" checkbox)
+* Download Formats
+  * mark the formats the deep\_link user should be able to download (required for deep linking formats)
 
 ### Creating and using Deep Links
 
@@ -51,12 +51,12 @@ The required Permissions are:
 
 To enable sharing URLs for the deep\_link user, we need to also assign the permissions:
 
-* View Versions
-  * select the versions of your object types corresponding file class you want the deep\_link user to have access to (this example uses images only)
-* Download Versions
+* View Formats
+  * select the formats of your object types corresponding file class you want the deep\_link user to have access to (this example uses images only)
+* Download Formats
   * select the you want the deep\_link user to be allowed to download
 
-If you cannot see a sharable link to copy, it's likely the version is not configured to be present in the rights management in the file worker. Refer to [#activate-rights-management-for-versions-in-the-file-worker](how-to-setup-and-use-iiif.md#activate-rights-management-for-versions-in-the-file-worker "mention") to allow sharing of more versions.
+If you cannot see a sharable link to copy, it's likely the format is not configured to be present in the rights management in the file worker. Refer to [#activate-rights-management-for-formats-in-the-file-worker](how-to-setup-and-use-iiif.md#activate-rights-management-for-formats-in-the-file-worker "mention") to allow sharing of more formats.
 
 To assert a working deep\_link, paste the copy into a incognito tab.
 

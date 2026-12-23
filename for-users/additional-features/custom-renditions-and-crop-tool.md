@@ -1,27 +1,31 @@
-# Custom Renditions & Crop Tool
+# Custom Formats & Crop Tool
 
-Custom renditions let you create additional versions of images with your own settings. You can control the output size, file format, and other export options. When using **Resize/Crop**, you can also define a crop individually for each image before downloading.
+Custom formats let you create additional formats of images with your own settings. You can control the output size, file type, and other export options. When using **Resize/Crop**, you can also define a crop individually for each image before downloading.
 
 {% hint style="info" %}
-Please note, that the custom renditions and crop tool are currently only available to users that have the permission to download the original file. From fylr **6.36.0** a user who may download a pre-defined custom rendition but not the original gets that rendition as the administrator configured it; a rendition with a fixed aspect ratio is cropped around the center of the image.
+Up to fylr 6.36 custom formats were called custom renditions, and format presets custom version presets or rendition presets.
 {% endhint %}
 
-## Using Custom Renditions
+{% hint style="info" %}
+Please note, that custom formats and the crop tool are currently only available to users that have the permission to download the original file. From fylr **6.36.0** a user who may download a format preset but not the original gets that format as the administrator configured it; a format with a fixed aspect ratio is cropped around the center of the image.
+{% endhint %}
 
-The [Download Manager](../download-and-export/downloading.md) lists all available standard renditions (pre-calculated) and pre-defined custom renditions (calculated on demand).
+## Using Custom Formats
 
-Pre-defined custom renditions [are created by your administrator](../../for-administrators/readme/file-worker/custom-version-presets.md) and are available to all users. From fylr **6.36.0** each one has its own download right, so you see the ones your permissions grant; with the permission to download the original you see all of them. To include a pre-defined custom rendition in the download, select its checkbox.
+The [Download Manager](../download-and-export/downloading.md) lists all available standard formats (pre-calculated) and format presets (calculated on demand).
 
-If the preset supports cropping, a **Crop** button becomes available after the rendition is selected. Clicking it opens the Crop Editor, where you can adjust the crop for each image. If you use a crop-enabled rendition without adjusting it, the image is cropped automatically using a centered crop. From fylr **6.36.0** the crop can be adjusted for the images whose original you may download; the other images of the download are cropped automatically.
+Format presets [are created by your administrator](../../for-administrators/readme/file-worker/custom-version-presets.md) and are available to all users. From fylr **6.36.0** each one has its own download right, so you see the ones your permissions grant; with the permission to download the original you see all of them. To include a format preset in the download, select its checkbox.
 
-Additionally a **Custom rendition** can be created for the current download only. Select the **Custom rendition** entry to open the Crop Editor and configure your own export settings. These settings are not saved and are available only for the current download. You can optionally start from an existing preset and modify its settings.
+If the preset supports cropping, a **Crop** button becomes available after the format is selected. Clicking it opens the Crop Editor, where you can adjust the crop for each image. If you use a crop-enabled format without adjusting it, the image is cropped automatically using a centered crop. From fylr **6.36.0** the crop can be adjusted for the images whose original you may download; the other images of the download are cropped automatically.
 
-## The Rendition Editor
+Additionally a **Custom Format** can be created for the current download only. Select the **Custom Format** entry to open the Crop Editor and configure your own export settings. These settings are not saved and are available only for the current download. You can optionally start from an existing preset and modify its settings.
 
-The Rendition Editor contains three sections:
+## The Format Editor
 
-* **Settings** – Configure the rendition.
-* **Files** – Choose which images the rendition applies to.
+The Format Editor contains three sections:
+
+* **Settings** – Configure the format.
+* **Files** – Choose which images the format applies to.
 * **Preview / Crop Tool** – Preview the selected image and edit its crop.
 
 ### Settings
@@ -29,10 +33,10 @@ The Rendition Editor contains three sections:
 The Settings section defines how the exported images are created.
 
 {% hint style="info" %}
-Please note that pre-defined renditions provided by your administrator cannot be modified. Only the crop can be adjusted.
+Please note that format presets provided by your administrator cannot be modified. Only the crop can be adjusted.
 {% endhint %}
 
-<table data-search="false"><thead><tr><th width="211.109375">OPTION</th><th>DESCRIPTION</th></tr></thead><tbody><tr><td>Start From Preset</td><td>Select a pre-defined custom rendition and all settings will be pre-filled. You can adjust all settings individually.</td></tr><tr><td>Size</td><td>"Unchanged" leaves the dimensions unchanged, or choose "Resize/Crop" to scale the rendition. See below for more details.</td></tr><tr><td>Format</td><td>Output file format. "Unchanged" leaves the format of the source file unchanged.</td></tr><tr><td>Color Space</td><td>Output color space. "Unchanged" leaves the color space unchanged.</td></tr><tr><td>DPI</td><td>Target DPI.</td></tr><tr><td>Color Profile</td><td>Embed one of the configured <a href="../../for-administrators/readme/file-worker/custom-.icc-color-profiles.md">.icc color profiles</a>.</td></tr><tr><td>Watermark</td><td>Apply the configured watermark to the rendition.</td></tr></tbody></table>
+<table data-search="false"><thead><tr><th width="211.109375">OPTION</th><th>DESCRIPTION</th></tr></thead><tbody><tr><td>Start From Preset</td><td>Select a format preset and all settings will be pre-filled. You can adjust all settings individually.</td></tr><tr><td>Size</td><td>"Unchanged" leaves the dimensions unchanged, or choose "Resize/Crop" to scale the format. See below for more details.</td></tr><tr><td>File Type</td><td>Output file type. "Unchanged" leaves the file type of the source file unchanged.</td></tr><tr><td>Color Space</td><td>Output color space. "Unchanged" leaves the color space unchanged.</td></tr><tr><td>DPI</td><td>Target DPI.</td></tr><tr><td>Color Profile</td><td>Embed one of the configured <a href="../../for-administrators/readme/file-worker/custom-.icc-color-profiles.md">.icc color profiles</a>.</td></tr><tr><td>Watermark</td><td>Apply the configured watermark to the format.</td></tr></tbody></table>
 
 #### Size
 
@@ -64,12 +68,12 @@ The following modes resize the entire image without cropping:
 
 ### Files Section
 
-The Files list shows all images included in the rendition.
+The Files list shows all images included in the format.
 
 For each image, you can:
 
 * Select the image to preview and edit it.
-* Exclude it from the current rendition by clearing its checkbox.
+* Exclude it from the current format by clearing its checkbox.
 * Identify additional file variants when they are included in the download.
 * See whether a crop has already been applied.
 
@@ -85,7 +89,7 @@ An output badge shows the final pixel dimensions that will be exported for the s
 If the requested output size is larger than the available image resolution, the preview displays an **Upscaling** warning.
 {% endhint %}
 
-The Crop Tool is available only when the rendition uses **Resize/Crop**. It lets you select exactly which part of an image will be included in the exported file. Zooming and panning only change the view. They do not affect the crop itself.
+The Crop Tool is available only when the format uses **Resize/Crop**. It lets you select exactly which part of an image will be included in the exported file. Zooming and panning only change the view. They do not affect the crop itself.
 
 #### Basic controls
 
@@ -103,14 +107,14 @@ The Crop Tool supports:
 
 These adjustments are applied to the exported image before it is cropped.
 
-### Saving a rendition as a file variant
+### Saving a format as a file variant
 
-From fylr **6.36.0** the rendition editor can save a rendition as a file variant of its record, so you do not have to crop the image a second time in the record's variant editor. This works for a custom rendition and for the crop of a pre-defined one. The **⋮** next to **Apply** offers:
+From fylr **6.36.0** the format editor can save a format as a file variant of its record, so you do not have to crop the image a second time in the record's variant editor. This works for a custom format and for the crop of a format preset. The **⋮** next to **Apply** offers:
 
 * **Selected image**: *Save as variant* and *Save as preferred variant* save the selected image. The editor stays open, so you can crop and save one image after the other.
-* **All images (n)**: *Apply and save as variants* and *Apply and save as preferred variants* save every image the count includes, apply the rendition and close the editor.
+* **All images (n)**: *Apply and save as variants* and *Apply and save as preferred variants* save every image the count includes, apply the format and close the editor.
 
-The variant is the file the download gets, with the size, format, quality, DPI and watermark of the rendition. It is named after the rendition and added next to the existing variants, in the file field or in the row of the nested table that holds the file. Only the *preferred* options make it the preferred file. Saving changes the record, so you need the permission to edit it; an image that could not be saved is listed with the reason. Not saved and not counted are images excluded from the rendition, images the rendition would not change, files of linked records and files in a nested table inside another nested table.
+The variant is the file the download gets, with the size, file type, quality, DPI and watermark of the format. It is named after the format and added next to the existing variants, in the file field or in the row of the nested table that holds the file. Only the *preferred* options make it the preferred file. Saving changes the record, so you need the permission to edit it; an image that could not be saved is listed with the reason. Not saved and not counted are images excluded from the format, images the format would not change, files of linked records and files in a nested table inside another nested table.
 
 While the download dialog is open, the **Files** list marks a saved image with a green save icon (*Saved as file variant*). The download gets the files the dialog was opened with: a variant saved from it is not downloaded as well, also not with **Include File Variants**.
 
@@ -120,15 +124,15 @@ While the download dialog is open, the **Files** list marks a saved image with a
 From **fylr 6.35.0**.
 {% endhint %}
 
-A video asset opens its own editor from the variant editor, next to the image one. It previews every edit in the browser and produces the new version on the server:
+A video asset opens its own editor from the variant editor, next to the image one. It previews every edit in the browser and produces the new variant on the server:
 
 <figure><img src="../../.gitbook/assets/v6.35-video-editor.png" alt="The video editor with the timeline and its filmstrip"><figcaption>The video editor with the timeline and its filmstrip</figcaption></figure>
 
 * **Trim** with snapping handles on the timeline, a range loop and keyboard shortcuts (a help sheet lists them); the timeline zooms and scrolls, and its filmstrip is drawn from the frames the server produces for the player.
 * **Rotate**, **mirror**, **crop** (the preview shows only the cropped region), **mute** and **scale** to an output height.
 * **Colour correction** — white balance, tone and presence controls — previewed live.
-* A **variant thumbnail** picked from any frame, and an output **format**: MP4, MOV or M4V.
+* A **variant thumbnail** picked from any frame, and an output **file type**: MP4, MOV or M4V.
 
-The preview plays the best playable rendition up to 1080p and falls back to the original for a codec the browser cannot decode. **Create and continue** keeps the editor open to derive the next version from the same source. The version is produced asynchronously; it appears in the file's versions once it is done.
+The preview plays the best playable format up to 1080p and falls back to the original for a codec the browser cannot decode. **Create and continue** keeps the editor open to derive the next variant from the same source. The variant is produced asynchronously; it appears in the file's variants once it is done.
 
 The video editor is a licensed feature: it is offered only when the fylr license includes the video editor. On localhost it is always available.

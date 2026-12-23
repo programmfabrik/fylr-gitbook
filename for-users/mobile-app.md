@@ -186,7 +186,7 @@ Technical details about the file, such as format and dimensions, can be accessed
 
 **Share / Download**
 
-Files can be shared or downloaded either from the **record detail view** or the **full screen view**. All configured **preview versions** are available for sharing.
+Files can be shared or downloaded either from the **record detail view** or the **full screen view**. All configured **preview formats** are available for sharing.
 {% endcolumn %}
 {% endcolumns %}
 
