@@ -133,6 +133,10 @@ In the next view, see the prompt results arranged into your fields. After saving
 **Upload collections** can be configured to apply a custom metadata mapping to be applied to all newly added records
 {% endhint %}
 
+{% hint style="warning" %}
+Record values in a prompt (placeholders such as `%asset.ean%`) are not filled in here: while the upload dialog maps the file, the record does not exist yet. See [Record values in prompts](ai-metadata-plugin.md#record-values-in-prompts).
+{% endhint %}
+
 If not satisfied with the results, after updating your prompts with closer alignment to your requirements, restart the import process or continue reading to apply the mapping with a background task.
 
 
@@ -254,11 +258,15 @@ Now during configuration of a prompt a user can control the amount of words used
 
 
 
-The variables used by an AI mapping can be configured in three places; when set, they take precedence in this order:
+The values of the variables can be set in several places. Per variable, a later place overrides an earlier one:
 
-1. Rights Management > Object type > recipe param config
+1. Fileworker > Custom Metadata > AI Metadata recipe > recipe param config
 2. Metadata Mapping > recipe param config
-3. Fileworker > Custom Metadata > AI Metadata recipe > recipe param config
+3. Rights Management > Object type > recipe param config
+4. Rights Management > Pool > recipe param config
+5. the upload settings of a collection, the background task or the upload dialog
+
+The full rules are under [Recipe parameters](../for-administrators/metadata-mapping.md#recipe-parameters).
 
 <br>
 
@@ -269,3 +277,19 @@ Those are examples with the goal to showcase the setup of the variable system in
 
 The LLMs responses are only as good as the prompts provided.
 {% endhint %}
+
+### Record values in prompts
+
+A prompt can include values of the record the file belongs to, for example a title or an EAN, so that the model describes the image more precisely. This takes two steps, because the plugin itself fills in only its own variables:
+
+1. In the plugin configuration, create a variable, for example `ean`, and reference it in the prompt as `%variables.ean%`.
+2. In the **Recipe Parameter Configuration** of the metadata mapping, the object type, the pool, the upload collection or the background task, set the value of that variable to a placeholder of the record, for example `%asset.ean%` for the field `ean` of the object type `asset`.
+
+fylr replaces the placeholder with the value of the record before the plugin builds the prompt. From fylr **6.36.0**, a **?** next to the title **Recipe Parameter Configuration** lists the placeholders of the object type wherever the object type is known. All placeholders are described under [Placeholders](../for-administrators/metadata-mapping.md#placeholders).
+
+Placeholders are replaced only where the record already exists:
+
+* in the background task **Apply metadata mapping**, see [Usage with Background Tasks](ai-metadata-plugin.md#usage-with-background-tasks)
+* when a file uploaded into an upload collection creates a record, also through WebDAV and the hotfolder
+
+They are **not** replaced in the upload dialog (plus icon), where the record does not exist yet, nor when written directly into a prompt of the plugin configuration or into the values of the file worker's Custom Metadata. There the placeholder reaches the model as plain text. In a background task, the log shows a warning for each such placeholder.
