@@ -30,7 +30,7 @@ Depending on the complexity and the customer's knowledge, the following informat
 * Fields for expert search
 * Fields for the filter
 * Splitter
-* Preview versions
+* Previews and other formats
 * Metadata mapping
 
 ### Rights Management
@@ -132,7 +132,7 @@ In case you use a metadata mapping, choose the default mapping for:
 * XMP/IPTC/EXIF Import Profile
 * XMP/IPTC/EXIF Export Profile
 
-In case you need watermarked version, upload a watermark file.
+In case you need a watermarked format, upload a watermark file.
 
 For more information, please refer to ["Pools"](../for-administrators/permissions/pools.md).
 

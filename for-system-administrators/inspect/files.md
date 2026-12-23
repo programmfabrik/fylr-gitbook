@@ -49,8 +49,8 @@ the header shows ↑ or ↓. It sets the same order as **Sort By** below.
 
 **From version 6.35.0** the checkbox **Show thumbnails** above the list adds a
 **Thumbnail** column on the left. An original shows its smallest finished
-rendition a browser can display, one without a watermark first; a file without
-such a rendition, an audio file without cover art for example, stays empty. A
+format a browser can display, one without a watermark first; a file without
+such a format, an audio file without cover art for example, stays empty. A
 version shows the thumbnail of its original when the original is not listed
 itself, for example when the list is filtered by version without **Parents**.
 The images load only once the column is switched on, and the browser keeps the

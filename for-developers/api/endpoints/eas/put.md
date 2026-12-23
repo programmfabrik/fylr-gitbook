@@ -1,6 +1,6 @@
 # /put
 
-Upload one or more files synchronously: the files are stored before the request returns, their metadata and renditions are produced in the background. `POST` and `PUT` are the same operation.
+Upload one or more files synchronously: the files are stored before the request returns, their metadata and formats are produced in the background. `POST` and `PUT` are the same operation.
 
 The body is `multipart/form-data`, every part is one file. The array parameters `references`, `filenames`, `produce_versions`, `id_parents`, `version_names` and `custom_produce_configs` are JSON arrays whose n-th entry applies to the n-th part; a part without an entry keeps the default. `check_for_duplicates` is true for `true`, `1` or `yes` and false for any other value.
 

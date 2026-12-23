@@ -32,7 +32,7 @@ Provide the user with the required permissions to interact with your instance:
   * Set at minimum the following permissions:
     * **View Records:** what Object Types is the anonymous user allowed to see?
     * **Allowed Masks:** what masks should the guest be able to see?
-    * **View Versions:** to see media content of files uploaded, define what versions are allowed to be shown to the anonymous user
+    * **View Formats:** to see media content of files uploaded, define what formats are allowed to be shown to the anonymous user
 
 {% hint style="info" %}
 If your Object Type isn't poolmanaged, you won't have to select explicit Object Types since your configuring inside the Object Types permissions already.

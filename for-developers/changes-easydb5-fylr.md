@@ -88,7 +88,7 @@ fylr stores file metadata in the database. Assets and previews can be stored on 
 
 Asset links are no longer served by Apache directly from disk — they are served through fylr and are therefore subject to rights management.
 
-Files can also be _referenced_ at a remote URL instead of being copied in (`rput` with `leave=true`); referenced originals can still produce renditions.
+Files can also be _referenced_ at a remote URL instead of being copied in (`rput` with `leave=true`); referenced originals can still produce formats.
 
 ### Search and indexing
 
@@ -106,7 +106,7 @@ The file worker chain (formerly the easydb asset server) has been redesigned —
 * Metadata extraction also runs through the execserver (fylr's own `metadata` subcommand, which in turn calls ExifTool; it can be wrapped and extended) and can be configured per file type.
 * The original file can be replaced during upload: a produce-config version named `original` converts the upload before it is stored.
 * The exporter runs through the execserver as well, so external processors such as XSLT 3.0 (Saxon) can be used.
-* Renditions can also be produced on demand at download time and streamed without being stored.
+* Formats can also be produced on demand at download time and streamed without being stored.
 
 ### Frontend and plugins
 
@@ -237,9 +237,9 @@ Additional support:
 * Formats: `short` no longer returns versions; the new format `standard` does — use `standard` for compatibility. `standard` is also the new default (easydb 5 defaulted to `long`); the easydb 5 format `status` is gone.
 * `POST /eas/put` no longer supports `mapping` — use `GET /eas` instead.
 * `GET /eas?mapping` always requires `objecttype` (and `mask`).
-* `skip_extension_check` was replaced by `produce_versions=false`. fylr has no upload extension allowlist; `produce_versions=false` disables rendition production for the upload.
+* `skip_extension_check` was replaced by `produce_versions=false`. fylr has no upload extension allowlist; `produce_versions=false` disables format production for the upload.
 * `/eas/produce`: the `transform` body parameter is a single transform entry, no longer an array.
-* New: `POST /eas/rput/bulk` for bulk remote uploads, and manual renditions — `version_names` + `id_parents` on put/rput upload a named version for an existing original.
+* New: `POST /eas/rput/bulk` for bulk remote uploads, and manual formats — `version_names` + `id_parents` on put/rput upload a named version for an existing original.
 
 ### /api/v1/event
 

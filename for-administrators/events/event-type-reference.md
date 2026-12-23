@@ -146,9 +146,9 @@ Created when metadata extraction for a file fails. _User-logged._
 
 ### FILE_PRODUCE
 
-_"File Version Produced"_
+_"Format Produced"_
 
-Created when a file version (rendition) is successfully produced from an original.
+Created when a format of a file is successfully produced from an original.
 
 `info`:
 
@@ -158,9 +158,9 @@ Created when a file version (rendition) is successfully produced from an origina
 
 ### FILE_PRODUCE_ERROR
 
-_"File Version Produce Error"_
+_"Format Produce Error"_
 
-Created when producing a file version fails.
+Created when producing a format of a file fails.
 
 `info`: same as `FILE_PRODUCE`.
 
@@ -775,9 +775,9 @@ Created when a file is delivered as a download (download disposition, as opposed
 * `bytes_count` — bytes delivered
 * `statuscode` — HTTP status of the delivery
 * `url` — the request URL (access tokens removed)
-* `produce_params` — the conversion parameters, if a custom version was produced on the fly
+* `produce_params` — the conversion parameters, if a custom format was produced on the fly
 * any keys the caller passes in the `event.info` query parameter of the download URL are merged into the event info
-* for downloads that run through a download/export definition additionally: `export_type`, `export_id`, `export_path`, `custom_version` (the requested custom rendition options) and `export_user_id`, which from fylr 6.36.0 is set only when the event stores the user
+* for downloads that run through a download/export definition additionally: `export_type`, `export_id`, `export_path`, `custom_version` (the requested custom format options) and `export_user_id`, which from fylr 6.36.0 is set only when the event stores the user
 
 ### FILE_DOWNLOAD_ERROR
 

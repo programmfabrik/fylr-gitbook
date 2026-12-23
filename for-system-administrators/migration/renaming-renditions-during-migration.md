@@ -1,8 +1,8 @@
 ---
-description: if rendition names differ between source and target
+description: if format names differ between source and target
 ---
 
-# renaming renditions during migration
+# renaming formats during migration
 
 ## Via /inspect/migration
 

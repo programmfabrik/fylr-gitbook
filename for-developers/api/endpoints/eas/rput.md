@@ -1,6 +1,6 @@
 # /rput
 
-Register a file from a URL. The request returns once the file is registered; unless `leave` is set, **fylr** copies the file into its storage in the background (`status` `sync` until the copy is done) and then produces metadata and renditions. A copy that fails later leaves the file with `status` `failed`. Use **eas/put** to send the file itself, **eas/rput/bulk** for many URLs in one request.
+Register a file from a URL. The request returns once the file is registered; unless `leave` is set, **fylr** copies the file into its storage in the background (`status` `sync` until the copy is done) and then produces metadata and formats. A copy that fails later leaves the file with `status` `failed`. Use **eas/put** to send the file itself, **eas/rput/bulk** for many URLs in one request.
 
 Before any request to the URL, the host is checked against the blocked hosts (see `url`). Then **fylr** sends a `HEAD` request to the URL, and a `GET` request (without reading the body) if the `HEAD` is not answered with `200`, or is answered without a `Content-Length` or with one of `0`. That answer decides the filename (see `filename`) and the size (`Content-Length`); the extension of the filename decides the class, as for **eas/put**. The upload right and the size limits are those of **eas/put**, with the size from the `Content-Length`.
 

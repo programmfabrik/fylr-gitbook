@@ -6,20 +6,30 @@ description: This is a glossary of fylr related terms.
 
 ### File Variant
 
-Variant of a file. Files can be cropped or rotated and the result is a file variant. An additionally uploaded file (such as a different editing) is also a file variant.
+Another file in a file field next to the original, uploaded or made with a tool and saved: a crop, a rotated image, a trimmed video, a retouched edit. Each variant has its own [formats](glossary.md#format). Short form: Variant.
 
 ### File Version
 
-Version of a file. Each time a file has been uploaded, different (preview) versions are created automatically. Specify in the [file worker](../for-administrators/readme/file-worker/), which versions should be created.
+-> see ["Format"](glossary.md#format)
+
+### Format
+
+Output of a file in a given size, file type and quality, for example "Preview small", "Web JPG 1920 px" or a PDF made from a DOCX. fylr produces the formats of a file from its original after the upload, as set in the [file worker](../for-administrators/readme/file-worker/), or when it is downloaded (custom formats and [format presets](glossary.md#format-preset)). The unchanged file is the original format. Long form: Output Format.
+
+Up to fylr 6.36 the user interface called formats versions or renditions. In the API a file lists its formats under `versions`.
+
+### Format Preset
+
+A custom format the administrator names and configures, offered in the download dialog and the export manager and produced when it is requested. See [Format Presets](../for-administrators/readme/file-worker/custom-version-presets.md).
 
 ### Record Version
 
-State of a record after saving. Each time a record has been saved, a new version of the record is created.
+State of a record after saving. Each time a record has been saved, a new version of the record is created. Short form: Version.
 
 ### Rendition
 
--> see ["File Version"](glossary.md#file-version)
+-> see ["Format"](glossary.md#format)
 
 ### Version
 
--> see ["Record Version"](glossary.md#record-version), ["File Version"](glossary.md#file-version) & ["File Variant"](glossary.md#file-variant)
+-> see ["Record Version"](glossary.md#record-version). Up to fylr 6.36 the user interface also used "version" for a [format](glossary.md#format).

@@ -305,7 +305,7 @@ Method used to upload files.
 
 A file that the **source** instance itself only references at a remote URL (left there via `leave_on_remote`) is always restored as a reference, whatever method is chosen — the source flag is additive to the run method. All other files follow the chosen method (since fylr 6.34.2; 6.34.0 and 6.34.1 routed every file by its source flag alone).
 
-Every restored file keeps the upload date it had on the source (`date_uploaded`, which is also the `date_created` of its `original` version), whichever method is chosen, with a fylr or an easydb 5 source (from fylr **6.35.0**). Renditions uploaded with `--upload-versions` get the time of the restore.
+Every restored file keeps the upload date it had on the source (`date_uploaded`, which is also the `date_created` of its `original` version), whichever method is chosen, with a fylr or an easydb 5 source (from fylr **6.35.0**). Formats uploaded with `--upload-versions` get the time of the restore.
 
 {% hint style="warning" %}
 By default no files or URLs are uploaded. You have to specify one of the file upload methods to transfer any files.
@@ -346,9 +346,9 @@ Use `"preview"` for test runs with smaller assets.
 
 ### `--upload-versions`
 
-Set to `true`, to not regenerate the preview versions (renditions) on the target, but upload/link the source's versions instead, so the target keeps byte-identical renditions.
+Set to `true`, to not regenerate the preview versions (formats) on the target, but upload/link the source's versions instead, so the target keeps byte-identical formats.
 
-The upload method `--file-api` is used for versions the same way as for the original file. The renditions are fetched from the source, so the **source instance must stay reachable during the restore**.
+The upload method `--file-api` is used for versions the same way as for the original file. The formats are fetched from the source, so the **source instance must stay reachable during the restore**.
 
 {% hint style="info" %}
 * If `put`, `rput` or `rput_bulk` is used, the versions are copied from the source instance, but no versions are produced
@@ -356,7 +356,7 @@ The upload method `--file-api` is used for versions the same way as for the orig
 {% endhint %}
 
 {% hint style="info" %}
-For a backup made with [`--include-files=with-versions`](backup.md#include-files) the renditions are packed on disk, so `--upload-versions` uploads them from the backup (no source required). For a URL or `--include-files=original` backup they are fetched from the source instead — and for `--include-files=original` this is rejected, because the renditions are not packed. In every case `--upload-versions` is explicit: without it the target regenerates the renditions.
+For a backup made with [`--include-files=with-versions`](backup.md#include-files) the formats are packed on disk, so `--upload-versions` uploads them from the backup (no source required). For a URL or `--include-files=original` backup they are fetched from the source instead — and for `--include-files=original` this is rejected, because the formats are not packed. In every case `--upload-versions` is explicit: without it the target regenerates the formats.
 {% endhint %}
 
 * type: `bool`

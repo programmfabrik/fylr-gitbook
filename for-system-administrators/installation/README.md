@@ -58,7 +58,7 @@ From fylr **6.36**, the Docker image has no Microsoft fonts. Microsoft's license
 | Calibri             | Carlito             |
 | Cambria             | Caladea             |
 
-The letters have the same widths, so office documents, PDF Creator templates and SVG files keep their line and page breaks, but the letters look slightly different. Captions on renditions ask for Arial as well and get Liberation Sans.
+The letters have the same widths, so office documents, PDF Creator templates and SVG files keep their line and page breaks, but the letters look slightly different. Captions on formats ask for Arial as well and get Liberation Sans.
 
 If you need the original Microsoft fonts, install them in your own environment. By installing them you accept Microsoft's license yourself. With Docker, build your own image on top of ours:
 

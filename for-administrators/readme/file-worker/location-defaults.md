@@ -1,6 +1,6 @@
 ---
 description: >-
-  Choose the default storage location for original files, generated versions and
+  Choose the default storage location for original files, generated formats and
   backups.
 ---
 
@@ -12,9 +12,9 @@ fylr can store files in more than one **storage location** (configured on the se
 
 The storage location for uploaded original files.
 
-### Versions
+### Formats
 
-The storage location for the versions (renditions) the file worker generates from the originals, such as previews and other derivatives.
+The storage location for the formats the file worker produces from the originals, such as previews and other derivatives.
 
 ### Backups
 
